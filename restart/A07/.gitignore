@@ -1,0 +1,4 @@
+__pycache__/
+runs/cert_E2_2p46.txt
+runs/tdchk/
+runs/*.txt.gz

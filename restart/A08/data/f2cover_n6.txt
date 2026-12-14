@@ -1,0 +1,13 @@
+n=6 irreducibles=9
+d=0 count=9
+d=1 count=25
+d=2 count=23
+d=3 count=7
+maxd=3
+far f=0x44
+far f=0x4e
+far f=0x50
+far f=0x5c
+far f=0x6a
+far f=0x78
+far f=0x7e

@@ -1,0 +1,18 @@
+Lambda=96 T=884736 classes(E)=434420805
+X q=241 ord=24 maxkill=0.00868
+X q=257 ord=16 maxkill=0.01392
+X q=673 ord=48 maxkill=0.00236
+X q=65537 ord=32 maxkill=0.00320
+X q=22253377 ord=96 maxkill=0.00054
+E-only min survival 259076/884736 = 0.292829
+first class surv 0.276139
+candidates with E-surv < best+G: 3000168
+class 2291953: E-surv 259078, surv 0.276121 (nodes 17)
+class 2481994: E-surv 259078, surv 0.276094 (nodes 10)
+Lambda=96 E={3,5,7,13,17,97,193} X={241,257,673,65537,22253377}
+exact min raw survival = 244270/884736 = 0.276094  (E-only min 0.292829, candidates 1175, sumXmaxkill 0.02870)
+argmin E residues: 1 mod 3 1 mod 5 0 mod 7 4 mod 13 16 mod 17 9 mod 97 1 mod 193
+
+real	28m10.369s
+user	28m50.475s
+sys	0m2.866s

@@ -1,0 +1,1 @@
+D=243 s_G=0.29709 indep=0.27788 sum_kappa(9..D)=0.21282 tail=0.01027 survival>=0.0548

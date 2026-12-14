@@ -1,0 +1,30 @@
+\section{What remains open}\label{sec:open}
+
+The covering side is resolved: no covering construction with modulus $n^{O(1)}$ blocks a fixed budget (Theorem~\ref{thm:barriers-NC}). What remains is the prime side: a positive answer needs a prime in each set $\{n-s:\wt(s)\le k\}$ (pointwise prime detection in sets of polylogarithmic size), and even density one of the represented integers at a fixed budget needs a uniform Hardy--Littlewood input (Hypothesis~\ref{hyp:fixed-uhl}).
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item Is $f(n)\le k$ for all large $n$, for some fixed $k$? Equivalently, is $E_k(X)=O((\log X)^D)$ for some fixed $k,D$ (Theorem~\ref{thm:equiv-polylog})?
+\item Is $E_k(X)=o(X)$, or even $O(X/(\log X)^c)$, for one fixed $k$? Nothing of this kind is known for primes at any fixed budget; Theorem~\ref{thm:barriers-mask} shows that the standard inputs cannot give it, and Section~\ref{sec:fixed} identifies what would: a uniform Hardy--Littlewood average, or cancellation of the prime exponential sum to within $\exp(o((\log X)^{1-1/k}))$ of square root on binary-structured frequencies.
+\item Does any integer need five powers? None does up to about $1.5\cdot10^{15}$, and a sieve model predicts none ever does (Section~\ref{sec:computation}); Granville and Soundararajan conjectured that three powers suffice for odd and four for even integers \cite{granvillesound1998}.
+\item Erd\H{o}s's two-power congruence conjecture \cite{erdos1980}: for each finite set of primes is every large $n$ of the form $m+2^k+2^l$ with $m$ coprime to that set? Theorem~\ref{thm:cong-uniform} proves the analogue with an absolute number of powers.
+\item Do the integers that need three powers ($n$ odd, not $p+2^a+2^b$) have positive upper density (Erd\H{o}s Problem \#9)? Under Hypothesis~\ref{hyp:fixed-uhl} this holds if and only if a finite two-power covering exists (Corollary~\ref{cor:fixed-erdos9}).
+\item (Density at a fixed budget.) By Theorem~\ref{thm:fixed-density}, Hypothesis~\ref{hyp:fixed-uhl} alone would give density zero of failures at budget $K_{\rm univ}$. Is that hypothesis provable for these binary-structured shifts, and can $K_{\rm univ}$ be made explicit (it needs effective sum-product bounds)?
+\item (Tilted digits beyond the Fourier wall.) Prove Hypotheses~\ref{hyp:open-DC} and \ref{hyp:open-LD} below for some $q<0.23684$.
+\end{enumerate}
+
+For $0<q<\frac12$ let $\eps_q=1-2q$, $s(q)=\log_2(1+\eps_q^2)$, $w_q$ the binary tilt of Section~\ref{sec:growing}, and, for a window $J$ of digit positions, $w_q^J$ the tilt restricted to $J$ (the factors outside $J$ set to $1$).
+
+\begin{hypothesis}[DC$(q)$]\label{hyp:open-DC}
+Digital Chowla on average: fix $\delta>0$. For $MN_0\asymp X$ with $X^{s(q)+\delta}\le N_0\le X^{1-s(q)-\delta}$, every middle window $J=[\lceil\log_2M\rceil+C,\,L-C]$ and $b_n=\mu(n)1_{n\sim N_0}$,
+\[
+\sum_{n\ne n'}b_n\bar b_{n'}\sum_{m\sim M}w_q^J(mn)\,w_q^J(mn')\ll MN_0X^{s(q)}(\log X)^{O(1)}.
+\]
+\end{hypothesis}
+
+\begin{hypothesis}[LD$(q)$]\label{hyp:open-LD}
+A tilted level of distribution: some $\eta>0$ has
+\[
+\sum_{d\le X^{1-s(q)-\delta}}\max_n\Big|\sum_{m:\,dm\in(X/2,X]}w_q(n-dm)-(\text{local main term})\Big|\ll X^{1-\eta}.
+\]
+\end{hypothesis}
+
+\emph{A conditional implication (a sketch, not proved).} If DC$(q)$ and LD$(q)$ hold for some $q<0.23684$, then $f(n)\le(q+o(1))\log_2n$ for every large $n$, improving Theorem~\ref{thm:growing-rh}; at $q\approx0.22$ this corresponds to about $78\%$ ones. The sketch: GRH controls the low and top digits outside $J$, DC$(q)$ gives the Type~II sums and LD$(q)$ the Type~I sums, and Harman's sieve assembles them; the GRH treatment and the Harman assembly are not written out, and the Buchstab losses were only computed numerically. \emph{Evidence.} With arithmetic coefficients (primes times $\mu$) the tilted Type~II sum at $q=0.2368$ matches the random model within about a factor $2$, in both $\Z$ and $\F_2[t]$ (F2's computation; one program per setting), while every known Type~II method pays the Fourier $\ell^1$ rate $r^*(0.2368)\approx0.6386>\frac12$ (Theorem~\ref{thm:growing-tilt}). Similarly, the averaged Hardy--Littlewood relation over $S_k-S_k$ with coefficient $1$ holds numerically: the relative variance is $0.0046$ at $k=3$, $N=2^{30}$, and decreasing in $N$ (F2's computation; one program).

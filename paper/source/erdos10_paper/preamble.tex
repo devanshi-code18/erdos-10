@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+
+% ---------- theorem environments (one shared counter) ----------
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{problem}[theorem]{Open problem}
+\newtheorem{question}{Open question}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+% ---------- status labels: put ONE \status line right after every theorem/lemma/proposition/corollary statement ----------
+% \status{<label>}{<evidence>}   label is one of the macros below
+\newcommand{\status}[2]{\par\noindent{\small\sloppy\fbox{\textsf{#1}}\enspace #2}\par\medskip}
+\newcommand{\REF}{Refereed}          % hand proof; an independent referee found no gap (verdict SOUND)
+\newcommand{\LEAN}{Lean}             % Lean 4 theorem; name, file and printed axioms given
+\newcommand{\CHECKED}{Checked}       % finite computation reproduced by two independent programs
+\newcommand{\KNOWN}{Known}           % published or preprint result of other authors, cited, not reproved here
+\newcommand{\COND}{Conditional}      % refereed implication from a stated unproved hypothesis
+
+% ---------- notation ----------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}          % the set of primes
+\newcommand{\Ex}{\mathbb{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{s_2}                 % binary digit sum (number of ones)
+\newcommand{\e}{\mathrm{e}}           % e(x)=exp(2 pi i x) is written e(x); Euler's number is \e
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\ordp}{d}                 % d(p)=ord_p(2)
+\newcommand{\Ek}{E_k}                 % E_k(X): n<=X with no representation at budget k
+
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\-}\makeatother
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}

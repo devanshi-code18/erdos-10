@@ -1,0 +1,41 @@
+Build completed successfully (9929 jobs).
+E5.grhSup_fixedResidual : GRHsup fixedResidual
+E5.prop_8_10_consequently_of_selection (q : ℕ → ℝ → ℕ) (a : ℕ → ℝ → ℤ) (hsel : ValidSelection q a) :
+  ∃ L₀,
+    ∀ (L : ℕ),
+      L₀ ≤ L →
+        ∀ (lam : ℝ),
+          73 / 100 ≤ lam →
+            ∫⁻ (α : ℝ) in levelSet L lam, ENNReal.ofReal (‖residualOf q a L α‖ ^ 2) ≤
+              ENNReal.ofReal (2 ^ ((1 - 1 / 100) * ↑L))
+E5.prop_8_10_consequently_grhLean :
+  ∃ L₀,
+    ∀ (L : ℕ),
+      L₀ ≤ L →
+        ∀ (lam : ℝ),
+          73 / 100 ≤ lam →
+            ∫⁻ (α : ℝ) in levelSet L lam, ENNReal.ofReal (‖fixedResidual L α‖ ^ 2) ≤
+              ENNReal.ofReal (2 ^ ((1 - 1 / 100) * ↑L))
+'E5.boxes05_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes05_ok._native.native_decide.ax_1_1]
+'E5.boxes06_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes06_ok._native.native_decide.ax_1_1]
+'E5.boxes07_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes07_ok._native.native_decide.ax_1_1]
+'E5.boxes072_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes072_ok._native.native_decide.ax_1_1]
+'E5.boxes08_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes08_ok._native.native_decide.ax_1_1]
+'E5.boxes073_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.boxes073_ok._native.native_decide.ax_1_1]
+'E5.grhSup_of_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.grhSup_fixedResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.prop_8_10_consequently' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.boxes073_ok._native.native_decide.ax_1_1]
+'E5.prop_8_10_consequently_of_selection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.boxes073_ok._native.native_decide.ax_1_1]
+'E5.prop_8_10_consequently_grhLean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.boxes073_ok._native.native_decide.ax_1_1]
+Localized sup bound: only the standard three axioms
+Each level-set consequence inherits exactly E5.boxes073_ok._native.native_decide.ax_1_1
+Level-set module passed leanchecker

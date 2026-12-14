@@ -1,0 +1,193 @@
+\section{Almost primes plus a fixed number of powers of two}\label{sec:almostprime}
+
+Replacing the prime by an integer with few prime factors makes a fixed budget work for almost all integers.
+
+\begin{theorem}[$P_2$ at a fixed budget]\label{thm:almostprime-p2}
+For every fixed $A>0$ there is an effectively computable integer $k_A$ such that all but $O_A(X/(\log X)^A)$ integers $n\le X$ are a sum of at most $k_A$ powers of two and an integer with at most two prime factors counted with multiplicity.
+\end{theorem}
+\status{\LEAN}{Stated in Lean in the setting of this section (E4); not yet proved there.}
+\status{\REF}{Independent referee verdicts SOUND (referees R2 and R1, 12 December 2026): the assembly, the pooling of exceptions, the $\tau_3$-weighted dispersion, Bettin--Chandee on unequal boxes, and the local lower-tail lemma. Rests on Greaves \cite[Theorem 1]{greaves1986} (with his numerical value $\delta_2=0.044560$, not a certified bound; any $\delta_2<0.0464$ suffices), Bettin--Chandee \cite[Theorem 1]{bettinchandee2018}, Bourgain--Glibichuk--Konyagin \cite{bgk2006}, Bourgain--Chang \cite{bourgainchang2004}, Balog--Szemer\'edi--Gowers and Pl\"unnecke--Ruzsa (through Lemma~\ref{lem:atom}). The referee recorded two caveats, not gaps: Greaves's remainder form was checked through secondary statements (the original was not accessible), and the effectivity of the constants of Bourgain--Glibichuk--Konyagin and Bourgain--Chang is asserted from their finite combinatorial proofs, not documented.}
+
+Positive lower density for almost primes plus one power of two goes back to Li and Pan \cite{lipan2008} ($2^p+P_2$), recently extended to $P_2+\{a^a\}$ \cite{dinglili2026}. To our knowledge Theorem~\ref{thm:almostprime-p2} is the first density-one statement for almost primes plus a bounded number of powers of two. A $P_2$ is not a prime, and the parity barrier is untouched.
+
+\paragraph{Setting for this section.} $Y$ is large, $I=[Y,2Y]$, $v=\log\log Y$, $h$ is a fixed number of powers, $L=\lfloor\log_2(Y/(4h))\rfloor$, and $\lambda$ is the law of $2^{e_1}+\dots+2^{e_h}$ with $e_1,\dots,e_h$ independent and uniform in $[1,L]$ (so every shift is even and at most $Y/4$, and every argument $n-s$ with $n\in I$ lies in $[3Y/4,2Y]$). For a function $F$ on integers, $(F*\lambda)(n)=\Ex_{s\sim\lambda}F(n-s)$. Every value of $\lambda$ has $O_h(1)$ ordered representations (start from the binary expansion and undo at most $h-1$ carries), so $\Pr_{S,T\sim\lambda}(S=T)=O_h(L^{-h})$. Even targets are handled by adding $2^0$ to an odd target, and dyadic summation gives statements for $n\le X$.
+
+\subsection{The local lower tail}
+
+\begin{lemma}[local lower tail]\label{lem:almostprime-lowertail}
+Let $0<\eps<1/2$, $A>0$, and let $Z=(\log Y)^B$ with $B>0$ fixed, or $Z=\exp((\log Y)^{1/2-\eps})$. Let $S$ be the sum of $h$ powers $2^{e_i}$ with $e_i$ independent and uniform in an interval of $L\asymp\log Y$ consecutive positive integers, plus any independent even shift. For a sufficiently large fixed $h$, all but $O_{A,B,\eps,h}(Y/\log^AY)$ odd $n\in I$ satisfy
+\[
+\prod_{3\le p\le Z}\Big(1-\frac1p\Big)^{-1}\cdot\Pr_S\big(p\nmid n-S\text{ for every odd }p\le Z\big)\gg_{B,\eps}v^{-C}
+\]
+with an absolute $C$. All constants are effective.
+\end{lemma}
+\status{\LEAN}{Stated in Lean in the setting of this section (E4); not yet proved there. The Lean statement fixes an even extra shift $s_0$, with constants uniform in $s_0$, rather than allowing a random independent even shift; the random-shift form follows by averaging but is not derived in Lean.}
+\status{\REF}{Independent referee verdict SOUND (referee R1, 12 December 2026): the subgroup atom bound, the two-prime step, the distortion and likelihood argument, the head step, the stopped martingale with tail $e^{-cv^7}$, and the transfer.}
+\begin{proof}
+\emph{Step 1: complete periods.} For any set of odd primes $p\le z$ with any forbidden residues, and $h_1$ exponents drawn independently and uniformly modulo a common multiple of their orders, the probability of avoiding all forbidden residues is $\gg(\log3z)^{-C_0}$ for a fixed even $h_1$. This is \eqref{eq:cong-survival}, since $d(p)<p\le z$. Further exponents, fixed or independently sampled, only translate the forbidden residues.
+
+\emph{Step 2: the head, with bounded exponents.} Let $z_0=\min(Z,(\log Y)^2)$, so $\log z_0\asymp v$. Put $U_0=v^{B'}$ with a fixed $B'>C_0+20$, $u_0=c_{B'}v$ with $c_{B'}>0$ small, and $T_0=\prod_{\ell\le u_0}\ell^{\lfloor\log_\ell U_0\rfloor}\le L^{1/4}$ (Chebyshev). The \emph{head} consists of all odd primes $p\le U_0$ and the primes $p\le z_0$ with $d(p)\mid T_0$. Reserve $h_2$ draws independent of the first $h_1$. Condition on the residues modulo $T_0$ of the reserved draws (not on their values) and on all other shifts. This fixes the contribution of the reserve at every prime with $d(p)\mid T_0$. The first $h_1$ draws are within total variation $O(h_1T_0/L)$ of independent complete residues modulo $T_0$, so Step 1 gives avoidance at all head primes with $d(p)\mid T_0$ with probability $\gg v^{-C_0}$. Fix their values given success. For a set $\mathcal T$ of at most $t_0$ of the remaining head primes ($p\le U_0$, $d(p)\nmid T_0$) let $q=\prod_{p\in\mathcal T}p$. Each reserved draw, on its fixed class modulo $T_0$, is within $O(qT_0/L)$ of uniform on a coset of $\langle2^{T_0}\rangle$ modulo $q$. In every projection the order of $2^{T_0}$ exceeds $u_0$ (otherwise every prime-power divisor of $d(p)\le U_0$ would divide $T_0$), so $p>u_0$ and every prime factor and projected subgroup has size at least $q^{1/(2B't_0)}$, as $q\le v^{B't_0}$. Bourgain--Chang \cite[Theorem 2.1]{bourgainchang2004} (or \cite{bgk2006} for prime $q$), applied on the quotient for imprimitive frequencies, bounds every nontrivial normalized Fourier coefficient by $O(v^{-c})$. With sufficiently many reserved draws, Fourier inversion gives joint hitting probability $(1+o(1))/q$ uniformly in $\mathcal T$, and the total-variation error $O(h_2qT_0/L)$ is $o(1/q)$. The remaining head primes lie in $(u_0,U_0]$, their reciprocal sum is $O_{B'}(1)$, and the independent survival product is $\gg_{B'}1$; choose a fixed odd $t_0$ with Bonferroni error $(\sum1/p)^{t_0+1}/(t_0+1)!$ below half of that product, then $h_2$. So these primes are avoided with probability $\gg1$ conditional on the previous success, and the normalized head survival is at least $\tau=cv^{-C_0}$.
+
+\emph{Step 3: a stopped martingale over independent residues.} Give the target independent uniform residues modulo the odd primes up to $Z$; reveal the head, then the other primes in increasing order, and stop after the normalized survival first falls below $\tau/2$. Before stopping, at prime $p$ the current raw survival is at least $c'v^{-C_0}/\log(3\max(p,z_0))$ (Mertens over the revealed primes). The largest atom of the shift modulo $p$ is $O(p^{-1}+d(p)^{-B_1}+L^{-1/2})$ for any fixed $B_1$, using a fixed number of draws: if $d(p)>L^{1/2}$ one draw has largest residue probability at most $1/d(p)+1/L$; otherwise replace a fixed number of draws by complete-cycle laws (error $O(d(p)/L)$) and apply Lemma~\ref{lem:atom}. Dividing by the current survival, the conditional probability $X_p$ of the forbidden residue satisfies $X_p\le v^{-8}$: for $p\le z_0$ outside the head, $p>v^{B'}$ and $d(p)>u_0$; for $p>z_0$, $d(p)\ge\log_2(p+1)$, $\log p\gg v$ and $v^{C_0}\log p\cdot L^{-1/2}\ll v^{C_0}(\log Y)^{-\eps}$. Over the uniform target residue each $X_p$ has conditional mean $1/p$. The centred stopped increments $X_p-1/p$ are bounded by $b=v^{-8}$ with total conditional variance $V\le v^{-8}\sum_{p\le Z}1/p\ll v^{-7}$. On a crossing, the logarithm of the ratio of the normalized survival to its head value is $\sum_p[\log(1-X_p)-\log(1-1/p)]\ge-(1+2v^{-8})\sum_p(X_p-1/p)-2v^{-8}\sum_p1/p$, so a crossing forces the centred sum above a fixed positive constant. Bernstein's martingale inequality (tail $\exp(-u^2/(2(V+bu/3)))$ at level $u$) makes this $O(e^{-cv^7})$. So in the ideal model the final raw survival $D$ is at least $a=c_1v^{-C_0}/\log(3Z)$ except with probability $O(e^{-cv^7})$.
+
+\emph{Step 4: transfer to integer targets.} Let $D(n)$ be the actual raw survival probability of the integer $n$, $F(n)=(1-D(n))^m$, $m=\lceil Kv^{C_0+1}\log(3Z)\rceil$. In the ideal model $\Ex F\le e^{-ma}+O(e^{-cv^7})$. Expand $F$ in the moments $D^j$, $j\le m$; each moment averages over $j$ independent shifts, which forbid at most $j$ residues at each prime. For a squarefree product $d$ of odd primes up to $Z$, with $\nu(d)$ the product of the numbers of forbidden classes, the proportion of odd $n\in I$ in the forbidden classes is $\nu(d)/d+O(\nu(d)/Y)$, while the ideal probability is exactly $\nu(d)/d$. Bonferroni through adjacent degrees $r,r+1$ with $r$ a large constant times $mv$ makes the ideal truncation error below $e^{-10mv}$ (the reciprocal sum with multiplicities is $O(mv)$), and the arithmetic errors total $\ll Y^{-1}(Zm)^{r+2}=Y^{-1+o(1)}$, because $r\log(Zm)\ll(\log3Z)^2v^{C_0+2}=o(\log Y)$ in both ranges of $Z$. These bounds survive the binomial factors $2^m$. So the average of $F$ over odd $n\in I$ is $O(e^{-ma}+e^{-cv^7})$. If $D(n)\le a/4$ then $F(n)\ge e^{-ma/2}$, and Markov bounds the proportion of such $n$ by $O(e^{-ma/2}+e^{-cv^7+ma/2})$; as $ma\asymp Kc_1v$, choosing $K$ large in terms of $A$ gives $O((\log Y)^{-A})$. Normalizing by the Mertens product $\asymp\log3Z$ gives the lemma with $C=C_0+1$.
+\end{proof}
+
+\subsection{Divisor sums in mean square}
+
+For $d\ge1$ write $d=d_0d_1$ with $d_0$ composed of primes at most $z$ (with multiplicity) and $(d_1,d_0)=1$. For coefficients $a_d$ put
+\[
+F(t)=\sum_{d\le D}a_d1_{d\mid t},\qquad F_0(t)=\sum_{d\le D}a_d\frac{1_{d_0\mid t}}{d_1},
+\]
+the divisor sum and its model, in which only the divisibility by the small part is kept exactly.
+
+\begin{lemma}[below the square root]\label{lem:almostprime-typeI}
+Let $z=(\log Y)^B$ with fixed $B>1$, $D\le Y^{1/2-\eta}$, and let $a_d=w_d(t)$ be functions on $[3Y/4,2Y]$ with supremum norm plus total variation at most $M$. Then
+\[
+\sum_{n\in I}|((F-F_0)*\lambda)(n)|^2\ll_hYM^2\Big(L^{-h}(\log Y)^3+\frac{(\log Y)^3(\log3z)^3}{z}\Big)+D^2M^2.
+\]
+\end{lemma}
+\status{\LEAN}{Stated in Lean in the setting of this section (E4); not yet proved there.}
+\status{\REF}{Part of Theorem~\ref{thm:almostprime-p2} and Theorem~\ref{thm:almostprime-p3} (referees R2, R1).}
+\begin{proof}
+Expand the square and fix two shifts $s,t$, $\Delta=s-t$. By the Chinese remainder theorem the mean of the product of the centred divisibility indicators for $d,e$ is
+\[
+\frac{1_{(d_0,e_0)\mid\Delta}}{[d_0,e_0]\,[d_1,e_1]}\Big(1_{g\mid\Delta}-\frac1g\Big),\qquad g=(d_1,e_1),
+\]
+and the error after summing over $n$ is $O(M^2)$ per pair (unit errors in the four progression counts, then partial summation against the weights); summing over $d,e\le D$ gives $D^2M^2$. The main term vanishes when $g=1$. For $\Delta=0$ bound the coefficient by $1/[d,e]$, whose sum is $\ll(\log Y)^3$ (write $d=ga$, $e=gb$), and use $\Pr(S=T)=O_h(L^{-h})$. For $\Delta\ne0$ write $[d_1,e_1]=gab$; the sum of $1/(ab)$ is $\ll(\log Y)^2$, the small parts cost $\sum1/[d_0,e_0]=\prod_{p\le z}\frac{1+1/p}{(1-1/p)^2}\ll(\log3z)^3$, and uniformly in $0<|\Delta|\le Y$,
+\[
+\sum_{g>1,\ P^-(g)>z}\frac{1_{g\mid\Delta}+1/g}{g}\ll\frac{\log Y}{z\log z}+\frac1z
+\]
+(the large prime factors of $\Delta$ have reciprocal sum at most $\log Y/(z\log z)$).
+\end{proof}
+
+\begin{lemma}[above the square root]\label{lem:almostprime-dispersion}
+Let $z=(\log Y)^B$ with fixed $B>1$, $D\le Y^{64/125}$, and suppose $d_0\le Y^{1/100}$ whenever $a_d\ne0$.
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item If $|a_d|\le M$, then for an effective absolute $\delta>0$,
+$\displaystyle\sum_{n\in I}|((F-F_0)*\lambda)(n)|^2\ll_hM^2Y\Big[L^{-h}(\log Y)^3+\frac{(\log Y)^3(\log3z)^3}{z}+Y^{-\delta}\Big].$
+\item If $|a_d|\le\tau_3(d)$, then
+$\displaystyle\sum_{n\in I}|((F-F_0)*\lambda)(n)|^2\ll_hY\Big[L^{-h}(\log Y)^{15}+\frac{(\log Y)^7(\log3z)^{23}}{z}+Y^{-\delta}\Big].$
+\end{enumerate}
+\end{lemma}
+\status{\LEAN}{Stated in Lean in the setting of this section (E4); part (ii); not yet proved there.}
+\status{\REF}{Part of Theorem~\ref{thm:almostprime-p2}; referee verdicts SOUND (referees R2 and R1), including Bettin--Chandee on unequal boxes, read in the source, with exponent $\frac{64}{125}\cdot\frac{39}{20}=0.9984<1$, and the $\tau_3$-weighted version, which the referee identified as required by Greaves's hypothesis.}
+\begin{proof}
+\emph{Input.} Bettin--Chandee \cite[Theorem 1]{bettinchandee2018}, applied with numerator support of length one and dyadic outer supports $a\asymp A$, $b\asymp B'$ (not embedded in a balanced box), gives for $u\ne0$ and $R\asymp\max(A,B')$
+\begin{equation}\label{eq:almostprime-bc}
+\Big|\sum_{(a,b)=1}\alpha_a\beta_be\Big(\frac{u\bar a}b\Big)\Big|\ll_\eps\|\alpha\|_2\|\beta\|_2R^{19/20+\eps}\Big(1+\frac{|u|}{AB'}\Big)^{1/2},
+\end{equation}
+since its main term is $(AB')^{7/20}(A+B')^{1/4}\ll R^{19/20}$ and the other term is smaller.
+
+\emph{Poisson.} Smooth with a fixed bump $w$ equal to $1$ on $[1,2]$ and supported in $[1/2,3]$. For fixed shifts $s,t$ with $\Delta=t-s\ne0$ and moduli $d,e$, the conditions $n\equiv s\ (d)$, $n\equiv t\ (e)$ are compatible only if $g=(d,e)$ divides $\Delta$; write $d=ga$, $e=gb$, $(a,b)=1$. Poisson summation in the resulting progression modulo $gab$ gives the main term $Y\hat w(0)/(gab)$ and
+\[
+\frac{Y}{gab}\sum_{\ell\ne0}\hat w\Big(\frac{\ell Y}{gab}\Big)e\Big(\frac{\ell s}{gab}+\frac{\ell(\Delta/g)\bar a}{b}\Big),
+\]
+from solving $(n-s)/(ga)\equiv(\Delta/g)\bar a\pmod b$. Split $a,b$ into dyadic boxes; harmonics with $|\ell|>Y^\rho gAB'/Y$ ($\rho=10^{-4}$) cost $O(Y^{-C})$ by rapid decay. For the others put $u=\ell\Delta/g$, so $|u|/(AB')\ll Y^\rho$, and apply \eqref{eq:almostprime-bc} to $a_{ga}$ and $\overline{a_{gb}}$ with dyadic $\ell^2$ norms $O(M\sqrt A)$, $O(M\sqrt{B'})$; the smooth weight is removed by double partial summation in $\log a,\log b$ at cost $O(Y/(gAB'))$. Summing $O(Y^\rho gAB'/Y)$ harmonics gives $\ll M^2Y^{3\rho/2}\sqrt{AB'}R^{19/20+\eps}\ll M^2Y^{3\rho/2}(D/g)^{39/20+\eps}$; the sum over $g$ converges, there are $O(\log^2Y)$ boxes per $g$, and $(64/125)(39/20)=0.9984$ leaves room for $\eps=10^{-4}$ and $Y^{3\rho/2}$. So the nonzero frequencies cost $O(M^2Y^{1-\delta})$, uniformly in $\Delta\ne0$.
+
+\emph{Centring and diagonal.} The three other products in the centred square involve $d_0$ or $e_0$ in place of $d$ or $e$; their moduli are at most $DY^{1/100}$, so Poisson gives power savings directly. The zero-frequency term of the whole centred product is $Y\hat w(0)$ times the covariance of Lemma~\ref{lem:almostprime-typeI}, bounded as there by $O(M^2Y(\log Y)^3(\log3z)^3/z)$ for $\Delta\ne0$. For $\Delta=0$, $|F(t)|\le M\tau(t)$ and $\sum_{t\asymp Y}\tau(t)^2\ll Y(\log Y)^3$, the model term is bounded through $\sum_{d,e}1/[d,e]$ (as $d_1e_1[d_0,e_0]\ge[d,e]$), and $\Pr(S=T)=O_h(L^{-h})$. This proves (i).
+
+(ii) Replace $M$ by the weights: $\tau_3(ga)\le\tau_3(g)\tau_3(a)$ and $\tau_3(a)^2\le\tau_9(a)$ (split weak compositions of each prime exponent) give dyadic norms $O(\tau_3(g)\sqrt A(\log2Y)^4)$, and $\tau_3(g)^2\le\tau_9(g)$ is summable against $g^{-39/20-\eps}$; the extra logarithms fit in the power margin. In the off-diagonal zero frequency, splitting $d_1=ga$, $e_1=gb$, the sums over $a,b$ cost $(\log Y)^3$ each, the head costs $\prod_{p\le z}\sum_{u,v\ge0}\tau_3(p^u)\tau_3(p^v)p^{-\max(u,v)}\ll(\log3z)^{15}$, the rough gcd costs $O(\log Y/(z\log z))$ (Euler factors $1+9/p+O(p^{-2})$ at $p\mid\Delta$, $p>z$), and the complementary term $\sum_{g>z}\tau_9(g)/g^2\ll z^{-1}(\log3z)^8$. On the diagonal $|F(t)|\le\tau_4(t)$, $\tau_4^2\le\tau_{16}$ with $\sum_{t\asymp Y}\tau_{16}(t)\ll Y(\log Y)^{15}$, and the model term is bounded through $\sum_{d,e}\tau_3(d)\tau_3(e)/[d,e]$.
+\end{proof}
+
+\subsection{Greaves's weighted sieve and the assembly}
+
+\begin{lemma}[Greaves]\label{lem:almostprime-greaves}
+Let $\mathcal A$ be a finite sequence of $N$ squarefree positive integers at most $2Y$ with no prime factor at most $z$, where $z\le(\log Y)^C$ for a fixed $C>0$, let $g(p)=1/p$ for $p>z$, and let $D_0$ satisfy $\log(2Y)/\log D_0<2-\delta_2$ by a fixed margin, where $\delta_2=0.044560$ is Greaves's numerical value (see below). If
+\[
+\sum_{d\le D_0}3^{\omega(d)}\big|\#\mathcal A_d-g(d)N\big|\ll\frac N{(\log Y)^B}
+\]
+for a sufficiently large fixed $B$ depending on $C$, and $Y$ large in terms of $C$ (sum over squarefree $d$ with all prime factors above $z$), then $\mathcal A$ contains an integer with at most two prime factors.
+\end{lemma}
+\status{\LEAN}{Stated in Lean as a named input (E4); Lean statement restricted to $z\le(\log Y)^C$ (matching the applications). No proved theorem in the Lean tree uses it.}
+\status{\KNOWN}{Greaves, Acta Arith.\ 47 (1986) 71--96, Theorem~1 \cite{greaves1986}, with $\delta_2=0.044560$ from (1.4) and \S5 (numerical). Restricted (input audit, 15 December): without the condition $z\le(\log Y)^C$ the statement is stronger than Greaves's Theorem~1 for intermediate $z$; the applications use $z=(\log Y)^B$ and $z=c\log Y$. The value $\delta_2=0.044560$ is Greaves's numerical value (``the author's calculations indicate\dots'', (1.4) and \S5), not a certified bound. The weighted sieve has main term $\gg N\prod_{z<p<D_0}(1-1/p)$ and error a single signed sum of remainders with fixed coefficients $f(d)$, $0\le|f(d)|\le3^{\omega(d)}$; the degree threshold $2-\delta_2$ is as recorded there. The referee required this primary citation and the weighted (not $\ell^1$) form of the hypothesis.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almostprime-p2}]
+Work with odd $n\in I$ and a fixed $h$ chosen below. Let $z=(\log Y)^{B_1}$ with $B_1$ large, $W=\prod_{3\le p\le z}p$, $R=\lceil\log\log Y\rceil$, $D_0=Y^{5119/10000}$ (so $D_0<Y^{64/125}$ and $1/0.5119<1.955440=2-\delta_2$). Let $\mathcal F$ be the set of odd targets with no allowed remainder having at most two prime factors.
+
+\emph{Bad targets.} Remove from $\mathcal F$: the targets for which Lemma~\ref{lem:almostprime-lowertail} (with $Z=z$) fails, so that every remaining target satisfies
+\begin{equation}\label{eq:almostprime-survive}
+\Pr_{S\sim\lambda}\big((n-S,W)=1\big)\gg v^{-(C+1)};
+\end{equation}
+the targets with some allowed argument divisible by $p^2$ for a prime $p>z$ (there are $O(Y/z+\sqrt Y)$ such arguments, each giving at most $L^h$ targets, which is $O(Y/\log^AY)$ for $B_1>h+A+2$); and the targets with some allowed argument having more than $R$ distinct prime factors below $z$ (the number of such arguments is $O(Y(\sum_{p\le z}1/p)^{R+1}/(R+1)!+z^{R+1})$, which saves every fixed power of $\log Y$, as $\sum_{p\le z}1/p=O(\log v)$). Call the remaining set $E$; we may assume $|E|\ge Y/\log^AY$.
+
+\emph{The pooled sequence.} Let $\mathcal A$ be the multiset of all $m=n-s$ with $n\in E$, $s$ an ordered $h$-tuple shift and $(m,W)=1$. Its elements are odd, squarefree, coprime to $W$ and in $[3Y/4,2Y]$, and by \eqref{eq:almostprime-survive} its size is $N\gg|E|L^h/v^{C+1}$. Let $g(d)=1/d$ on squarefree $d$ with prime factors above $z$, $r_E(d)=\#\mathcal A_d-N/d$, and choose the signs \emph{after pooling}: $c_d=3^{\omega(d)}\operatorname{sgn}(r_E(d))$ on these $d\le D_0$, $c_d=0$ otherwise. Consider
+\[
+T(m)=a(m)\sum_{d\le D_0}c_d1_{d\mid m},\qquad a(m)=\sum_{b\mid(m,W),\ \omega(b)\le R}\mu(b),
+\]
+a divisor sum with coefficient $\mu(b)c_d$ at $bd$, bounded by $\tau_3(bd)$, supported on $bd\le D_0z^R\le Y^{64/125}$ with small part $b\le z^R=Y^{o(1)}$. Its model is $a(m)\sum_dc_d/d$. At every argument of a target in $E$, $a(m)=1_{(m,W)=1}$ exactly (no argument has more than $R$ small prime factors). Hence
+\[
+\sum_{n\in E}\big((T-T_0)*\lambda\big)(n)=L^{-h}\sum_{m\in\mathcal A}\sum_dc_d\Big(1_{d\mid m}-\frac1d\Big)=L^{-h}\sum_{d\le D_0}3^{\omega(d)}|r_E(d)|.
+\]
+The signs depend on the whole set $E$, but Lemma~\ref{lem:almostprime-dispersion}(ii) holds for every coefficient sequence, so no union bound is needed. Cauchy--Schwarz and Lemma~\ref{lem:almostprime-dispersion}(ii) (with $B_1$ large in terms of $h,A$) bound the left side by $O_h(\sqrt{|E|Y}(\log Y)^{(15-h)/2})$. Dividing by $N/L^h$,
+\[
+\frac1N\sum_{d\le D_0}3^{\omega(d)}|r_E(d)|\ll_{h,A}v^{C+1}(\log Y)^{(A+15-h)/2}.
+\]
+Choose $h$ so large that this is at most $(\log Y)^{-B}$ with the $B$ of Lemma~\ref{lem:almostprime-greaves}, then $B_1$, then the threshold for $Y$. Since $\log(2Y)/\log D_0<1.9536<2-0.044560$ for large $Y$ (using Greaves's numerical value of $\delta_2$, which is not a certified bound; any $\delta_2<0.0464$ suffices), Lemma~\ref{lem:almostprime-greaves} gives an element of $\mathcal A$ with at most two prime factors, an allowed remainder of some $n\in E$: a contradiction. So $|E|<Y/\log^AY$, which with the removed sets proves the bound for odd targets; add $2^0$ for even targets and sum dyadically.
+\end{proof}
+
+\subsection{Three prime factors by an elementary weight}
+
+\begin{theorem}[$P_3$]\label{thm:almostprime-p3}
+There is an effective $H_0$ such that for every fixed $h\ge H_0$ and $0<A<h-5$, all but $O_{h,A}(Y/(\log Y)^A)$ odd $n\in I$ are a sum of $h$ positive powers of two and an integer $m\ge3Y/4$ with at most three prime factors counted with multiplicity, all at least $Y^{3/20}$.
+\end{theorem}
+\status{\LEAN}{Stated in Lean in the setting of this section (E4); not yet proved there.}
+\status{\REF}{Independent referee verdict SOUND (referee R2, 12 December 2026): routine; Richert weights, bracket $0.331>0$ (in the normalization below, $\log\frac{34}{15}-\log\frac83+\frac9{40}\log\frac{34}9>0$).}
+\begin{proof}
+Let $z=(\log Y)^B$, $W=\prod_{3\le p\le z}p$, $\vartheta=49/100$, $\alpha=3/20$, $b=2/5$, $\beta=7/5$, $D=Y^\vartheta$, $w=Y^\alpha$, $y=Y^b$, $P=\prod_{z<p<w}p$, and $g_p=1-\log p/\log y$ for $w\le p\le y$.
+
+\emph{Detection.} Let $T(t)=1_{(t,P)=1}\big(1-\beta^{-1}\sum_{w\le p\le y,\,p\mid t}g_p\big)$. If $t\in[3Y/4,2Y]$ is odd, coprime to $W$ and to $P$, and not divisible by $p^2$ for any $p\ge w$, then every prime factor is at least $w$, $t$ is squarefree, and if it had four or more prime factors, $\sum_{p\mid t}g_p\ge4-\log(2Y)/\log y=3/2-o(1)>\beta$, so $T(t)<0$. Hence $T(t)>0$ forces at most three prime factors, all at least $Y^{3/20}$.
+
+\emph{A divisor-sum minorant.} With linear-sieve lower weights $\lambda^-_d$ at level $D$ and upper weights $\lambda^{+,p}_d$ at level $D/p$ for the primes dividing $P$ (supported on squarefree divisors of $P$, of absolute value at most $1$; for $D/p<w$ use parameter $1$), put
+\[
+F_0(t)=\sum_{d\le D}\lambda^-_d1_{d\mid t}-\frac1\beta\sum_{w\le p\le y}g_p\sum_{d\le D/p}\lambda^{+,p}_d1_{pd\mid t}=\sum_{d\le D}c_d1_{d\mid t}.
+\]
+Then $F_0\le T$ pointwise, all prime factors of a participating $d$ exceed $z$, and $|c_d|\ll1$ (a participating $d$ has at most $\vartheta/\alpha$ prime factors $\ge w$). With $V(z,w)=\prod_{z<p<w}(1-1/p)\asymp\log z/\log Y$, the linear sieve limits $f(s)=2e^\gamma\log(s-1)/s$ ($2\le s\le4$) and $F(s)=2e^\gamma/s$ ($1\le s\le3$) give
+\[
+\sum_{d\le D}\frac{c_d}d\ge V(z,w)\Big[f(\vartheta/\alpha)-\frac1\beta\int_\alpha^b\Big(1-\frac tb\Big)F\Big(\frac{\vartheta-t}\alpha\Big)\frac{dt}t+o(1)\Big],
+\]
+uniformly since all parameters lie in compact ranges (for $(\vartheta-t)/\alpha<1$ the upper sieve at parameter $1$ still has $F(s)=2e^\gamma/s$ by Mertens). With $K=2e^\gamma\alpha/\vartheta$ the first term is $K\log(34/15)$ and the integral is $K(\log(8/3)-\frac9{40}\log(34/9))<K$, so the bracket divided by $K$ exceeds $\frac45-\frac57+o(1)$ (using $\log\frac{34}{15}>\log\frac94>\frac45$ and $\log\frac83<1$). So $\sum_dc_d/d\gg V(z,w)$.
+
+\emph{Head conditions.} Multiply by $a(t)=\sum_{b\mid(t,W),\,\omega(b)\le R}\mu(b)$ with $R=\lceil\log\log Y\rceil$, which equals $1_{(t,W)=1}$ unless $\omega((t,W))>R$. As in the proof of Theorem~\ref{thm:almostprime-p2}, arguments with $\omega((t,W))>R$ or with $p^2\mid t$ for some $p\ge w$ number $O(Y/\log^CY)$ for every $C$, and each gives $O_h((\log Y)^h)$ targets; remove those targets. On the others, positivity of $(aF_0*\lambda)(n)$ gives an argument with $aF_0>0$, hence $T>0$.
+
+\emph{Variance.} $F=aF_0$ is a divisor sum with bounded coefficients and support at most $Dz^R\le Y^{0.495}$, whose model in the sense of Lemma~\ref{lem:almostprime-typeI} is $a(t)\sum_dc_d/d$. Lemma~\ref{lem:almostprime-typeI} with $B$ large gives squared error $O_h(Y/(\log Y)^{h-3})$. Where the head polynomial matches, $(a*\lambda)(n)$ is the head survival probability, so by Lemma~\ref{lem:almostprime-lowertail} the model is $\gg v^{-C}/\log Y$ outside $O_{h,A}(Y/\log^AY)$ targets. Where $(F*\lambda)(n)\le0$ the error has at least this size, so Chebyshev bounds those targets by $O_h(Yv^{2C}/(\log Y)^{h-5})$, which is $O(Y/\log^AY)$ for $A<h-5$.
+\end{proof}
+
+\subsection{A conditional fixed-budget saving for primes}
+
+The local model for primes at a fixed budget is positive for almost all targets, and one prime-specific estimate would turn that into a logarithmic saving. Let $z=c\log Y$ with $c>0$ small enough that $2W\le Y^{1/4}$ for $W=\prod_{3\le p\le z}p$, let $p_1(t)=1_{t\text{ prime}}\log t$, $R(n)=\Ex_{s\sim\lambda}p_1(n-s)$, $m_z(t)=2\frac W{\varphi(W)}1_{t\text{ odd},\,(t,W)=1}$ and $M(n)=\Ex_{s\sim\lambda}m_z(n-s)$. For $S,T$ independent with law $\lambda$ let $\Delta=S-T$ and
+\[
+\mathfrak S(\Delta)=2\prod_{p\ge3}\frac{1-\nu_p(\Delta)/p}{(1-1/p)^2},\qquad\nu_p(\Delta)=1+1_{p\nmid\Delta},
+\]
+the Hardy--Littlewood singular series for the pair $(t,t+\Delta)$, and $\mathfrak S_z$ its truncation to $p\le z$.
+
+\begin{hypothesis}[one-sided pair correlation on Hamming shifts]\label{hyp:almostprime-H}
+For a fixed $h$ and some fixed $b>0$,
+\[
+\Ex_{S,T}\Big[1_{\Delta\ne0}\sum_{n\in I}p_1(n-S)p_1(n-T)\Big]\le Y\,\Ex_{S,T}\big[1_{\Delta\ne0}\mathfrak S(\Delta)\big]+O_h\Big(\frac Y{\log^bY}\Big).
+\]
+\end{hypothesis}
+\status{\LEAN}{Stated in Lean (E4).}
+
+\begin{theorem}[conditional saving]\label{thm:almostprime-cond}
+There is an effective $h_0$ such that for every fixed $h\ge h_0$ the following holds. (i) All but $O_h(Y(\log\log Y)^C/\log Y)$ odd $n\in I$ have $M(n)\gg(\log\log Y)^{-C}$. (ii) If Hypothesis~\ref{hyp:almostprime-H} holds for this $h$, then $E_{h+1}(X)\ll_{h,b'}X/(\log X)^{b'}$ for every fixed $0<b'<\min(b,1/2)$.
+\end{theorem}
+\status{\LEAN}{(ii) is Lean as a deduction (E4, \nolinkurl{E4.thm78ii_of_inputs}) from (i) and the four estimates of the proof (second moment, cross term, truncation of $\mathfrak S$, prime diagonal) under Hypothesis~\ref{hyp:almostprime-H}, giving $E_{h+1}(X)\ll X/(\log X)^{b'}$ for every $0<b'<\min(b,\frac12)$; (i) and those estimates are stated, with Lemma~\ref{lem:almostprime-greaves} as a named input.}
+\status{\COND}{Part (ii) is a refereed implication from Hypothesis~\ref{hyp:almostprime-H}; part (i) is unconditional. Independent referee verdict SOUND (referee R1, 12 December 2026, claim 6), now unconditional apart from (H) because the subgroup lemma it used was refereed. The referee noted that (H) needs the leading constant exactly $1$ (any fixed larger factor leaves a non-decaying error) and yields only a saving $\log^{b'}$ with $b'<1/2$; it says nothing about primes by itself.}
+\begin{proof}
+(i) For odd $n$ let $M_\infty(n)$ be $M(n)$ with each exponent uniform modulo $\ord_W(2)$; by \eqref{eq:cong-survival}, $M_\infty(n)\gg(\log3z)^{-C_0}$. On $\Z/W\Z$ the normalized coprimality weight has Fourier coefficient $\mu(q)/\varphi(q)$ at reduced frequencies $a/q$, $q\mid W$. With $U_L(a/q)=L^{-1}\sum_{j\le L}e(a2^j/q)$ and $U_\infty$ the full-period average, if $L=bd_q+r$ ($0\le r<d_q$) a single draw visits $r$ residues $b+1$ times and the others $b$ times, so $\frac1q\sum_a|U_L(a/q)-U_\infty(a/q)|^2=r(d_q-r)/(L^2d_q)\le L^{-1}$. With $|u^h-v^h|\le h|u-v|$ and Parseval on $\Z/W\Z$,
+\[
+\frac1W\sum_{n\bmod W}|M(n)-M_\infty(n)|^2\ll\frac{h^2}L\sum_{q\mid W}\frac q{\varphi(q)^2}\ll\frac{h^2\log3z}L.
+\]
+Summing over odd $n\in I$ (each residue at most $Y/W+2$ times) and applying Chebyshev at half the lower bound gives (i).
+
+(ii) \emph{Second moment of the model.} Periodic counting modulo $2W$ gives $\sum_{n\in I}M(n)^2=Y\,\Ex\mathfrak S_z(\Delta)+O(W(\log z)^2)$.
+
+\emph{Cross term.} Uniformly in the shifts, $\sum_{n\in I}R(n)M(n)=Y\,\Ex\mathfrak S_z(\Delta)+O(Y/\log Y)$. For fixed shifts the cross term is $2\frac W{\varphi(W)}\sum_{q\mid W}\mu(q)\sum_{p\in I-s,\ p\equiv-\Delta\,(q)}\log p$; the inner sum is empty if $(\Delta,q)>1$. Split primitive characters at $D_0=(\log Y)^{B}$. For conductors $d>D_0$, the effective Vaughan mean-value inequality \cite[Theorem 1.2]{akbaryhambrook2015}, applied dyadically, bounds the contribution by $(Y/D_0+Y^{5/6})(\log Y)^7$ after summing imprimitive lifts, and replacing $\Lambda$ by $p_1$ costs $O(Y^{3/4}\log^2Y)$. For $d\le D_0$ use the explicit formula at height $T_0=e^{\sqrt{\log Y}}$: the effective zero-free region gives $1-\Re\rho\gg1/\sqrt{\log Y}$ except possibly for real zeros of real characters, the zeros with $\Re\rho\ge1/2$ contribute $Ye^{-c_1\sqrt{\log Y}}(\log Y)^{O(1)}$ per character, and those with $\Re\rho<1/2$ contribute $O(Y^{1/2}T_0\log Y)$ (use $(b^\rho-a^\rho)/\rho=\int_a^bx^{\rho-1}dx$). The principal terms sum to $Y\mathfrak S_z(\Delta)+O((\log z)^2)$. A possible real zero $\beta$ of conductor $r\mid W$ contributes $\ll Ye^{-u_\beta}(\log3z)^2/\varphi(r)$ with $u_\beta=(1-\beta)\log Y$; the log-free density estimate gives $\sum_{u_\beta\ge U}e^{-u_\beta}\ll e^{-U/2}$, small conductors $r\le(\log Y)^{3/2}$ have $u_\beta\gg(\log Y)^{1/4}/(\log\log Y)^2$ effectively, and larger ones have $\varphi(r)\gg r^{3/4}$. No ineffective Siegel--Walfisz bound is used.
+
+\emph{Truncating the singular series.} $\Ex[1_{\Delta\ne0}|\mathfrak S(\Delta)-\mathfrak S_z(\Delta)|]\ll(\log Y)^{-1/2}$: $\mathfrak S_z\ll\log z$, the logarithm of the tail is $O(1/z+\sum_{p>z,\,p\mid\Delta}1/p)=O(1/\log z)$ as $|\Delta|\le Y/4$, and $\Pr(p\mid\Delta)\le1/d(p)+1/L$ conditional on all but one exponent; summing $1/(p\,d(p))$ over dyadic bands $(V,2V]$, $V\ge z/2$, gives $O(V^{-1/2}/\log V)$ per band (at most $O(d/\log V)$ primes in a band divide $2^d-1$ for $d\le\sqrt V$).
+
+\emph{Conclusion.} The prime diagonal contributes $O_h(Y\log Y/L^h)$. Combining (H) with these three estimates, $\sum_{n\in I}(R(n)-M(n))^2\ll_hY/\log^{\min(b,1/2)}Y$ (the nonnegative local diagonal may be dropped). On the targets of (i), $M(n)\gg(\log\log Y)^{-C}$, while an exception at budget $h$ (odd prime, $h$ powers) has $R(n)=0$; Chebyshev gives $O(Y(\log\log Y)^{2C}/\log^{\min(b,1/2)}Y)$ exceptions. Parity costs one power.
+\end{proof}
+
+The masking model of Theorem~\ref{thm:barriers-mask} explains why (H) cannot be replaced by conventional major-arc, progression or individual exponential-sum estimates: (H) is a statement about the primes on the sparse set of Hamming-shift differences.

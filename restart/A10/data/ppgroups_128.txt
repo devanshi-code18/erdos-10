@@ -1,0 +1,36 @@
+p=2: primes [3, 5, 17, 257, 641, 65537, 274177, 6700417, 67280421310721]  base [3, 5, 17, 257, 641]  S_base_min=0.40878  sum kappa(rest)=0.00435  sigma_p >= 0.81014
+p=3: primes [7, 73, 2593, 71119, 262657, 97685839]  base [7, 73, 2593]  S_base_min=0.75262  sum kappa(rest)=0.00335  sigma_p >= 0.88665
+p=5: primes [31, 601, 1801, mpz(269089806001), 4710883168879506001]  base [31, 601, 1801]  S_base_min=0.94816  sum kappa(rest)=0.00001  sigma_p >= 0.98194
+p=7: primes [127, 4432676798593]  base [127]  S_base_min=0.98251  sum kappa(rest)=0.00005  sigma_p >= 0.99025
+p=11: primes [23, 89, 727, 1786393878363164227858270210279]  base [23, 89, 727]  S_base_min=0.93033  sum kappa(rest)=0.00000  sigma_p >= 0.98502
+p=13: primes [8191]  base [8191]  S_base_min=0.99727  sum kappa(rest)=0.00000  sigma_p >= 0.99739
+p=17: primes [131071]  base [131071]  S_base_min=0.99878  sum kappa(rest)=0.00000  sigma_p >= 0.99879
+p=19: primes [524287]  base [524287]  S_base_min=0.99913  sum kappa(rest)=0.00000  sigma_p >= 0.99913
+p=23: primes [47, 178481]  base [47, 178481]  S_base_min=0.97682  sum kappa(rest)=0.00000  sigma_p >= 0.99806
+p=29: primes [233, 1103, 2089]  base [233, 1103]  S_base_min=0.99336  sum kappa(rest)=0.00123  sigma_p >= 0.99779
+p=31: primes [2147483647]  base []  S_base_min=1.00000  sum kappa(rest)=0.00020  sigma_p >= 0.99980
+p=37: primes [223, 616318177]  base [223]  S_base_min=0.99514  sum kappa(rest)=0.00012  sigma_p >= 0.99951
+p=41: primes [13367, 164511353]  base [13367]  S_base_min=0.99965  sum kappa(rest)=0.00009  sigma_p >= 0.99964
+p=43: primes [431, 9719, 2099863]  base [431, 9719]  S_base_min=0.99668  sum kappa(rest)=0.00008  sigma_p >= 0.99902
+p=47: primes [2351, 4513, 13264529]  base [2351, 4513]  S_base_min=0.99861  sum kappa(rest)=0.00006  sigma_p >= 0.99920
+p=53: primes [6361, 69431, 20394401]  base [6361]  S_base_min=0.99968  sum kappa(rest)=0.00016  sigma_p >= 0.99969
+p=59: primes [179951, 3203431780337]  base [179951]  S_base_min=0.99988  sum kappa(rest)=0.00003  sigma_p >= 0.99986
+p=61: primes [2305843009213693951]  base []  S_base_min=1.00000  sum kappa(rest)=0.00003  sigma_p >= 0.99997
+p=67: primes [193707721, 761838257287]  base [193707721]  S_base_min=0.99998  sum kappa(rest)=0.00002  sigma_p >= 0.99996
+p=71: primes [228479, 48544121, 212885833]  base [228479]  S_base_min=0.99995  sum kappa(rest)=0.00003  sigma_p >= 0.99992
+p=73: primes [439, 2298041, 9361973132609]  base [439]  S_base_min=0.99762  sum kappa(rest)=0.00005  sigma_p >= 0.99986
+p=79: primes [2687, 202029703, 1113491139767]  base [2687]  S_base_min=0.99904  sum kappa(rest)=0.00002  sigma_p >= 0.99939
+p=83: primes [167, 57912614113275649087721]  base [167]  S_base_min=0.99390  sum kappa(rest)=0.00001  sigma_p >= 0.99988
+p=89: primes [618970019642690137449562111]  base []  S_base_min=1.00000  sum kappa(rest)=0.00001  sigma_p >= 0.99999
+p=97: primes [11447, 13842607235828485645766393]  base [11447]  S_base_min=0.99985  sum kappa(rest)=0.00001  sigma_p >= 0.99993
+p=101: primes [mpz(7432339208719), 341117531003194129]  base []  S_base_min=1.00000  sum kappa(rest)=0.00001  sigma_p >= 0.99999
+p=103: primes [mpz(2550183799), 3976656429941438590393]  base []  S_base_min=1.00000  sum kappa(rest)=0.00001  sigma_p >= 0.99999
+p=107: primes [162259276829213363391578010288127]  base []  S_base_min=1.00000  sum kappa(rest)=0.00000  sigma_p >= 1.00000
+p=109: primes [mpz(745988807), 870035986098720987332873]  base []  S_base_min=1.00000  sum kappa(rest)=0.00001  sigma_p >= 0.99999
+p=113: primes [3391, 23279, 65993, 1868569, 1066818132868207]  base [3391, 23279]  S_base_min=0.99955  sum kappa(rest)=0.00010  sigma_p >= 0.99980
+p=127: primes [170141183460469231731687303715884105727]  base []  S_base_min=1.00000  sum kappa(rest)=0.00000  sigma_p >= 1.00000
+T=128: min over all classes of sigma_3(n; prime-power-order primes, order <= T) >= 0.67879
+
+real	0m17.758s
+user	0m17.614s
+sys	0m2.027s

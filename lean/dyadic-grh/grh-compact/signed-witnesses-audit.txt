@@ -1,0 +1,139 @@
+'Erdos10.Explicit.Signed.signedUncondMajor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.signedGRHMajor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.pnt_from_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.primeSpectrum_PP_fixedCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.tendsto_pure_compactTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.tendsto_poly_compactTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.uncond_pair_of_JT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.uncond_seed_of_prior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.full_singular_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prRadialInput_of_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.shortened_radius_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeatLocal_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeat_minor_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeat_minor_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos10.Explicit.Signed.signed_k10_uncond_09032_cert (ε₀ : ℝ) (he₀ : 0 < ε₀) (he₁ : ε₀ < 1)
+  (hA : 2 * (1 + Erdos10.Variance.DeltaK 1) ≤ Erdos10.Explicit.Signed.a1cap)
+  (hCap : Erdos10.Explicit.Signed.WitnessLowCaps) (h3 : Erdos10.Variance.DeltaK 3 ≤ Erdos10.Explicit.Signed.momentCap 3)
+  (hMaj : ∀ j ∈ {2, 3, 4, 7, 9, 10}, Erdos10.Uncond.MajorArcInput j ε₀) (hSeed : Erdos10.Uncond.MajorArcSeedInput ε₀)
+  (hJT : Erdos10.Explicit.Signed.JohnstonTrudgianProp2) (hSup : Erdos10.Uncond.MinorArcInput ε₀)
+  (hLi : Erdos10.Explicit.Signed.LiLiuProp52) (hPR : Erdos10.Explicit.Signed.PRCor2Printed) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ↑{n ∈ Erdos10.Uncond.oddUpTo X | ¬Erdos10.Explicit.IsRep 10 n}.card ≤ (9032 / 1000000 + ε) * (X / 2)
+'Erdos10.Explicit.Signed.signed_k10_uncond_09032' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.signed_k10_uncond_09032_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K9._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Explicit.Signed.largeValuesInput_of_printedCor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prRadialInput_of_printedCor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Erdos10.Explicit.Signed.signed_k10_grh_prefix_01656_cert
+  (hA : 2 * (1 + Erdos10.Variance.DeltaK 1) ≤ Erdos10.Explicit.Signed.a1cap)
+  (hCap : Erdos10.Explicit.Signed.WitnessLowCaps) (hLi : Erdos10.Explicit.Signed.LiLiuProp52)
+  (hPR : Erdos10.Explicit.Signed.PRCor1Printed) (hJT : Erdos10.Explicit.Signed.JohnstonTrudgianProp2) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ↑{n ∈ Erdos10.Uncond.oddUpTo X | ¬Erdos10.Explicit.IsRep 10 n}.card ≤ (1656 / 1000000 + ε) * (X / 2)
+Erdos10.Explicit.Signed.signed_k10_grh_window_01954_cert
+  (hA : 2 * (1 + Erdos10.Variance.DeltaK 1) ≤ Erdos10.Explicit.Signed.a1cap)
+  (hCap : Erdos10.Explicit.Signed.WitnessLowCaps) (hLi : Erdos10.Explicit.Signed.LiLiuProp52)
+  (hPR : Erdos10.Explicit.Signed.PRCor1Printed) (hS : Erdos10.Explicit.Signed.SelbergWindowInput) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ↑{n ∈ Erdos10.Explicit.targets X | ¬Erdos10.Explicit.IsRep 10 n}.card ≤ (1954 / 1000000 + ε) * (X / 2)
+'Erdos10.Explicit.Signed.signed_k10_grh_prefix_01656' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.signed_k10_grh_window_01954' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.signed_k10_grh_prefix_01656_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K9._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Explicit.Signed.signed_k10_grh_window_01954_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K7_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_K9_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_K9._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Explicit.Signed.deltaPoly_uncond10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.deltaPoly_grhPrefix10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.deltaPoly_grhWindow10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeatLocal_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeat_minor_uncond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeat_minor_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.repeat_factor_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]

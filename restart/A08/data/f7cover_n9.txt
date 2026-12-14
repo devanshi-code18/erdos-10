@@ -1,0 +1,26 @@
+p=7 n=9 irreducibles=4483696
+d=0 count=4483696
+d=1 count=33489280
+d=2 count=2380631
+maxd=2
+far f: t^9 + 3 t^1
+far f: t^9 + 5 t^1
+far f: t^9 + 6 t^1
+far f: t^9 + 2 t^1 + 1 t^2
+far f: t^9 + 3 t^1 + 1 t^2
+far f: t^9 + 6 t^1 + 1 t^2
+far f: t^9 + 1 t^1 + 2 t^2
+far f: t^9 + 3 t^1 + 2 t^2
+far f: t^9 + 5 t^1 + 2 t^2
+far f: t^9 + 4 t^1 + 3 t^2
+far f: t^9 + 5 t^1 + 3 t^2
+far f: t^9 + 6 t^1 + 3 t^2
+far f: t^9 + 4 t^1 + 4 t^2
+far f: t^9 + 5 t^1 + 4 t^2
+far f: t^9 + 6 t^1 + 4 t^2
+far f: t^9 + 1 t^1 + 5 t^2
+far f: t^9 + 3 t^1 + 5 t^2
+far f: t^9 + 5 t^1 + 5 t^2
+far f: t^9 + 2 t^1 + 6 t^2
+far f: t^9 + 3 t^1 + 6 t^2
+d(t^n)=1

@@ -1,0 +1,11 @@
+Build completed successfully (9074 jobs).
+Erdos10.WeightedBarrier.weighted_moment_barrier : WeightedMomentBarrierStatement
+Erdos10.WeightedBarrier.no_black_box_below_cRH : NoBlackBoxBelowStatement
+Erdos10.WeightedBarrier.weighted_moment_barrier_sharp : SharpnessStatement
+Headline declarations: exactly the three standard axioms
+Erdos10.WeightedBarrier.weighted_moment_barrier: [propext, Classical.choice, Quot.sound]
+Erdos10.WeightedBarrier.no_black_box_below_cRH: [propext, Classical.choice, Quot.sound]
+Erdos10.WeightedBarrier.weighted_moment_barrier_sharp: [propext, Classical.choice, Quot.sound]
+Erdos10.WeightedBarrier.budget_eventually_of_selberg: [propext, Classical.choice, Quot.sound]
+Erdos10.WeightedBarrier.no_short_mersenne_powerlist: [propext, Classical.choice, Quot.sound]
+leanchecker E5.WeightedMomentBarrier: passed

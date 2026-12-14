@@ -1,0 +1,157 @@
+\section{Integers that need four powers}\label{sec:lower}
+
+Any admissible budget in Erd\H{o}s \#10 is at least $4$. This section records the count of integers that need four powers, with the improved constant $32/9$ in place of the constant $4$ of Ding, Sun and Zhao.
+
+\subsection{The known construction}
+
+\begin{theorem}[Ding--Sun--Zhao]\label{thm:lower-dsz}
+For every fixed $\eta>0$ and all sufficiently large $x$,
+\begin{align*}
+N(x)&:=\#\{n\le x \text{ odd}:\ n\neq p+2^a+2^b \text{ for all primes } p \text{ and } a,b\ge0\}\\
+&\gg_\eta x\exp\Big(-(4+\eta)\frac{\log\log\log x}{\log\log x}\log x\Big).
+\end{align*}
+\end{theorem}
+\status{\KNOWN}{\cite[Theorem 1.1]{dingsunzhao2026}. Earlier lower bounds: $N(x)\gg\log\log x$ (Crocker \cite{crocker1971}); $x^{1-o(1)}$ (Pan \cite{pan2011}).}
+
+That fewer than four powers do not suffice for even $n$, which follows from Crocker's construction and the parity argument, was verified in Lean in 2026, as the formal-conjectures variant \nolinkurl{Erdos10.erdos_10.variants.grechuk} \cite{e0010}.
+
+
+An odd $n$ counted by $N(x)$ has $f(n)\ge3$ unless $n$ is prime: one power $2^a$ with $a\ge1$ splits as $2^{a-1}+2^{a-1}$, a unit power $n=p+1$ forces $p=2$ and $n=3$, and $p=2$ with two powers is of the excluded form. Theorem~\ref{thm:lower-main} is proved by modifying the proof of Theorem~\ref{thm:lower-dsz}, so we give that proof in full with the modification built in. Its inputs are the following.
+
+\begin{lemma}[Fermat numbers]\label{lem:lower-fermat}
+Let $F_s=2^{2^s}+1$. (i) If $b-a=2^su$ with $u$ odd, then $F_s\mid 2^a+2^b$. (ii) Every prime $\gamma\mid F_s$ has $\ord_\gamma(2)=2^{s+1}$ and $\gamma\equiv1\pmod{2^{s+1}}$. (iii) $\prod_{s<m}F_s=2^{2^m}-1$.
+\end{lemma}
+\status{\LEAN}{Fully kernel-checked (E5).}
+\status{\KNOWN}{Classical; \cite[Lemmas 2.1, 2.2]{dingsunzhao2026}.}
+
+\begin{lemma}[Stewart]\label{lem:lower-stewart}
+Let $\Phi_d$ be the $d$-th cyclotomic polynomial and $q_d=P^+(\Phi_d(2))$, the largest prime factor. There are absolute constants $d_0$ and $c_0>0$ with $q_d>d\exp(c_0\log d/\log\log d)$ for $d\ge d_0$. Consequently $\sum_{d\ge d_0}1/q_d<\infty$ and $\ord_{q_d}(2)=d$ for $d>d_0$.
+\end{lemma}
+\status{\KNOWN}{Stewart \cite[Theorem 1]{stewart2013} with $(\alpha,\beta)=(2,1)$; the order statement because a prime $q\mid\Phi_d(2)$ with $q\nmid d$ has $\ord_q(2)=d$ \cite[Exercise 1.5.29]{murty2008}. As used in \cite[Lemma 2.3]{dingsunzhao2026}.}
+
+\begin{lemma}[Brun--Titchmarsh]\label{lem:lower-bt}
+There is an absolute constant $C_1$ such that for $W\le x^{1/3}$, integers $\beta,c$ with $\gcd(\beta-c,W)=1$ and $\mathcal S=\{n\le x: n\equiv\beta\pmod W\}$,
+\[
+\#\{n\in\mathcal S:\ n-c \text{ prime}\}\le C_1\frac{|\mathcal S|}{\log x}\frac{W}{\varphi(W)}.
+\]
+\end{lemma}
+\status{\KNOWN}{\cite[Theorem 3.7]{halberstamrichert1974}; as stated in \cite[Lemma 2.4]{dingsunzhao2026}.}
+
+\subsection{A second large prime for orders $d\equiv4\pmod 8$}
+
+\begin{lemma}[Aurifeuillian halves as norms]\label{lem:lower-aurif}
+Let $g=1+i\in\Z[i]$, let $m\ge3$ be odd, and put $A^-_m=2^m-2^{(m+1)/2}+1$, $A^+_m=2^m+2^{(m+1)/2}+1$, so that $A^-_mA^+_m=2^{2m}+1$. Then
+\[
+\{\,N(1-g^m),\ N(1-(-g)^m)\,\}=\{A^-_m,A^+_m\},
+\]
+where $N$ is the norm from $\Q(i)$. The two halves are coprime. If a prime ideal $\mathfrak P$ of $\Z[i]$ is a primitive divisor of $(\epsilon g)^m-1$ (it divides $(\epsilon g)^m-1$ and no $(\epsilon g)^j-1$ with $j<m$), $\epsilon=\pm1$, then its norm $p$ is a rational prime with $\ord_p(2)=4m$, $p$ splits in $\Z[i]$, and $p\mid N(1-(\epsilon g)^m)$.
+\end{lemma}
+\status{\LEAN}{Fully kernel-checked (E5).}
+\status{\REF}{Part of the proof of Theorem~\ref{thm:lower-main}; referee verdict SOUND (referee R3, 12 December 2026). The referee also checked the halves identity and coprimality for odd $m<2001$; the program \texttt{aurif\_gauss.py} checks the identity and the order claim for odd $m<80$.}
+\begin{proof}
+We have $g^2=2i$, so $\Re(g^m)=2^{m/2}\cos(m\pi/4)=\pm2^{(m-1)/2}$ for odd $m$, and $N(1\mp g^m)=1+2^m\mp2\Re(g^m)$; the two signs give $A^-_m$ and $A^+_m$. Both halves are odd and differ by $2^{(m+3)/2}$, so they are coprime. In the residue field $\Z[i]/\mathfrak P$ the element $\epsilon g$ has order $m$ by primitivity; as $m$ is odd, $g^2=(\epsilon g)^2=2i$ also has order $m$, and $2=-i\,g^2$ has order $\lcm(4,m)=4m$ because $-i$ has order $4$ and the residue characteristic is odd. Since $2$ lies in the prime field, $4m\mid p'-1$ where $p'$ is the residue characteristic, so $p'\equiv1\pmod4$ splits, the residue degree is $1$, and the norm $p=N\mathfrak P=p'$ is a rational prime with $\ord_p(2)=4m$. Finally $\mathfrak P\mid(\epsilon g)^m-1$ gives $p\mid N(1-(\epsilon g)^m)$.
+\end{proof}
+
+\begin{lemma}[second large prime]\label{lem:lower-hong}
+There is $n_0$ such that for every odd $m\ge n_0$ and each of the two halves $A^\pm_m$ there is a prime $q$ dividing that half with $\ord_q(2)=4m$ and $q>m\exp(0.0001\log m/\log\log m)$.
+\end{lemma}
+\status{\LEAN}{Lean (E5), modulo Hong's inequality (3.1) and Schinzel's theorem.}
+\status{\REF}{Part of the proof of Theorem~\ref{thm:lower-main} (referee R3); rests on \cite[inequality (3.1)]{hong2022} and Schinzel's lemma \cite[Proposition 2.4(2)]{hong2022}, as the referee required.}
+\begin{proof}
+Let $\gamma=\epsilon g$, an algebraic integer of degree $2$ that is not a root of unity, with $\epsilon$ chosen so that $N(1-\gamma^m)$ is the given half (Lemma~\ref{lem:lower-aurif}). Hong's theorem is proved through the following inequality, (3.1) in \cite{hong2022}: for such $\gamma$ and $n\ge n_0(D_K)$, the largest rational prime $P$ lying under a prime ideal dividing $\Phi_n(\gamma)$ satisfies $P>n\exp(0.0001\log n/\log\log n)$. (The statement of \cite[Theorem 1.2]{hong2022} only gives a prime ideal dividing $\gamma^n-1$; we use the inequality from its proof.) Take $n=m$. By Schinzel's lemma (stated in \cite[Proposition 2.4(2)]{hong2022} for $m\ge2^{d+1}=8$, $d=2$ the degree; here $m\ge n_0$ is large), a prime ideal dividing $\Phi_m(\gamma)$ that is not a primitive divisor of $\gamma^m-1$ lies over a prime dividing $m$; since $P>m$, the ideal over $P$ is primitive. Lemma~\ref{lem:lower-aurif} then gives $\ord_P(2)=4m$ and $P\mid N(1-\gamma^m)$. For $K=\Q(i)$ the referee records $n_0=\exp\exp(10^{10})$.
+\end{proof}
+
+\subsection{The improved count}
+
+\begin{theorem}[constant $32/9$]\label{thm:lower-main}
+For every fixed $\eta>0$ and all sufficiently large $x$,
+\[
+N(x)\ \gg_\eta\ x\exp\Big(-\big(\tfrac{32}{9}+\eta\big)\frac{\log\log\log x}{\log\log x}\log x\Big).
+\]
+The same lower bound holds for the number of even $n\le x$ with $f(n)\ge4$.
+\end{theorem}
+\status{\LEAN}{Lean, modulo Stewart, Hong (3.1), Schinzel and Brun--Titchmarsh: \nolinkurl{E5.thm_4_7}, standard axioms only, with the exact scale $32/9+\eta$ for both the odd count $N(x)$ and the even budget-three exceptions. With Lemmas~\ref{lem:lower-fermat}, \ref{lem:lower-aurif}, \ref{lem:lower-hong} and Proposition~\ref{prop:lower-elementary}, all of this section is in Lean modulo those four inputs.}
+\status{\REF}{Independent referee verdict SOUND (referee R3, 12 December 2026), with the citation of Hong corrected to inequality (3.1) plus Schinzel's lemma as above; the referee read Section 3 of \cite{dingsunzhao2026} in source and checked that adding the second prime keeps every step. Purely asymptotic.}
+
+\begin{proof}
+We follow the proof of \cite[Theorem 1.1]{dingsunzhao2026} and change only the supply of primes. Fix $\eta>0$; $x$ is large. Put
+\[
+H=\lfloor\log x/\log2\rfloor,\qquad K=\Big\lfloor\frac{\log\log x}{(32/9+\eta/2)\log\log\log x}\Big\rfloor,
+\]
+choose $m$ with $K\le H/2^m<2K$, let $A$ be a large absolute constant chosen at the end, and put $L=\log(AK)$. Choose $\delta>0$ depending on $\eta$ with $\tfrac{32}{9}(1+\delta)<\tfrac{32}{9}+\tfrac{\eta}{2}$, and define $M$ by $\log M=\tfrac{16}{9}(1+\delta)K\log K$.
+
+\emph{Items.} Let $\mathcal D^*=\{d: d_0\le d\le M,\ d\text{ not a power of }2\}$, with $d_0$ from Lemma~\ref{lem:lower-stewart}. Each $d\in\mathcal D^*$ contributes the prime $q_d$ of Lemma~\ref{lem:lower-stewart}. Each $d=4j\in\mathcal D^*$ with $j$ odd and $j\ge n_0$ contributes a second prime $q'_d$: by Lemma~\ref{lem:lower-hong} with $m=j$, applied to the half of $2^{2j}+1$ that does \emph{not} contain $q_d$ (here $q_d\mid\Phi_d(2)\mid2^{2j}+1=A^-_jA^+_j$ and the halves are coprime, so $q_d$ lies in exactly one), there is a prime $q'_d$ in the other half with $\ord_{q'_d}(2)=d$ and $q'_d>j\exp(0.0001\log j/\log\log j)$. An \emph{item} is one of these primes $q$, with weight $1/\ord_q(2)$. The total weight is
+\[
+\sum_{d\in\mathcal D^*}\frac1d+\sum_{\substack{d\le M,\ d\equiv4\ (8)\\ d\ge4n_0}}\frac1d=\log M+\tfrac18\log M-O_{n_0,d_0}(1)=\tfrac98\log M-O(1)=2(1+\delta)K\log K-O(1).
+\]
+Since $(2K+1)L=2K\log K+O_A(K)$ and every weight is at most $1/d_0$, a greedy assignment splits the items into disjoint families $\mathcal I_t$, $0\le t\le 2K$, with
+\begin{equation}\label{eq:lower-mass}
+\sum_{q\in\mathcal I_t}\frac{1}{\ord_q(2)}\ge L\qquad(0\le t\le2K).
+\end{equation}
+For $0\le s<m$ choose a prime $\gamma_s\mid F_s$.
+
+\emph{Distinctness.} The primes $2$, $\gamma_s$ ($s<m$), $q_d$ and $q'_d$ are pairwise distinct: the $\gamma_s$ are distinct since Fermat numbers are pairwise coprime; $\ord(\gamma_s)=2^{s+1}$ is a power of two while every item has order in $\mathcal D^*$; items of different orders differ; and $q_d\ne q'_d$ because they lie in coprime halves. Put
+\[
+W_0=\prod_{s<m}\gamma_s,\qquad W_1=\prod_{t}\prod_{q\in\mathcal I_t}q,\qquad W=32\,W_0W_1 .
+\]
+(The factor $32$ replaces the factor $2$ of \cite{dingsunzhao2026}; it is used only for the even statement.)
+
+\emph{Random residues.} For each $t$ and each $q\in\mathcal I_t$ choose $r_{t,q}\bmod \ord_q(2)$ independently and uniformly. For $0\le a\le H$ let $U_{a,t}$ be the event that $a\not\equiv r_{t,q}\pmod{\ord_q(2)}$ for all $q\in\mathcal I_t$. The residues of distinct primes are independent even when two primes share an order, so by \eqref{eq:lower-mass}
+\[
+\Pr(U_{a,t})=\prod_{q\in\mathcal I_t}\Big(1-\frac1{\ord_q(2)}\Big)\le e^{-L}=\frac1{AK}.
+\]
+The expected number of uncovered pairs $(a,t)$ is at most $(2K+1)(H+1)/(AK)\le3(H+1)/A$, so we may fix residues with at most $4H/A$ uncovered pairs.
+
+\emph{The class.} By distinctness and the Chinese remainder theorem choose $\beta\bmod W$ with
+\[
+\beta\equiv31\ (\mathrm{mod}\ 32),\qquad \beta\equiv0\ (\mathrm{mod}\ W_0),\qquad \beta\equiv2^{r_{t,q}}\big(1+2^{t2^m}\big)\ (\mathrm{mod}\ q)\quad(q\in\mathcal I_t,\ 0\le t\le2K),
+\]
+and let $\mathcal S=\{n\le x: n\equiv\beta\pmod W\}$.
+
+\emph{Size of $W$.} By Lemma~\ref{lem:lower-fermat}(iii), $\log W_0<2^m\log2\le H\log2/K\le\log x/K\le(\tfrac{32}{9}+\tfrac{2\eta}{3})\frac{\log\log\log x}{\log\log x}\log x$. Two items of the same order $d$ both divide $\Phi_d(2)$, so their logarithms add up to at most $\log\Phi_d(2)<d$; hence $\log W_1\le\sum_{d\le M}d\le M^2$. Now $2\log M=\tfrac{32}{9}(1+\delta)K\log K$ and $K\log K=(1/(32/9+\eta/2)+o(1))\log\log x$, so $2\log M\le(1-c_\eta)\log\log x$, $M^2\le(\log x)^{1-c_\eta}$ and $\log W_1=o\big(\frac{\log\log\log x}{\log\log x}\log x\big)$. Therefore
+\begin{equation}\label{eq:lower-W}
+\log W\le\big(\tfrac{32}{9}+\eta\big)\frac{\log\log\log x}{\log\log x}\log x,
+\end{equation}
+in particular $W\le x^{1/3}$ and $|\mathcal S|=x/W+O(1)$.
+
+\emph{$W/\varphi(W)$ is bounded.} $\sum_{q\mid W}1/q\le\frac12+\sum_s\frac1{\gamma_s}+\sum_d\frac1{q_d}+\sum_{j\ge n_0}\frac{1}{j\exp(0.0001\log j/\log\log j)}$. The second sum is at most $\sum_s 1/(2^{s+1}+1)$ by Lemma~\ref{lem:lower-fermat}(ii), the third converges by Lemma~\ref{lem:lower-stewart}, and the fourth converges because $\exp(0.0001\log j/\log\log j)\ge(\log j)^2$ for large $j$. (This is where the size bound of Lemma~\ref{lem:lower-hong} is needed: $q'_d>d$ alone would not suffice.) Hence $W/\varphi(W)=\prod_{q\mid W}(1-1/q)^{-1}\ll1$.
+
+\emph{Covering.} Let $\mathcal E_1$ be the set of $n\in\mathcal S$ with $n=p+2^a+2^b$ for a prime $p\mid W$ and $0\le a,b\le H$; then $|\mathcal E_1|\le(H+1)^2\omega(W)\ll(\log x)^3=o(|\mathcal S|)$. Let $n\in\mathcal S\setminus\mathcal E_1$ with $n=p+2^a+2^b$, $p\nmid W$, $0\le a\le b\le H$. If $2^m\nmid b-a$, write $b-a=2^su$ with $s<m$, $u$ odd; then $\gamma_s\mid2^a+2^b$ and $\gamma_s\mid n$, so $\gamma_s\mid p$, impossible. So $b=a+t2^m$ with $0\le t\le 2K$ (as $b\le H<2K2^m$). If $(a,t)$ were covered, some $q\in\mathcal I_t$ has $a\equiv r_{t,q}\pmod{\ord_q(2)}$, hence $2^a+2^b=2^a(1+2^{t2^m})\equiv\beta\equiv n\pmod q$ and $q\mid p$, impossible. So $(a,t)$ is uncovered. Also $\gcd(\beta-2^a-2^b,W)=1$: a common prime $\ell$ would divide $p$. Lemma~\ref{lem:lower-bt} with $c=2^a+2^{a+t2^m}$ bounds the number of such $n$ for each uncovered pair, so
+\[
+|\mathcal S\setminus\mathcal E_1|-N_{\mathcal S}\le\frac{4H}{A}\cdot C_1\frac{|\mathcal S|}{\log x}\frac{W}{\varphi(W)}\le\frac{C_2}{A}|\mathcal S|,
+\]
+where $N_{\mathcal S}$ is the number of $n\in\mathcal S$ with no representation $p+2^a+2^b$ and $C_2$ is absolute. Taking $A=4C_2$ gives $N_{\mathcal S}\ge|\mathcal S|/2\gg x/W$, and \eqref{eq:lower-W} proves the bound for $N(x)$.
+
+\emph{Even integers.} Every $n\in\mathcal S$ is $\equiv31\pmod{32}$. If such $n$ has no representation $p+2^a+2^b$ then $f(n)\ge3$ unless $n$ is prime (the remark after Theorem~\ref{thm:lower-dsz}); since $\gamma_0=3$ divides $n$, only $n=3$ is lost, and Lemma~\ref{lem:equiv-parity}(iii) shows $f(n+1)\ge4$. The map $n\mapsto n+1$ is injective, which gives the even statement.
+\end{proof}
+
+\begin{remark}
+The constant has the shape $32/9=2\cdot2\cdot\frac89$: a factor $2$ from rounding the number of Fermat levels to a power of two (the $2K+1$ slices), a factor $2$ because harmonic mass $\log M$ costs $\log W_1\approx M^2$, and the factor $8/9$ from the extra Aurifeuillian mass $\frac18\log M$. Stewart's theorem cannot supply the second prime: the two halves correspond to $1\pm i$, whose ratio $i$ is a root of unity, which is why Hong's theorem for degree-two algebraic numbers is used. The referee judged the novelty over \cite{dingsunzhao2026} real but modest. The proof gives no explicit range of validity ($n_0=\exp\exp(10^{10})$).
+\end{remark}
+
+\subsection{An elementary construction}
+
+The following weaker construction avoids Stewart's and Hong's theorems.
+
+\begin{proposition}[Fermat factors and quadratic residues]\label{prop:lower-elementary}
+For each fixed integer $b\ge4$ there are arbitrarily large $X$ for which $[X,2X]$ contains $\gg_bX^{1-1/b}$ odd integers $n\equiv31\pmod{32}$ with no representation as a prime plus at most two powers of two. Their successors $n+1$ have $f(n+1)\ge4$.
+\end{proposition}
+\status{\LEAN}{Lean (E5), modulo Brun--Titchmarsh only; the divergence of $\sum1/\ell$ over the primes $\ell$ in a residue class is proved from Mathlib (\nolinkurl{E5.dirichletRecip}).}
+\status{\REF}{Independent referee verdict SOUND (referee R2, 13 December 2026, item 5); quadratic-residue and order facts rechecked for $b=4,5,6$, Fermat divisibility for $j\le6$. Crocker's Fermat-factor device plus a quadratic-residue filter; weaker than Theorem~\ref{thm:lower-dsz}.}
+\begin{proof}
+Let $A=8\prod_{t=1}^b(1+2^t)$. Since the primes in a reduced class have divergent reciprocal sum, choose a finite set $\mathcal L$ of primes $\ell\equiv-1\pmod A$ with reciprocal sum as large as needed below. Each $\ell\equiv7\pmod8$ makes $2$ a quadratic residue with $(\ell-1)/2$ odd, so $d_\ell=\ord_\ell(2)$ is odd. Each $u=1+2^t$ ($1\le t\le b$) is a quadratic residue modulo $\ell$: by Jacobi reciprocity $\big(\frac u\ell\big)=(-1)^{(u-1)/2}\big(\frac\ell u\big)=(-1)^{(u-1)/2}\big(\frac{-1}u\big)=1$.
+
+Let $j\to\infty$ through multiples of all $\ord_{d_\ell}(2)$, and put $D=2^j$, $X=2^{bD}$, $W_0=2^D-1$. Then $D\equiv1\pmod{d_\ell}$, so $2^D\equiv2\pmod\ell$. Every prime factor of $W_0$ has order dividing the power of two $D$, hence is not in $\mathcal L$. Impose
+\[
+n\equiv0\ (\mathrm{mod}\ W_0),\qquad n\equiv31\ (\mathrm{mod}\ 32),\qquad n\equiv r_\ell\ (\mathrm{mod}\ \ell)\quad(\ell\in\mathcal L),
+\]
+with each $r_\ell$ an independent uniform nonzero quadratic residue. Each choice is one class modulo $W=32W_0\prod_\ell\ell$, containing $X/W+O(1)$ integers of $[X,2X]$; for fixed $\mathcal L$, $W\asymp_bX^{1/b}$ and $W\le X^{1/3}$.
+
+For an odd prime representation of odd $n$ the shift is even, and after carrying a shift of weight at most two is $0$, one even power, or $2^a+2^{a+h}$ with $a,h\ge1$. The zero shift leaves a multiple of $W_0$ larger than $W_0$. If $D\nmid h$, write $h=2^rv$, $v$ odd, $r<j$; then $2^{2^r}+1$ divides both $W_0=\prod_{u<j}(2^{2^u}+1)$ and $1+2^h$, so a prime remainder must divide $W$. Discard all inputs equal to such a prime plus one of the $O((\log X)^2)$ shifts of weight at most two: at most $\log_2W$ primes divide $W$, so this costs $O((\log X)^3)$ inputs. The prime $2$ accounts for $O(\log X)$ odd inputs (a positive odd shift of weight at most two is $1$ or $1+2^a$).
+
+The remaining shifts are the single even powers and $2^a(1+2^{tD})$ with $1\le t\le b$ (in fact $t\le b-1$, as $a\ge1$); there are $O_b(\log X)$ of them since every exponent is at most $bD+1$. For $\ell\in\mathcal L$ each is a nonzero quadratic residue modulo $\ell$, as $2^{tD}\equiv2^t\pmod\ell$; so a fixed shift avoids divisibility by every $\ell$ with probability $\prod_\ell(1-2/(\ell-1))$, and these shifts are coprime to $32W_0$ ($1+2^{tD}\equiv2$ modulo each prime factor of $W_0$). For a residue choice where all these checks pass, the corresponding primes lie in one reduced class modulo $W$, and Brun--Titchmarsh bounds their number up to $2X$ by $O(X/(\varphi(W)\log X))$; a non-reduced class contributes only primes dividing $W$, already discarded. Summing the expected counts and dividing by $X/W$ gives the upper bound
+\[
+C_b\frac{W_0}{\varphi(W_0)}\prod_{\ell\in\mathcal L}\frac{1-2/(\ell-1)}{1-1/\ell}
+\]
+with $C_b$ independent of $\mathcal L$. Here $W_0/\varphi(W_0)$ is bounded (primes of order $d=2^r$ number at most $d$, each $\equiv1\pmod d$, with reciprocal sum at most $(1+\log d)/d$, summable over $r$), and each factor of the product is $1-(\ell+1)/(\ell-1)^2\le1-1/\ell$, so the product tends to $0$ as the reciprocal sum of $\mathcal L$ grows. Choose $\mathcal L$ with the bound below $1/4$: some residue choice has at most $(X/W)/4$ inputs covered by the remaining shifts, the discarded inputs are $o(X/W)$, and $\gg_bX^{1-1/b}$ inputs of that class are exceptions. The successors need four powers by Lemma~\ref{lem:equiv-parity}(iii).
+\end{proof}

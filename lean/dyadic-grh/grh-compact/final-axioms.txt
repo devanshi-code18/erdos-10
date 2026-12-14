@@ -1,0 +1,7 @@
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicGRH.primitiveZeroData_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicGRH.grhchar2_of_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicGRH.carryBound_02347' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicGRH.eventually_prime_add_powers_02347' depends on axioms: [propext, Classical.choice, Quot.sound]

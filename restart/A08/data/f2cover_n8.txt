@@ -1,0 +1,8 @@
+n=8 irreducibles=30
+d=0 count=30
+d=1 count=93
+d=2 count=97
+d=3 count=35
+d=4 count=1
+maxd=4
+far f=0x100

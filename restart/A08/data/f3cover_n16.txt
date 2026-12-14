@@ -1,0 +1,27 @@
+p=3 n=16 irreducibles=2690010
+d=0 count=2690010
+d=1 count=26612560
+d=2 count=13674807
+d=3 count=69344
+maxd=3
+far f: t^16 + 2 t^2
+far f: t^16 + 1 t^1 + 2 t^2 + 1 t^3 + 1 t^6
+far f: t^16 + 2 t^1 + 2 t^2 + 2 t^3 + 1 t^6
+far f: t^16 + 2 t^1 + 1 t^3 + 1 t^4 + 1 t^5 + 1 t^6
+far f: t^16 + 1 t^1 + 2 t^3 + 1 t^4 + 2 t^5 + 1 t^6
+far f: t^16 + 2 t^1 + 1 t^3 + 1 t^7
+far f: t^16 + 2 t^2 + 2 t^3 + 2 t^5 + 1 t^6 + 1 t^7
+far f: t^16 + 1 t^1 + 2 t^3 + 2 t^7
+far f: t^16 + 2 t^2 + 1 t^3 + 1 t^5 + 1 t^6 + 2 t^7
+far f: t^16 + 1 t^1 + 2 t^2 + 1 t^3 + 1 t^4 + 1 t^5 + 1 t^6 + 1 t^8
+far f: t^16 + 2 t^1 + 2 t^2 + 2 t^3 + 1 t^4 + 2 t^5 + 1 t^6 + 1 t^8
+far f: t^16 + 2 t^3 + 1 t^6 + 1 t^7 + 1 t^8
+far f: t^16 + 2 t^2 + 2 t^3 + 1 t^4 + 1 t^6 + 1 t^7 + 1 t^8
+far f: t^16 + 1 t^1 + 2 t^4 + 1 t^6 + 1 t^7 + 1 t^8
+far f: t^16 + 1 t^3 + 1 t^6 + 2 t^7 + 1 t^8
+far f: t^16 + 2 t^2 + 1 t^3 + 1 t^4 + 1 t^6 + 2 t^7 + 1 t^8
+far f: t^16 + 2 t^1 + 2 t^4 + 1 t^6 + 2 t^7 + 1 t^8
+far f: t^16 + 2 t^4 + 1 t^6 + 2 t^8
+far f: t^16 + 2 t^1 + 2 t^3 + 1 t^5 + 2 t^6 + 2 t^8
+far f: t^16 + 1 t^1 + 1 t^3 + 2 t^5 + 2 t^6 + 2 t^8
+d(t^n)=2

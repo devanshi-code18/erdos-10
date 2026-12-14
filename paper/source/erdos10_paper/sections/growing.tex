@@ -1,0 +1,465 @@
+\section{Growing budgets for actual primes}\label{sec:growing}
+
+Gallagher \cite[Theorem 1]{gallagher1975} proved a second-moment estimate for the number of representations which gives $E_k(X)\ll X(\log2k)^2/k$ for $X\ge X_k$. This section improves the dependence on $k$ to exponential decay, with effective constants and uniformly for $3\le k\le\log X$, and records the best known budget that works for \emph{every} large $n$.
+
+\subsection{Exponential decay of the exceptional set}
+
+\begin{theorem}[exponential decay]\label{thm:growing-main}
+There are effectively computable absolute constants $C,X_0$ such that
+\[
+E_k(X)\le C\,X\,e^{-k/200}\qquad(X\ge X_0,\ 3\le k\le\log X).
+\]
+Consequently $\limsup_XE_k(X)/X\ll e^{-k/200}$; for fixed $A>0$, $k\ge200A\log\log X$ gives $E_k(X)\ll X/(\log X)^A$; and for fixed $0<a\le1$, $k\ge a\log X$ gives $E_k(X)\ll_aX^{1-a/200}$.
+\end{theorem}
+\status{\LEAN}{Lean (E8), modulo (I1)--(I6): \nolinkurl{E8.theorem_6_1}, standard axioms only, covering the circle partition, the removal of low zeros, the full coefficient for ordinary primes, Parseval and the dyadic count; Lemmas~\ref{lem:growing-romanoff}--\ref{lem:growing-lowblock} are in Lean as well. The Lean statements of (I3) and (I4) differ slightly in wording from their sources; the differences are documented with the Lean files.}
+\status{\REF}{Independent referee verdict SOUND, no gap (referee R1, 12 December 2026); constants recomputed and the zero-density input checked against the published statement. Uses only standard effective prime-distribution inputs: no Siegel zero treatment, no Deuring--Heilbronn, no subgroup or congruence lemma.}
+
+The budgets in the last two statements grow with $X$; at any fixed $k$ the bound saves no power of $\log X$. The proof splits the budget into three fixed fractions: a long average over single powers, a low binary block (every even number below $2^{b_0+1}$), and a high binary block whose span is comparable to $X$. The low block suppresses every rational centre except the two parity centres $0$ and $\frac12$, whatever the zeros of Dirichlet $L$-functions do. The high block handles the parity centres: high zeta zeros cost a small squared norm, and low zeta zeros have small Fourier coefficients and are removed before Parseval.
+
+\paragraph{Notation and inputs.} $e(x)=e^{2\pi ix}$; logarithms are natural. Fix a smooth $w:\R\to[0,1]$ supported in $[1/2,3]$ with $w=1$ on $[3/4,2]$. For a dyadic block $[Y,2Y]$ put
+\[
+S(\alpha)=\sum_pw(p/Y)\log p\;e(p\alpha),\qquad S_0(\alpha)=2\sum_{m\ \mathrm{odd}}w(m/Y)\,e(m\alpha),
+\]
+$I(\beta)=\int w(t/Y)e(\beta t)\,dt$ and, for a complex $\rho=\sigma+i\gamma$, $F_\rho(\beta)=\int w(t/Y)t^{\rho-1}e(\beta t)\,dt$; by Plancherel $\|I\|_2^2\ll Y$ and $\|F_\rho\|_2^2\ll Y^{2\sigma-1}$. We use the following effective results.
+\begin{enumerate}[label=(I\arabic*),leftmargin=2.5em,itemsep=1pt]
+\item\label{in:vaughan} Vaughan's bound \cite[Theorem 3.1]{vaughan1997}: for reduced $a/q$ with $|\alpha-a/q|\le q^{-2}$, $\sum_{n\le y}\Lambda(n)e(n\alpha)\ll(y q^{-1/2}+y^{4/5}+(yq)^{1/2})\log^4(2y)$.
+\item\label{in:selberg} The two-dimensional Selberg upper-bound sieve \cite{halberstamrichert1974}: for $0<|d|\le3X$, $\#\{p\le3X: p+d\text{ prime}\}\ll X(\log X)^{-2}\prod_{\ell\mid d}(1+2/\ell)$, uniformly.
+\item\label{in:explicit} The truncated explicit formula for a primitive character $\chi$ of conductor $r$: $\psi(t,\chi)=1_{r=1}t-\sum_{|\Im\rho|\le T}t^\rho/\rho+B_\chi+O(tT^{-1}\log^2(rt))$ for $2\le T\le t$, with $B_\chi$ independent of $t$ \cite[\S11.1; for real $t$, the proof of Theorem 10.1 with Lemma 10.2]{kedlaya}.
+\item\label{in:jutila} Jutila's log-free zero-density estimate, as quoted in \cite[(1.4)]{thornerzaman2024}: the number $N(\sigma,Q)$ of zeros $\rho=\beta+i\gamma$ with $\beta>\sigma$, $|\gamma|\le Q$ of $L(s,\chi)$, over all primitive $\chi$ of conductor at most $Q$, satisfies $N(\sigma,Q)\ll_\epsilon Q^{(6+\epsilon)(1-\sigma)}$ for $\sigma\ge4/5$, effectively.
+\item\label{in:zf} The effective zero-free region of $\zeta$ at bounded height; $\zeta$ has no real zero in $(0,1)$.
+\item\label{in:localzeros} The local zero count for Dirichlet $L$-functions: $N(T+1,\chi)-N(T,\chi)\ll\log(q(|T|+2))$ for $\chi$ modulo $q$ \cite[Chapter 16]{davenport2000}, \cite[Theorem 10.17]{montgomeryvaughan2007}, \cite[Lemma 11.1]{kedlaya}. (Lean-found; input list completed: Step~3 uses this count, which the earlier list (I1)--(I5) omitted; it is classical and the theorem is unaffected.)
+\end{enumerate}
+
+\paragraph{Parameters.} Take odd targets $n\in[Y,2Y]$ and a budget $h+b_0+b_1$, where in the end $b_0=b_1=\lfloor(k-1)/25\rfloor$ and $h=k-1-b_0-b_1$. Put
+\[
+L=\lfloor\log_2(Y/(16h))\rfloor,\qquad U(\alpha)=\frac1L\sum_{j=1}^Le(2^j\alpha),
+\]
+\[
+Q_0(\alpha)=\frac1{H_0}\sum_{0\le u<H_0}e(2u\alpha),\qquad Q_1(\alpha)=\frac1{H_1}\sum_{0\le v<H_1}e(Rv\alpha),
+\]
+with $H_i=2^{b_i}$ and $R=2^{\lfloor\log_2(Y/(16H_1))\rfloor}$, which is even, with $Y/32<RH_1\le Y/16$. Each even shift $2u$ ($u<H_0$) is a sum of at most $b_0$ powers and each $Rv$ ($v<H_1$) of at most $b_1$ powers (binary expansion; overlaps between blocks do not increase this upper bound). Every total shift is at most $Y/16+2H_0+Y/16<Y/4$. Fix
+\[
+\theta=\tfrac3{50},\quad P=Y^\theta,\quad T=Y^{79/500},\quad \eta=\tfrac1{350},
+\]
+the major arcs $\mathfrak M$: $\alpha=a/q+\beta$ with $(a,q)=1$, $q\le P$, $|\beta|\le2P/(qY)$ (disjoint as $4P^2<Y$), and the high set $\mathcal H=\{\alpha:|U(\alpha)|\ge1-\eta\}$.
+
+\paragraph{The variance.} The shift law with Fourier transform $U^hQ_0Q_1$ is a probability measure on even shifts below $Y/4$. For odd $n\in[Y,2Y]$ every $n-s$ is odd and lies in $[3Y/4,2Y]$, where $w=1$; so the $n$-th Fourier coefficient of $S_0U^hQ_0Q_1$ is exactly $2$, while that of $SU^hQ_0Q_1$ vanishes if $n$ has no representation with these shifts. Thus at an exception the coefficient of $(S-S_0)U^hQ_0Q_1$ is $-2$.
+
+\subsubsection*{Step 1: Romanoff's energy bound}
+\begin{lemma}\label{lem:growing-romanoff}
+$\int_0^1|S(\alpha)U(\alpha)|^2d\alpha\ll Y$, and $\int_0^1|S_0U|^2\le\int_0^1|S_0|^2\ll Y$.
+\end{lemma}
+\status{\LEAN}{Both bounds in Lean (E8), with the inputs (I1)--(I5) as hypotheses; standard axioms only.}
+\status{\REF}{Part of Theorem~\ref{thm:growing-main} (referee R1).}
+\begin{proof}
+Expanding, the diagonal $j=j'$ contributes $L^{-1}\sum_pw(p/Y)^2\log^2p\ll Y\log Y/L\ll Y$. For $j\ne j'$, \ref{in:selberg} with $d=2^{j'}-2^j$ bounds the pair count, and the odd primes dividing $d$ are those dividing $2^{|j'-j|}-1$; so the off-diagonal part is $\ll(Y/L)\sum_{1\le i<L}g(i)$ with $g(i)=\prod_{\ell\mid2^i-1}(1+2/\ell)=\sum_{d\mid 2^i-1}\mu^2(d)f(d)$, $f(d)=2^{\omega(d)}/d$. With $t_d=\ord_d(2)$, $\frac1L\sum_{i<L}g(i)\le\sum_{d\ \mathrm{odd}}\mu^2(d)f(d)/t_d$. For $z\ge2$ every $d$ with $t_d\le z$ divides $M_z=\prod_{j\le z}(2^j-1)$, so $\sum_{t_d\le z}\mu^2(d)f(d)\le\prod_{\ell\mid M_z}(1+2/\ell)$. Primes $\ell\le z^3$ give $O((1+\log z)^2)$ by Mertens; there are $O(z^2/\log z)$ primes $\ell>z^3$ dividing $M_z$ (as $\log M_z=O(z^2)$), giving a bounded factor. Dyadic summation over $z$ shows $\sum_d\mu^2(d)f(d)/t_d<\infty$.
+\end{proof}
+
+\subsubsection*{Step 2: the high set}
+\begin{lemma}\label{lem:growing-high}
+(i) $|\mathcal H|\ll hY^{-1+9/175}$. (ii) Let $q\le P$ with odd part $d>1$. Uniformly in $\beta$, $\frac1q\#\{a\bmod q: a/q+\beta\in\mathcal H\}\ll d^{-1+\tau}$ with $\tau=H_2(8\eta)<1/4$, where $H_2(t)=-t\log_2t-(1-t)\log_2(1-t)$.
+\end{lemma}
+\status{\LEAN}{(i) and (ii) in Lean (E8), (ii) with the exact exponent $H_2(8\eta)$, with the inputs (I1)--(I5) as hypotheses; standard axioms only.}
+\status{\REF}{Part of Theorem~\ref{thm:growing-main}; the referee checked $H_2(2\eta)=0.0508\le9/175$ and $\tau=H_2(8\eta)=0.157<1/4$.}
+\begin{proof}
+Let $z_j=e(2^j\alpha)$. As $z_{j+1}=z_j^2$, $L^{-1}\sum_jz_j^2=U+O(2/L)$, and $|L^{-1}\sum_j(z_j-U)^2|\le L^{-1}\sum_j|z_j-U|^2=1-|U|^2$. Since $L^{-1}\sum(z_j-U)^2=L^{-1}\sum z_j^2-U^2$, this gives $|U||1-U|\le1-|U|^2+2/L$, so on $\mathcal H$, $|1-U|\le(2\eta+2/L)/(1-\eta)\le3\eta$ for large $L$, and then $1-\Re U\le\eta+9\eta^2/2\le2\eta$. Call $j$ a \emph{transition} if the two leading binary digits of $\{2^j\alpha\}$ differ; then $\{2^j\alpha\}\in[\frac14,\frac34)$ and $1-\Re z_j\ge1$. Hence $\alpha\in\mathcal H$ has at most $\sum_j(1-\Re z_j)=L(1-\Re U)\le2\eta L$ transitions among $j\le L$ (use terminating expansions at dyadic endpoints).
+
+(i) The transitions are determined by $L+1$ consecutive binary digits of $\alpha$. Among the $2^{L+1}$ cylinders of that length, the proportion with at most $2\eta L$ transitions is at most $2^{-L}\sum_{i\le2\eta L}\binom Li\le2^{-L}2^{LH_2(2\eta)}$ (weight the binomial terms by $(t/(1-t))^{i}$). Since $2^{-L}\ll h/Y$, $2^L\le Y$ and $H_2(1/175)\le9/175$ (from $\log_2175<7.5$, $1/\log2<1.5$), (i) follows.
+
+(ii) Write $q=2^vd$ and $B=\lfloor\log_2d\rfloor$. Partition the indices from $\max(1,v)$ to $L$ into disjoint blocks of $B$ consecutive indices; as $q\le P=Y^{3/50}$, their total length is at least $L/2$. For $\alpha\in\mathcal H$ the average transition density over these blocks is at most $4\eta$, so at least half of the blocks have at most $8\eta B$ transitions. At a block start $j_0\ge v$ the points $\{2^{j_0}(a/q+\beta)\}$, $a\bmod q$, form a translated grid of $d$ equally spaced points, each taken $q/d$ times. A cylinder of $B+1$ digits has length $2^{-B-1}<1/d$, so it contains at most two grid points (counting an endpoint), and at most $2\cdot2^{BH_2(8\eta)}$ cylinders have at most $8\eta B$ transitions. So for each block the fraction of $a$ for which that block is good is $\ll d^{-1}2^{BH_2(8\eta)}\le d^{-1+\tau}$. Every $a$ with $a/q+\beta\in\mathcal H$ has at least half its blocks good; summing over blocks gives (ii). Numerically $H_2(8/350)=0.157$.
+\end{proof}
+
+\subsubsection*{Step 3: minor arcs and the major-arc expansion}
+Off $\mathfrak M$, Dirichlet's theorem with denominator bound $Y/P$ gives $a/q$ with $P<q\le Y/P$ and $|\alpha-a/q|\le q^{-2}$, so \ref{in:vaughan} and partial summation give $|S(\alpha)|\ll YP^{-1/2}\log^4Y$ (as $\theta<2/5$; prime powers cost $O(Y^{1/2}\log^2Y)$). By Poisson summation $S_0$ is negligible off the arcs at $0$ and $\frac12$. With Lemma~\ref{lem:growing-high}(i),
+\[
+\int_{\mathcal H\setminus\mathfrak M}|S-S_0|^2\le|\mathcal H|\,Y^{2}P^{-1}\log^8Y\ll hY^{1-\theta+9/175}\log^8Y\ll Y^{1-7/1000},
+\]
+since $\theta-\frac9{175}=\frac3{350}>\frac7{1000}$ and $h\le\log X$.
+
+On a major arc, write $e(pa/q)$ through characters modulo $q$ and apply \ref{in:explicit} with partial summation against $w(t/Y)e(\beta t)$. The constant $B_\chi$ integrates to zero against the derivative. With $\chi_q$ the character modulo $q$ induced by a primitive $\chi$ of conductor $r\mid q$ and $\tau_q(\bar\chi_q)=\sum_{a\bmod q}\bar\chi_q(a)e(a/q)$,
+\begin{equation}\label{eq:growing-major}
+S(\tfrac aq+\beta)=\frac{\mu(q)}{\varphi(q)}I(\beta)-\sum_{\substack{r\mid q,\ \chi\bmod r\text{ primitive}\\ \rho:\ L(\rho,\chi)=0,\ \Re\rho>4/5,\ |\Im\rho|\le T}}\frac{\chi_q(a)\tau_q(\bar\chi_q)}{\varphi(q)}F_\rho(\beta)+\mathcal R(\tfrac aq+\beta).
+\end{equation}
+The Gauss coefficient vanishes unless $q=rm$ with $m$ squarefree and coprime to $r$, and then $|\tau_q(\bar\chi_q)|=\sqrt r$ (the Chinese remainder theorem separates coprime parts and gives $\mu(m)$; enlarging a prime power already dividing the conductor makes the sum over lifts vanish). The sum of $|\tau_q|/\varphi(q)$ over characters modulo $q$ is at most $\sqrt{\varphi(q)}\le P^{1/2}$ (orthogonality and Cauchy--Schwarz).
+
+\emph{The remainder $\mathcal R$.} (a) The explicit-formula error is $O((Y/T)(1+Y|\beta|)\log^2Y)=O(Y^{1-79/500}P\log^2Y)$ per character, and imprimitive corrections and prime powers $O(Y^{1/2}\log^2Y)$; after the Gauss coefficients this is $O(Y^{1-79/500+3\theta/2}\log^CY)$. (b) Zeros with $\Re\rho\le4/5$, $|\Im\rho|\le T$, are not retained. For them use the oscillatory bounds \eqref{eq:growing-osc} below, uniform for $0\le\sigma\le4/5$: at heights $|\gamma|\le C_3P$ there are $O(\log Y)$ zeros per unit height per character and $|F_\rho|\ll Y^{4/5}(1+|\gamma|)^{-1/2}$; at larger heights the phase is nonstationary on the whole arc ($Y|\beta|\le2P$), and two integrations by parts give $|F_\rho|\ll Y^{4/5}(1+|\gamma|)^{-2}$. Summing gives $O(Y^{4/5}P^{1/2}\log Y)$ per character and $O(Y^{4/5}P\log Y)$ after Gauss coefficients, smaller than (a). Squaring and multiplying by the total arc measure $O(P^2/Y)$,
+\[
+\int_{\mathfrak M}|\mathcal R|^2\ll Y^{1-158/500+5\theta}\log^CY=Y^{1-2/125}\log^CY\ll Y^{1-7/1000}.
+\]
+On the arcs at $q=1,2$ the principal term equals $S_0$ up to rapidly decaying errors (Poisson); on every other arc $S_0$ is negligible.
+
+\paragraph{The oscillatory integral.} With $V=1+|\gamma|$,
+\begin{equation}\label{eq:growing-osc}
+|F_\rho(\beta)|\ll Y^\sigma V^{-1/2},\qquad |F_\rho(\beta)|\ll Y^\sigma(Y|\beta|)^{-2}\quad(Y|\beta|>C_2V),
+\end{equation}
+with absolute effective constants. Indeed $F_\rho(\beta)=Y^\rho\int w(t)t^{\sigma-1}e^{i(\gamma\log t+2\pi Y\beta t)}dt$; the second derivative of the phase is $\asymp|\gamma|$ on $[1/2,3]$ for $|\gamma|\ge1$, so van der Corput's second-derivative test gives the first bound (trivially if $|\gamma|<1$). If $Y|\beta|>C_2V$ the phase derivative is $\gg Y|\beta|$ and all higher derivatives are $O(V)$; integrate by parts twice.
+
+\paragraph{Log-free density.} Apply \ref{in:jutila} with $\epsilon=\frac1{10}$ and $Q=\lceil2T\rceil\le Y^{4/25}$: the number of retained zeros (over all conductors $r\le P\le Q$, heights at most $T$) with $(1-\Re\rho)\log Y\le u$ is $\ll e^{(122/125)u}$. Grouping into unit intervals of $u$,
+\begin{equation}\label{eq:growing-logfree}
+\sum_\rho Y^{\Re\rho-1}\le C_1
+\end{equation}
+over all retained zeros, with multiplicity and including any real zeros, with $C_1$ effective.
+
+\subsubsection*{Step 4: the low block kills every centre $q>2$}
+\begin{lemma}\label{lem:growing-lowblock}
+For every major-arc denominator $q>2$ with odd part $d$, uniformly in $|\beta|\le2P/(qY)$,
+\[
+\frac1q\sum_{\substack{(a,q)=1\\ a/q+\beta\in\mathcal H}}|Q_0(a/q+\beta)|^2\ll H_0^{-1/4}d^{-(1-\tau)/2}.
+\]
+\end{lemma}
+\status{\LEAN}{In Lean (E8), including the case where $q$ is a power of two, with the inputs (I1)--(I5) as hypotheses; standard axioms only.}
+\status{\REF}{Part of Theorem~\ref{thm:growing-main} (referee R1).}
+\begin{proof}
+If $q\le H_0^{1/2}$: $2a/q$ is not an integer, so $a/q+\beta$ is at distance $\gg1/q$ from every half-integer and the geometric sum gives $|Q_0|\ll q/H_0\le H_0^{-1/2}$. Otherwise the complete grid mean square is $\frac1q\sum_{a\bmod q}|Q_0(a/q+\beta)|^2\le H_0^{-2}\#\{(u,v)\in[0,H_0)^2: u\equiv v\ (\mathrm{mod}\ q/(q,2))\}\ll H_0^{-1}+q^{-1}\ll H_0^{-1/2}$. So the reduced average is $\ll H_0^{-1/2}$. Independently, as $|Q_0|\le1$, the average restricted to $\mathcal H$ is $\ll d^{-1+\tau}$ by Lemma~\ref{lem:growing-high}(ii). Take the geometric mean of the two bounds.
+\end{proof}
+
+\emph{Principal terms at $q>2$.} They are nonzero only for squarefree $q$, whose odd part is at least $q/2$. With Lemma~\ref{lem:growing-lowblock} and $\|I\|_2^2\ll Y$ their squared norm on $\mathcal H$ is
+\[
+\ll YH_0^{-1/4}\sum_{q\ \mathrm{squarefree}}\frac{q}{\varphi(q)^2}(q/2)^{-(1-\tau)/2}\ll YH_0^{-1/4},
+\]
+the series converging since $(1-\tau)/2>3/8$ and $s/\varphi(s)\ll_\xi s^\xi$.
+
+\emph{Zero terms at $q>2$.} For one retained zero of conductor $r$, its squared norm over all arcs with $q=rm>2$ is at most
+\[
+\ll Y^{2\sigma-1}H_0^{-1/4}\Big(\frac r{\varphi(r)}\Big)^2\sum_{m\ \mathrm{squarefree}}\frac{m}{\varphi(m)^2}(d_rm_o)^{-(1-\tau)/2}\ll Y^{2\sigma-1}H_0^{-1/4},
+\]
+where $d_r,m_o$ are the odd parts (dropping coprimality only enlarges the sum; $r/\varphi(r)\le2d_r/\varphi(d_r)\ll d_r^{1/32}$). By Minkowski and \eqref{eq:growing-logfree}, all zero terms at $q>2$ together have squared norm $O(YH_0^{-1/4})$, with no zero excluded and no exceptional-zero analysis.
+
+\subsubsection*{Step 5: the high block at the parity centres}
+At $q=1,2$ only zeros of $\zeta$ occur (the only primitive character of conductor dividing $2$ is trivial), with Gauss coefficient of absolute value $1$. Since $R$ is even, $Q_1(\frac12+\beta)=Q_1(\beta)=W(\beta):=H_1^{-1}\sum_{v<H_1}e(Rv\beta)$. Its mean square over a period $1/R$ is $1/H_1$, so for any interval $J$ of length $O(V/Y)$, covering $J$ by $O(1+RV/Y)$ periods,
+\[
+\int_J|W|^2\ll\frac{1}{RH_1}+\frac{V}{YH_1}\ll\frac{1+V/H_1}{Y}.
+\]
+For $|\beta|\le c_2H_1/Y$ (fixed small $c_2$, within half a period of $0$) the geometric sum gives $|W(\beta)|\ll\min\{1,(Y|\beta|)^{-1}\}$.
+
+\emph{High zeta zeros ($V>H_1^{1/2}$).} On $|\beta|\le C_2V/Y$ the first bound of \eqref{eq:growing-osc} and the interval estimate give $O(Y^{2\sigma-1}(V^{-1}+H_1^{-1}))$; beyond, the second bound gives $O(Y^{2\sigma-1}V^{-3})$ even without $W$. So each high zero has squared norm $O(Y^{2\sigma-1}H_1^{-1/2})$ on the two parity arcs (other factors have modulus at most $1$), and by Minkowski and \eqref{eq:growing-logfree} all of them together $O(YH_1^{-1/2})$.
+
+\emph{Low zeta zeros ($V\le H_1^{1/2}$): coefficientwise.} For $H_1$ above a fixed threshold the interval $|\beta|\le C_2V/Y$ lies in the range of the geometric-sum bound. Then
+\[
+\int|F_\rho W|\,d\beta\ll Y^{\sigma-1}\Big(V^{-1/2}\log2V+V^{-2}+H_1^{-1}\Big),
+\]
+from the three ranges $|\beta|\le C_2V/Y$ (first bound of \eqref{eq:growing-osc} and $|W|\ll\min(1,(Y|\beta|)^{-1})$), $C_2V/Y<|\beta|\le c_2H_1/Y$ (second bound and the same), and $|\beta|>c_2H_1/Y$ (second bound and $|W|\le1$). This bounds every Fourier coefficient of the zero's term on the parity arcs, with all other factors included. Choose an effective $V_*$ and then a budget threshold making $H_1$ large, so that the zeros with $V_*<V\le H_1^{1/2}$ contribute at most $\frac14$ to every coefficient, by \eqref{eq:growing-logfree}. For $V\le V_*$, \ref{in:zf} gives $1-\sigma\gg_{V_*}1$, and with the finite zero count the contribution is at most $\frac14$ for large $Y$. So the whole low-zero part has every Fourier coefficient at most $\frac12$ in absolute value, uniformly in $Y,h,b_0,b_1$ above these thresholds. No decay of its squared norm is used.
+
+\subsubsection*{Step 6: assembly}
+\begin{proof}[Proof of Theorem~\ref{thm:growing-main}]
+Let $\mathcal Z$ be the low-zeta-zero part of Step 5 (with its sign in \eqref{eq:growing-major}), multiplied by $1_{\mathcal H}U^hQ_0Q_1$, and put $\mathcal F=(S-S_0)U^hQ_0Q_1-\mathcal Z$. At an exception the coefficient of $\mathcal F$ has absolute value at least $2-\frac12=\frac32$. On $\mathcal H^c$, Lemma~\ref{lem:growing-romanoff} and $|U|\le1-\eta$, $|Q_i|\le1$ give squared norm $O(Y(1-\eta)^{2h-2})$. On $\mathcal H$, every remaining piece was bounded in squared norm: minor arcs and $\mathcal R$ by $O(Y^{1-7/1000})$, principal and zero terms at $q>2$ by $O(YH_0^{-1/4})$, high zeta zeros by $O(YH_1^{-1/2})$, and the Poisson tails negligibly. Combining the boundedly many pieces by Minkowski, Parseval gives
+\[
+\#\{\text{odd exceptions in }[Y,2Y]\}\ll Y\Big((1-\eta)^{2h-2}+H_0^{-1/4}+H_1^{-1/2}+Y^{-7/1000}\Big).
+\]
+With $b_0=b_1=\lfloor(k-1)/25\rfloor$ and $h=k-1-b_0-b_1$: $(1-\eta)^{2h-2}\le e^{-2\eta(h-1)}$ with $2\eta h\ge\frac{23}{4375}k-O(1)>\frac k{200}-O(1)$; $H_0^{-1/4}=e^{-(\log2)b_0/4}$ and $H_1^{-1/2}=e^{-(\log2)b_1/2}$ have exponents at least $\frac{\log2}{100}k-O(1)>\frac k{200}-O(1)$ (rates $0.005257$, $0.006931$, $0.013863$ per unit of $k$ against the needed $0.005$). Use dyadic blocks with $Y\ge X^{0.99}/2$: then $k\le\log X$ gives $h\le1.1\log Y$, $b_i\le0.4\log Y$ (so all the size conditions above hold), and $Y^{-7/1000}\ll e^{-k/200}$ because $0.99\cdot\frac7{1000}>\frac1{200}$. The omitted range below $X^{0.99}$ is absorbed, and so are bounded $k$ (below the threshold where each block has enough bits), by taking $C\ge e^{K_0/200}$. An even $n$ is the odd $n-1$ plus $2^0$, at budget $k$. All constants depend only on effective prime inputs, the fixed bump and the explicit parameters.
+\end{proof}
+
+\begin{remark}
+This supersedes three weaker refereed rates from the same program, $E_k(X)\ll X\exp(-c\sqrt{k/\log(k+2)})$, $X e^{-c\sqrt k}$ and $X(e^{-c_Ak}+(\log X)^{-A})$ (the last via Lemma~\ref{lem:atom}); see the referee verdicts of 12 December. Compared with Gallagher's $X(\log2k)^2/k$ \cite[Theorem 1]{gallagher1975}, which needs $X\ge X_k$, the new features are the exponential rate in $k$, effective constants, and uniformity in $3\le k\le\log X$; we found no later quantitative one-prime bound. The barrier of Theorem~\ref{thm:barriers-exp} shows that the order $\log\log X$ of the budget needed for a $(\log X)^{-A}$ saving is the best possible for any argument using only the classes of prime-distribution inputs used here.
+\end{remark}
+
+\subsection{A budget that works for every large integer}
+
+The classical bound for every $n$ comes from prime gaps: by Baker, Harman and Pintz \cite{bhp2001}, $[x-x^{0.525},x]$ contains a prime for large $x$, so trivially $f(n)\le0.525\log_2n+1$ (\KNOWN). J\"arviniemi's theorem lowers $0.525$ to $0.258$ (2022), and Theorem~\ref{thm:growing-rh} to $0.2368$ (2026).
+
+\begin{theorem}[J\"arviniemi's interval theorem applied to $n-p$]\label{thm:growing-every}
+Let $c^*$ be the root in $(0,0.275)$ of $0.55\,H_2(c/0.55)=0.18$, so $c^*=0.0329762\ldots$. Then every sufficiently large $n$ satisfies
+\[
+f(n)\le(0.225+c^*+o(1))\log_2n=(0.2579762\ldots+o(1))\log_2n.
+\]
+\end{theorem}
+\status{\LEAN}{Lean (E4), modulo J\"arviniemi's Theorem 3.2 stated exactly; the numerical instance at $c=0.035$ gives $f(n)\le0.2601\log_2n$.}
+\status{\KNOWN}{The argument is J\"arviniemi's \cite[Theorem 3.2, \S9.2, Theorem 1.4]{jarviniemi2022}, applied to $n-p$. The application and the constant were refereed SOUND (referees R3 and R2, 12 December 2026), including that \cite[Theorem 3.2]{jarviniemi2022} holds for every large $x$, so the bound holds for every large $n$.}
+\begin{proof}
+J\"arviniemi's Theorem 3.2 states: for every fixed $\nu>0$ there is $d_0>0$ such that, for large $x$, among any family of pairwise disjoint intervals $[t,t+t^{0.45}]\subseteq[x,2x]$ at most $O(x^{0.18+\nu})$ contain at most $d_0t^{0.45}/\log x$ primes. Let $c>c^*$, $X=n/2$, $m=\lceil0.45\log_2n\rceil+1$, $D=2^m$ and $M=\lfloor\log_2(n/(4D))\rfloor$. For each $M$-bit integer $a$ with exactly $\lfloor c\log_2n\rfloor$ ones take the interval $[t_a,t_a+t_a^{0.45}]$, $t_a=n-D(a+1)\in[X,2X]$. These intervals are disjoint, and by Stirling there are $n^{0.55H_2(c/0.55)+o(1)}$ of them, which exceeds $X^{0.18+\nu}$ for small $\nu$. So one of them contains $\ge d_0t_a^{0.45}/\log X$ primes. For such a prime $p$, $n-p=Da+b$ with $0\le b<D$ (as $t_a^{0.45}<D$), and $\wt(n-p)=\wt(a)+\wt(b)$. At most $O(D/(\log n)^2)$ values $b<D$ have more than $m/2+O(\sqrt{m\log\log n})$ ones (binomial tail), fewer than the primes found. So some prime has $\wt(n-p)\le c\log_2n+m/2+o(\log n)=(c+0.225+o(1))\log_2n$. Let $c\downarrow c^*$.
+\end{proof}
+
+\begin{theorem}[the best known budget for every $n$]\label{thm:growing-rh}
+For every $\epsilon>0$ and $n\ge n_0(\epsilon)$ there is a prime $p\in(7n/8,n]$ with
+\[
+\wt(n-p)\le(c_{\rm RH}+\epsilon)\log_2n,\qquad c_{\rm RH}=\frac12-\frac1{2\log_2(2+\sqrt3)}=0.236837759894\ldots
+\]
+Equivalently $c_{\rm RH}=\min_{0<u<1/2}\big[\frac12-\frac{1/2-u}{2-H_2(u)}\big]$; the minimizer is unique, $u^*=(2-\sqrt3)/4=0.0669873\ldots$ (the root of $u(1-u)=1/16$ in $(0,\frac12)$), with window exponent $\vartheta^*=1-\frac2{\sqrt3\log_2(2+\sqrt3)}=0.3922528393\ldots$ In particular every large $n$ is a prime plus at most $0.2369\log_2n$ powers of two.
+\end{theorem}
+\status{\REF}{The deduction from the Riemann hypothesis: independent referee verdicts SOUND (referee R1, 13 December 2026, numerical optimum $0.236838$; G2 milestone 2, $0.2368377599$; G2 milestone 3, the closed form, the uniqueness of the minimizer and the location $(7n/8,n]$ of the witness, all rechecked by hand and numerically). The Riemann hypothesis itself is a theorem: Alp\"oge's Lean proof of 20 November 2026 \cite{alpoge2026}, certified by the Lean FRO and the Mathlib Initiative \cite{leanfro2026}. We did not re-check that proof.}
+\status{\LEAN}{Lean (E4 + bridge to the public Lean RH proof), no named inputs: \nolinkurl{E4Bridge.growing_rh_unconditional}; the proof derives the needed mean value from RH via Perron, Landau's lemma and a contour shift to $\Re s=\frac1{10}$; the optimization and numerics are kernel-checked. In detail: the bridge theorem has no hypotheses (for every $\eps>0$ and every large $n$ there is a prime $p\in(7n/8,n]$ with $\wt(n-p)\le(c_{\rm RH}+\eps)\log_2n$; the form \nolinkurl{_02369} gives $0.2369\log_2n$), uses only the three standard axioms, and builds on Lean 4.35 with Mathlib \nolinkurl{56a00585}, PNT+ \nolinkurl{a4fb698} and the public Lean RH proof (\url{https://github.com/lsernau/grh-lean}, \nolinkurl{72fead1}), from which RH comes. On the project's own pin (Lean 4.36, Mathlib \nolinkurl{fc4f59e5}), \nolinkurl{E4RH.growing_rh_of_RH} has Mathlib's \nolinkurl{RiemannHypothesis} as its only hypothesis. The mean value is derived through truncated Perron, Landau's lemma from PNT+, the residue theorem on $[\frac1{10},2]\times[-T,T]$ with $T$ chosen away from the zero ordinates, and an explicit formula on windows with error $X^{1/10}\log^2X$. The optimization giving $c_{\rm RH}$ (\nolinkurl{E4.cRH_le_cost}, \nolinkurl{E4.cost_eq_cRH_iff}, $u^*(1-u^*)=\frac1{16}$) and the numerics $0.2368<c_{\rm RH}<0.2369$, $1-c_{\rm RH}>0.76316$ are kernel-checked; no gap was found in the proof above.}
+
+The proof uses the Riemann hypothesis for $\zeta$ only, through Selberg's mean value, and no generalized Riemann hypothesis for any other $L$-function. So Theorem~\ref{thm:growing-rh} improves, unconditionally, the bound $0.2580\log_2n$ that follows from J\"arviniemi's theorem (Theorem~\ref{thm:growing-every}, from \cite{jarviniemi2022}), which uses only classical inputs. Before November 2026 it was a conditional result.
+
+For the binary analogue with two primes, Johnston and Trudgian \cite{johnstontrudgian2026} show under GRH that every sufficiently large even integer is the sum of two primes and six powers of $2$. Their proof uses GRH only through major- and minor-arc estimates for exponential sums over primes, that is, for Dirichlet $L$-functions \cite{e0010}; we have not checked this scope ourselves. If it holds, the result is now unconditional by \cite{alpoge2026,sutherland2026}. It concerns two primes, not one, and has no direct bearing on the present problem.
+
+\begin{proof}
+Write $\mathcal L=\log_2n$. \emph{Block reduction.} Fix $0<\vartheta<1/2$, $0<c'\le1/2$, $\eta>0$; put $l=\lfloor\vartheta\mathcal L\rfloor$, $y=2^l$, $\mathcal L'=\lfloor(1-\vartheta)\mathcal L\rfloor-3$, $S'=\{0\le s<2^{\mathcal L'}:\wt(s)\le c'\mathcal L'\}$ and $B_s=(n-ys-y,\,n-ys]$ for $s\in S'$. These blocks are disjoint and lie in $(n/2,n]$. Call $B_s$ good if it contains at least $y/(8\log n)$ primes. For a prime $p\in B_s$, $n-p=ys+r$ with $0\le r<y$ and $\wt(n-p)=\wt(s)+\wt(r)$. At most $2^{H_2(1/2+\eta)l}<y/(8\log n)$ residues $r<y$ have $\wt(r)>(1/2+\eta)l$, so a good block contains a prime with $\wt(n-p)\le c'\mathcal L'+(1/2+\eta)l$. Hence if some block is good, $f(n)\le((1-\vartheta)c'+\vartheta/2+\eta)\mathcal L$.
+
+\emph{Bad blocks.} Let $E=\{x\in[n/2,n]:\psi(x+y/2)-\psi(x)<y/4\}$. If $B_s$ is bad then every $x\in[n-ys-y,n-ys-y/2]$ has $(x,x+y/2]\subseteq B_s$ and $\psi(x+y/2)-\psi(x)\le y/8+O(\log^2n)<y/4$ (prime powers $p^j$, $j\ge2$, in an interval of length $y\le n^{1/2}$ number $O(\log n)$). So the number $N_{\rm bad}$ of bad blocks is at most $2|E|/y$.
+
+\emph{The Riemann hypothesis.} By RH \cite{alpoge2026}, Selberg's mean-value theorem in the uniform form $\int_X^{2X}(\psi(x+h)-\psi(x)-h)^2dx\ll hX\log^2X$ ($1\le h\le X$) \cite{selberg1943,saffarivaughan1977} gives $|E|\ll n\log^2n/y$, so $N_{\rm bad}\ll n\log^2n/y^2$. Since $|S'|=2^{(H_2(c')+o(1))(1-\vartheta)\mathcal L}$, there is a good block as soon as $(1-\vartheta)H_2(c')>1-2\vartheta$. For fixed $c'$ this is $1-\vartheta<1/(2-H_2(c'))$, and $\frac\vartheta2+(1-\vartheta)c'=\frac12-(1-\vartheta)(\frac12-c')$ decreases in $1-\vartheta$; letting $1-\vartheta\uparrow1/(2-H_2(c'))$ and minimizing over $c'$ gives $c_{\rm RH}$. Since $ys+y\le y2^{\mathcal L'}\le2^{\mathcal L-3}\le n/8$, every block lies in $(7n/8,n]$.
+
+\emph{The closed form.} Write $\frac12-\frac{1/2-u}{2-H_2(u)}=\frac12-F(u)$. The derivative $F'$ has the sign of $\Phi(u)=(\frac12-u)H_2'(u)-(2-H_2(u))$, and $\Phi'(u)=(\frac12-u)H_2''(u)<0$ on $(0,\frac12)$, with $\Phi(0^+)=+\infty$ and $\Phi(\frac12)=-1$; so $\Phi$ has exactly one zero, which is the unique maximizer of $F$. At $u^*=(2-\sqrt3)/4$ we have $u^*(1-u^*)=\frac1{16}$, $(1-u^*)/u^*=(2+\sqrt3)^2$ and $\frac12-u^*=\frac{\sqrt3}4$, hence $H_2(u^*)=4(1-u^*)+(1-2u^*)\log_2u^*$ and $2-H_2(u^*)=\frac{\sqrt3}2\log_2(2+\sqrt3)=(\frac12-u^*)\log_2\frac{1-u^*}{u^*}$, which is $\Phi(u^*)=0$. Then $F(u^*)=\frac{\sqrt3/4}{(\sqrt3/2)\log_2(2+\sqrt3)}=\frac1{2\log_2(2+\sqrt3)}$ and $\vartheta^*=1-1/(2-H_2(u^*))$. The optimum has $\vartheta^*<1/2$, as used.
+\end{proof}
+
+\begin{remark}[the Lean route]
+The Lean proof deviates from the classical route in two harmless ways. Its mean value is $\int(\psi(x+h)-\psi(x)-h)^2\ll hX\log^4X$, with $\log^4$ in place of Selberg's $\log^2$; this suffices, because the main theorem holds with any fixed power of $\log X$ and the block argument needs only $h\approx X^{0.38}$. The derivation used for this theorem shifts the contour only to $\Re s=\frac1{10}$ and covers $X^{1/5}\le h\le X$; later derivations cover all $1\le h\le X$, first with $\log^4$ (shifting to $\Re s=-1$) and then with $\log^3$ (splitting the zeros at $|\gamma|=X/h$), which Theorem~\ref{thm:growing-gaps} uses. Selberg's sharp $\log^2$ form is not formalized, and nothing in the paper needs it.
+\end{remark}
+
+\begin{corollary}[many ones, and exceptional sets at budget $cL$]\label{cor:growing-ones}
+(i) For every $\eps>0$ and every large $L$ there is a prime with exactly $L$ binary digits and at least $\big(\frac12+\frac1{2\log_2(2+\sqrt3)}-\eps\big)L$ ones (a proportion $0.7631622401\ldots$), and one with at most $(c_{\rm RH}+\eps)L$ ones. (ii) For fixed $0<c<c_{\rm RH}$, $E_{cL}(X):=\#\{n\le X:f(n)>c\log_2n\}\ll X^{1-2c+\eps}$; for $c>c_{\rm RH}$, $E_{cL}(X)$ is eventually $0$.
+\end{corollary}
+\status{\LEAN}{(E4, on the bridge to the public Lean RH proof; standard axioms only.) (i): Lean with no inputs, complete: the many-ones half (\nolinkurl{E4.many_ones}, \nolinkurl{E4.many_ones_76316}) and the few-ones half (\nolinkurl{E4Bridge.few_ones_unconditional}). (ii): Lean with no inputs for every $c\in(0,\frac14]$ (\nolinkurl{E4Bridge.exceptional_full_unconditional}), and the finiteness for $c>c_{\rm RH}$ likewise. The mean value $\int_X^{2X}(\psi(x+h)-\psi(x)-h)^2\ll hX\log^4X$ is now derived from RH in Lean for all $1\le h\le X$ (\nolinkurl{E4Bridge.selbergK}), by shifting the contour to $\Re s=-1$ with the functional equation and a digamma bound.}
+\status{\REF}{Independent referee verdict SOUND, given RH (F2 milestone 1, 13 December 2026), with the entropy step re-derived and $\vartheta^*=0.392253$, $c^*=0.23683776$, prefix weight $0.040711$ recomputed. RH: \cite{alpoge2026,leanfro2026}. The converse of (i) (from many-ones primes back to a bound for $f$) is not known.}
+\begin{proof}
+(i) In Theorem~\ref{thm:growing-rh} the witness lies in $(7n/8,n]$; at $n=2^L-1$ (with $7(2^L-1)/8\ge2^{L-1}$), $n-p$ is the $L$-bit complement of $p$ and $p\ge2^{L-1}$, so $\wt(p)=L-\wt(n-p)\ge(1-c_{\rm RH}-\eps)L$. For few ones, run the same argument with the disjoint family $a_u=2^{L-1}+Bu$ in $[2^{L-1},2^L)$, $u$ sparse in the bits below position $L-1$. (ii) Take $\vartheta<2c$. Under RH the $x\in[X,2X]$ whose window $[x,x+x^\vartheta]$ holds fewer than $x^\vartheta/(3\log 3X)$ primes form a set of measure $\ll X^{1-\vartheta+\eps}$ (Selberg's mean value and Chebyshev). For $n$ outside it, the window $(n-n^\vartheta,n]$ is rich and the binomial-tail argument gives $f(n)\le\vartheta L/2+O(\sqrt{L\log L})<cL$; converting measure to an integer count costs only a change of threshold. So $E_{cL}(X)\ll X^{1-\vartheta+\eps}$ for every $\vartheta<2c$.
+\end{proof}
+
+\begin{theorem}[fixed budgets from prime gaps]\label{thm:growing-gaps}
+Assume RH. Uniformly in $k\ge1$, $E_k(X)\ll X(\log X)^3\,2^{-k}$.
+\end{theorem}
+\status{\LEAN}{Lean in exactly this form, with no named inputs on the bridge to the public Lean RH proof: \nolinkurl{E4Bridge.gaps3_unconditional}. It uses the mean value $\int_X^{2X}(\psi(x+h)-\psi(x)-h)^2\ll hX\log^3X$ for all $1\le h\le X$ (\nolinkurl{E4Bridge.selbergK3}), proved by splitting the zeros at $|\gamma|=X/h$.}
+\status{\REF}{Independent referee verdict SOUND (F2 final, 13 December 2026). RH: \cite{alpoge2026,leanfro2026}.}
+\begin{proof}
+If $(n-2^k,n]$ contains a prime $p$ then $\wt(n-p)\le k$ since $n-p<2^k$. Otherwise, with $p_j$ the largest prime $\le n$, $n\in[p_j+2^k,p_{j+1})$ and the gap $g_j=p_{j+1}-p_j$ exceeds $2^k$; such a gap contains fewer than $g_j$ such $n$. So $E_k(X)\le\sum_{p_j\le X,\ g_j>2^k}g_j\le2^{-k}\sum_{p_j\le X}g_j^2\ll X(\log X)^32^{-k}$ by Selberg's bound for $\sum g_j^2$ under RH \cite{selberg1943}.
+\end{proof}
+
+This is better than Theorem~\ref{thm:growing-main} ($Xe^{-k/200}=X2^{-k/138.63}$) once $k\ge3.0218\log_2\log X$; at fixed $k$ it saves no power of $\log X$.
+
+\begin{theorem}[many primes with few ones]\label{thm:growing-ldev}
+Assume RH. For fixed $\lambda\in(c_{\rm RH},\frac12]$ and $\eps>0$, for large $X$,
+\[
+\#\{p<X:\wt(p)\le\lambda\log_2X\}\ \ge\ X^{e_{\rm RH}(\lambda)-\eps},\qquad e_{\rm RH}(\lambda)=\max_{\vartheta}\Big[\vartheta+(1-\vartheta)H_2\Big(\frac{\lambda-\vartheta/2}{1-\vartheta}\Big)\Big],
+\]
+the maximum over $\vartheta\in(0,\frac12]$ with $(1-\vartheta)H_2\big(\frac{\lambda-\vartheta/2}{1-\vartheta}\big)>1-2\vartheta$; the same holds for few zeros. Values, against the trivial upper exponent $H_2(\lambda)$:
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$\lambda$ & 0.237 & 0.25 & 0.26 & 0.30 & 0.33 & 0.40 & 0.45\\
+\midrule
+$e_{\rm RH}(\lambda)$ & 0.6210 & 0.7276 & 0.7660 & 0.8606 & 0.9056 & 0.9700 & 0.9927\\
+$H_2(\lambda)$ & 0.7900 & 0.8113 & 0.8267 & 0.8813 & 0.9149 & 0.9710 & 0.9928\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\status{\LEAN}{Complete, with no inputs on the bridge to the public Lean RH proof: for every $\vartheta\in(0,\frac12]$, so $e_{\rm RH}(\lambda)$ is attained for every $\lambda$ (\nolinkurl{E4Bridge.many_primes_full_unconditional}), and the few-zeros variant (\nolinkurl{E4Bridge.many_primes_zeros_unconditional}). The table is certified in Lean to $\pm1/20000$ (\nolinkurl{E4.eRH_table_*}, exact rational arithmetic over $216$ intervals of $\vartheta$), as is the $H_2(\lambda)$ row; so for each tabulated $\lambda$ the number of $p<X$ with at most $\lambda\log_2X$ ones, or zeros, is at least $X^{v-1/20000-\eps}$, $v$ the tabulated value. The entry at $\lambda=0.237$ is $e_{\rm RH}(0.237)=0.62095\ldots$, which rounds to $0.6210$ with a margin of only $3\cdot10^{-6}$.}
+\status{\REF}{Independent referee verdict SOUND (F2 final, 13 December 2026), table recomputed (maximum over a grid of $2\cdot10^5$ values of $\vartheta$). RH: \cite{alpoge2026,leanfro2026}. These are exponent-level lower bounds, not asymptotics.}
+\begin{proof}
+Take $L=\lfloor\log_2X\rfloor$, $B\asymp X^\vartheta$ a power of two, and windows $[a_u,a_u+B)$, $a_u=2^{L-1}+Bu$, with $u$ of weight $(\lambda-\vartheta/2-\eps)L$ in the top $(1-\vartheta)L-1$ positions: $2^{(1-\vartheta)H_2(a)L-O(\log L)}$ disjoint windows in $[2^{L-1},2^L)$, $a=(\lambda-\vartheta/2)/(1-\vartheta)\le\frac12$. As in Theorem~\ref{thm:growing-rh}, RH leaves at most $X^{1-2\vartheta+\eps}$ of them deficient, a negligible proportion under the constraint; each other window holds $\gg X^\vartheta/L$ primes, and by Hoeffding all but a proportion $e^{-cL}$ of the residues below $B$ have weight at most $(\vartheta/2+\eps)L$. So $(1-o(1))$ of these primes have $\wt(p)\le1+\lambda L$, and their number is $X^{\vartheta+(1-\vartheta)H_2(a)-\eps}$. The constraint is feasible exactly when $\lambda>c_{\rm RH}$. For zeros, use the same argument at $n=2^L-1$.
+\end{proof}
+
+\subsection{Prescribed binary digits}
+
+\begin{theorem}[transfer of prescribed-digit theorems to $n-p$]\label{thm:growing-transfer}
+Let $c>0$ be an admissible proportion for primes with prescribed binary digits, in the sense of Bourgain \cite{bourgain2015} or Swaenepoel \cite{swaenepoel2020} ($c=0.0021$ in base $2$): uniformly, an $(L-1)$-bit cylinder with digit $0$ and the top digit prescribed equal to $1$ and at most $c(L-1)$ prescribed digits in all contains $(1+o(1))\cdot2\,|C|/\log2^{L-1}$ primes. Let $2^{L-1}\le n<2^L$ and let $T\subseteq[1,L-3]$ be a union of $\rho$ maximal runs with $|T|+\rho+2\le c(L-1)$. Then for any values $(v_i)_{i\in T}$ there are $(1+o(1))2^{L-1-|T|-\rho-2}\cdot2/\log2^{L-1}$ primes $p\in[2^{L-2},2^{L-1})$ with $(n-p)_i=v_i$ for all $i\in T$, uniformly in $n,T,v$. Consequently $f(n)\le\big(\frac{1-c}2+o(1)\big)\log_2n$ for every large $n$; with Swaenepoel's constant, $f(n)\le(0.49895+o(1))\log_2n$.
+\end{theorem}
+\status{\LEAN}{The main transfer and the consequence $f(n)\le((1-c)/2+\delta)\log_2n$ (\nolinkurl{E5.Transfer.transfer_weight}): both Lean (E5), modulo the prescribed-digit theorem \cite{swaenepoel2020}.}
+\status{\REF}{Independent referee verdict SOUND from the two prescribed-digit theorems as black boxes (F2 milestone 1, 13 December 2026); Swaenepoel's hypotheses and the value $c(2)=0.0021$ checked against her statement.}
+\begin{proof}
+Use the borrow rule of Lemma~\ref{lem:barriers-borrow}: $r_i=n_i\oplus p_i\oplus b_i$ for $r=n-p$, $b_{i+1}=b_i$ if $n_i=p_i$ and $b_{i+1}=p_i$ otherwise. Prescribe $p_0=1$ and $p_{L-2}=1$, so $p\in[2^{L-2},2^{L-1})\subset(0,n)$. For each maximal run $[s,e]\subseteq T$ with $s\ge2$ prescribe the helper bit $p_{s-1}=1-n_{s-1}$, which makes $b_s=p_{s-1}$ known (for $s=1$, $b_1=1-n_0$ is already known). Inside the run, for $k=s,\dots,e$ in increasing order set $p_k=n_k\oplus v_k\oplus b_k$; then $r_k=v_k$ and $b_{k+1}$ is determined. The helper positions lie outside $T$ by maximality, are distinct and at most $L-4$; so the cylinder has $|T|+\rho+2$ prescribed digits, and all its primes have the required pattern. Apply the prescribed-digit theorem in length $L-1$. For the consequence take one run $T$ of length $\lfloor c(L-1)\rfloor-3$ and $v=0$; on the free positions $F$ the map $p\mapsto(r_i)_{i\in F}$ is a bijection (Lemma~\ref{lem:barriers-borrow}), so by Hoeffding all but a proportion $L^{-2}$ of the cylinder has $\wt(r)\le|F|/2+\sqrt{|F|\log L}+4$, while the primes form a proportion $\asymp1/L$.
+\end{proof}
+
+\begin{theorem}[prescribed digits up to half the length, under GRH]\label{thm:growing-cylinder}
+Let $C$ be a cylinder of $L$-bit integers with the top digit and digit $0$ equal to $1$, whose free positions contain a contiguous block $[K,K+h)\subseteq[1,L-2]$ with $h\ge L/2+4\log_2L$; the other digits are arbitrary. Under GRH for the Dirichlet $L$-functions modulo $2^K$, $C$ contains $(1+O(1/L))\cdot2|C|/(L\log2)$ primes. More generally the same holds whenever $h+F_{\rm below}/2\ge L/2+3\log_2L+C_0$, where $F_{\rm below}$ is the number of free positions below $K$ (in any pattern) and $C_0$ is a suitable constant. Consequently there are primes with a proportion $\frac34-O(\sqrt{\log L/L})$ of ones, and $f(n)\le L/4+O(\sqrt{L\log L})$.
+\end{theorem}
+\status{\LEAN}{Lean, no inputs (via the GRH bridge of Theorem~\ref{thm:growing-carry}; E5): the main count; both consequences (\nolinkurl{E5.Cyl.many_ones}, in the form $\frac34-\eps$, and \nolinkurl{E5.Cyl.f_quarter}, $\wt(n-p)\le(\frac14+\eps)\log_2n$); and the generalization, which uses the same estimate for each character modulo $2^K$ separately (\nolinkurl{cylinder_count_gen}, where $C_0=0$ works). Lean-found; corrected (weaker error term): the first consequence was stated with $\frac34-O(\log L/L)$. The cylinder guarantees $L/2-O(\log L)$ ones outside a free block of length $h=L/2+O(\log L)$, but the main count gives only $\asymp|C|/L$ primes, and about $|C|e^{-2s^2/h}$ members have block weight below $h/2-s$; beating the prime count needs $s\asymp\sqrt{h\log L}$, so the proof gives $\frac34-O(\sqrt{\log L/L})$, which still tends to $\frac34$. The main theorem is unaffected.}
+\status{\REF}{Independent referee verdicts SOUND (F2 milestone 1, with the error term corrected to $1+O(1/L)$; F2 final for the generalization, both 13 December 2026). GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}).}
+\begin{proof}
+Fixing the digits outside the block splits $C$ into pieces $\{m\equiv b\ (\mathrm{mod}\ 2^K)\}\cap[A,A+2^{K+h})$ with $b$ odd. GRH gives $\psi(x;q,a)=x/\varphi(q)+O(x^{1/2}\log^2x)$ uniformly in $q\le x$, so each piece has $\psi$-mass $2^{h+1}+O(2^{L/2}L^2)$, and $2^{h+1}\ge2\cdot2^{L/2}L^4$. Prime powers in $[2^{L-1},2^L)$ number $O(2^{L/2})$. Passing from $\psi$ to $\pi$ costs a relative error $O(1/L)$ since $\log m$ varies by a factor $(L-1)/L$ on $[2^{L-1},2^L)$. For the generalization, fix the free digits above the block; the allowed residues modulo $2^K$ form a set $B'$ of $2^{F_{\rm below}}$ odd classes, and $\sum_{b\in B'}\psi(I;2^K,b)=|B'||I|/2^{K-1}+\varphi(2^K)^{-1}\sum_{\chi\ne\chi_0}\widehat{B'}(\bar\chi)E_\chi(I)$ with $|E_\chi(I)|\ll2^{L/2}L^2$ under GRH. Cauchy--Schwarz and Parseval ($\sum_\chi|\widehat{B'}(\chi)|^2=\varphi(2^K)|B'|$) bound the error by $|B'|^{1/2}2^{L/2}L^2$, against the main term $|B'|2^{h+1}$, a ratio at least $L2^{C_0+1}$; the principal character and the prime powers are negligible since $K+h\ge h+F_{\rm below}\ge L/2+3\log_2L$. The proportion of ones is still at most $3/4$: maximizing $L-(h+F_{\rm below})/2$ under $h+F_{\rm below}/2\ge L/2$ gives $F_{\rm below}=0$, $h=L/2$. Prescribing ones outside the block gives the first consequence. For the second, use the transfer of Theorem~\ref{thm:growing-transfer} with two runs, the second helper bit lying inside the block, and the binomial tail on the free block.
+\end{proof}
+
+By Parseval, a cylinder with $r$ prescribed digits has normalized Fourier $\ell^1$ norm at least $2^r$, so prescribing $r\ge L/2$ digits is beyond any argument based on square-root cancellation.
+
+\begin{proposition}[forcing low bits by congruences is neutral]\label{prop:growing-neutral}
+Refine the window method of Theorem~\ref{thm:growing-rh} by also restricting $p$ to residue classes $a\equiv n-t\pmod q$, with $q=2^j=X^\kappa$, $\kappa<\vartheta$, and $t$ ranging over $T_\gamma=\{t<q:\wt(t)\le\gamma j\}$, and count the prime-poor pairs (window, class) by the class-averaged second moment that GRH for the characters modulo $2^j$ gives: at most $X^{1-2\vartheta+2\kappa+o(1)}$ of them. Then the method succeeds when $(1-\vartheta)H_2(u)+\kappa H_2(\gamma)>1-2\vartheta+2\kappa$, at cost $u(1-\vartheta)+(\frac12+\eta)(\vartheta-\kappa)+\gamma\kappa$, and the infimum of this cost over all feasible $(\vartheta,\kappa,u,\gamma)$ is exactly $c_{\rm RH}$. The optimum is degenerate: it is attained by every $\kappa$ with $\gamma=u$ and $\vartheta-\kappa$ equal to the optimal $\vartheta$ of Theorem~\ref{thm:growing-rh}.
+\end{proposition}
+\status{\LEAN}{(E5) The optimization, including that the infimum equals $c_{\rm RH}$, is kernel-checked; the success criterion (``the method succeeds when \dots'') is Lean (\nolinkurl{E5.Refined.refined_method}), modulo its stated premise, the count of prime-poor pairs, as a named input.}
+\status{\REF}{Independent referee verdicts SOUND, exactly neutral (G2 milestone 2 and, for an independent derivation with Cauchy--Schwarz over characters, F2 milestone 1, both 13 December 2026), with the wording on the degenerate optimum used here. GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}). The statement is relative to class-averaged second moments: beating that count by a factor $q^\eps$ (large-deviation information beyond GRH second moments) would improve the constant.}
+\begin{proof}
+\emph{Bits.} For $p$ in window $B_s$ and class $n-t$, $n-p=ys+qr'+t$ with $r'<y/q$, so $\wt(n-p)=\wt(s)+\wt(r')+\wt(t)$ by disjointness of bits, and a pair with at least $(y/q)/(C\log n)$ primes contains one with $\wt(r')\le(\frac12+\eta)\log_2(y/q)$. \emph{Poor pairs.} A poor pair forces $|\psi(x+y/2;q,a)-\psi(x;q,a)-\frac{y/2}{\varphi(q)}|\ge\frac{y}{4\varphi(q)}$ on a set of $x$ of measure $\ge y/2$, while $\sum_a\int|\Delta(x;q,a)|^2dx=\varphi(q)^{-1}\sum_{\chi}\int|\Delta_\chi|^2\ll yX\log^2(qX)$ by GRH for each character modulo $2^j$ (Selberg's argument per character); Chebyshev gives $\ll Xq^2\log^2X/y^2$ poor pairs, and $|S'|\cdot|T_\gamma|$ pairs are tried. \emph{Neutrality.} Put $\vartheta'=\vartheta-\kappa$, $M=1-\vartheta'$, $\beta=u(1-\vartheta)+\gamma\kappa$. By concavity of $H_2$, $(1-\vartheta)H_2(u)+\kappa H_2(\gamma)\le MH_2(\beta/M)$, with equality iff $\gamma=u$, while the right side of the constraint is $1-2\vartheta'$ and the cost is $\beta+(\frac12+\eta)\vartheta'$. So every feasible tuple gives a feasible tuple of the unrefined problem with window exponent $\vartheta'$ and the same cost, and conversely.
+\end{proof}
+
+\begin{proposition}[a weight-robust barrier at $c_{\rm RH}$]\label{prop:growing-weighted}
+Let $\mu=\sum_p\log p\,\delta_p$, and assume $\mu([1,x])=x+O(\sqrt x\log^2x)$ and $\int_X^{2X}(\mu((x,x+h])-h)^2\,dx\ll Xh\log^2X$ for all $1\le h\le X$. For every fixed $c<c_{\rm RH}$ there are weights $0\le b(p)\le2$ on the primes such that, with $\mu_b=\sum_pb(p)\log p\,\delta_p$:
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item for every large $L$, no prime $p$ with $b(p)>0$ has $\wt(2^L-1-p)\le cL$, so no target $2^L-1$ is a weighted prime plus $\lfloor cL\rfloor$ powers of $2$;
+\item $\mu_b$ satisfies the same two estimates, with the same $\log^2$;
+\item every global real or small-argument complex tilted count of the form in Theorem~\ref{thm:growing-tilt} (one-density in $[0.416,0.584]$) has the same main term for $\mu_b$ as for $\mu$, the difference being exponentially smaller than the main term; and each cylinder count with at most $0.0021L$ prescribed digits, as used in Theorem~\ref{thm:growing-transfer}, changes by an amount exponentially smaller than $|C|/L$.
+\end{enumerate}
+So no deduction that uses only these inputs as black boxes, and stays valid for weights in $[0,2]$, can give a budget below $c_{\rm RH}\log_2n$ for every large $n$. The block proof of Theorem~\ref{thm:growing-rh} is such a deduction, so for this class of inputs $c_{\rm RH}$ is sharp.
+\end{proposition}
+\status{\LEAN}{Lean (\nolinkurl{Erdos10.WeightedBarrier.*}, standard axioms), in the scope stated: bounded weights on actual primes, under the class's two prime-only $\log^2$ premises. \nolinkurl{weighted_moment_barrier}, \nolinkurl{no_black_box_below_cRH} and \nolinkurl{weighted_moment_barrier_sharp}: for every $c<c_{\rm RH}$, one real weight in $[0,2]$ on the actual primes preserves both prime-only $\log^2$ estimates (pointwise, with real endpoints; the Selberg mean square, for real $1\le h\le X$), with exponentially small real and complex tilt perturbations and unlogged cylinder perturbations, and excludes every large Mersenne number. The upper direction uses only the weighted Selberg estimate and boundedness, and sharpness is an infimum; the claims for the full class assume its premises for the unit weights (\nolinkurl{InputClass unitWeights}). No \nolinkurl{native_decide}; reproduced by \nolinkurl{check-weighted-moment-barrier.sh} on the Lean GRH proof at commit \texttt{72fead1}.}
+\status{\REF}{Refereed (one independent referee, SOUND with two fixes applied). The model is a subset of the actual primes with bounded weights; it is not claimed to satisfy a functional equation, the uniform character estimates of GRH, uniform short-window tilted counts, or all short progression counts.}
+
+\begin{proof}[Proof sketch]
+Full details are in the repository notes (\texttt{notes/weighted-moment-barrier.md}).
+
+\emph{Deletion and repair.} Fix a band $[N,2N)$ with $N=2^{L-1}$, and let $A_L$ be the primes in it with at most $K=\lfloor cL\rfloor$ zeros among their $L$ digits; then $\mu(A_L)\le N^{H_2(c)+o(1)}=o(N)$. Call a dyadic cell $I$ of the band bad if $\mu(A_L\cap I)>\mu(I)/2$. Take the parents of the maximal bad cells and keep the inclusion-maximal ones. These compensation cells $J$ are disjoint, each is good and has a bad child, and together they contain all of $A_L$. On each $J$ put $b=0$ on $A_L$ and $b=\mu(J)/\mu(J\setminus A_L)\in[1,2]$ on $J\setminus A_L$; put $b=1$ elsewhere. Every compensation cell, and every band, keeps exactly its mass. If $p<2^L$ has $\beta$ bits and $\wt(2^L-1-p)=(L-\beta)+\#\{\text{zeros of }p\}\le cL$, then $p$ has at most $c\beta$ zeros and $\beta\ge(1-c)L$, so $p\in A_\beta$ and $b(p)=0$. This is (i).
+
+\emph{Few large cells.} Let $D(H)$ be the number of compensation cells of length $H=2^j$ in the band. Then $D(H)\ll NH^{-2}\log^2N$, uniformly in $j$. Pick a bad child of length $H/2$ in each cell. If its mass is below $H/8$, every subinterval of length $H/4$ has deficit at least $H/8$, and the assumed mean value at length $H/4$ bounds the number of such children by $O(NH^{-2}\log^2N)$. Otherwise the child carries forbidden mass above $H/16$, so a uniform integer in it has at most $K$ zeros with probability $\gg1/\log N$. Its $j-1$ low bits are fair, and Hoeffding's inequality forces the fixed prefix of the parent to have at most $cL-j/2+O(\sqrt{L\log L})$ zeros. With $z=(2-\sqrt3)^2$ the number of such prefixes is at most $z^{-cL+j/2-O(\sqrt{L\log L})}(1+z)^{L-j}$. The identities $1+z=4\sqrt z$ and $(1+z)z^{-c_{\rm RH}}=2$ make this, times $H^2=4^j$, at most $2^L\exp(-\Omega_c(L)+O(\sqrt{L\log L}))\ll N$ for $c<c_{\rm RH}$. The strict inequality absorbs the fluctuation $O(\sqrt{L\log L})$.
+
+\emph{Sliding discrepancy.} An interval sees $\mu_b-\mu$ only on the at most two compensation cells that meet its endpoints without lying inside it, and a fragment $F$ of a cell contributes at most $\mu(F)$. A nonempty scale has $H\ll\sqrt N\log N$ by the count, so in a prefix $[1,x]$ the single partial cell has mass $O(\sqrt N\log^2N)$ by the pointwise bound, and full bands balance; this gives the pointwise estimate. For windows of length $h$, a cell of length $H\le h$ affects at most $2H$ starts, and $\sum_{|J|=H}\mu(J)^2\ll N\log^2N$: from $D(H)$ when $\mu(J)\le4H$, and from the assumed mean value at length $2H$ when $\mu(J)>4H$, since then every window of length $2H$ containing $J$ has excess at least $\mu(J)/2$. Summing over dyadic $H\le h$ gives $O(Nh\log^2N)$. The starts with an endpoint in a cell of length $H>h$ have total measure $\ll\sum_{H>h}HD(H)\ll N\log^2N/h$. There the error is at most $2h$, or at most $2|\mu(I)-h|$ when $\mu(I)>2h$, where the assumed estimate at length $h$ applies. This gives (ii).
+
+\emph{Digit counts.} Split the compensation cells at length $2^{0.3L}$. A small cell contains a forbidden prime, so every integer in it has at most $cL$ zeros among its top $0.7L-O(1)$ variable bits; under a product tilt with zero-probability at least $0.416$ this has probability $\ll2^{-\delta L}$ for some $\delta>0$ (at $c=c_{\rm RH}$ the exponent is $0.0128\ldots$). The large cells cover $O(2^{0.7L}L^2)$ integers, each of tilted mass at most $0.584^L$, a saving with exponent $0.3-\log_2 1.168=0.0759\ldots$. Summing over bands gives (iii) for real tilts, and for complex tilts $z=\rho e^{i\varphi}$ with $|\varphi|\le C/\sqrt L$, since $|1+z|^L\gg_C(1+\rho)^L$. In a cylinder with at most $0.0021L$ prescribed digits, at least $(0.7-0.0021)L-O(1)$ of the high digits remain fair, so the same two estimates hold relative to $|C|/L$.
+\end{proof}
+
+\begin{remark}
+The barrier does not cover GRH for Dirichlet characters of growing modulus: the model is not claimed to satisfy those character estimates, so methods that use them can go below $c_{\rm RH}$, and indeed they do: Theorem~\ref{thm:growing-carry} uses separate-character estimates at modulus $\approx n^{0.64}$, which any weight-robust countermodel must violate.
+\end{remark}
+
+\begin{theorem}[carry convolution]\label{thm:growing-carry}
+Assume GRH for Dirichlet $L$-functions, used only through the dyadic character prime number theorem: there are absolute constants $C,A$ such that $\big|\sum_{p\le x}\chi(p)\log p-1_{\chi=\chi_0}x\big|\le C\sqrt x(\log2x)^A$ for all $x\ge2$, all $Q=2^j\le x$ and all characters $\chi\bmod Q$. Then every sufficiently large $n$ has a prime $p\in(7n/8,n]$ with
+\[
+\wt(n-p)\le0.2347\log_2n.
+\]
+More precisely, with $v(u)=2u-u^2/\big((1-u)^2+u^2\big)$, the method gives $(c_{\rm carry}+\eps)\log_2n$ for every $\eps>0$, where
+\[
+c_{\rm carry}=\inf_{0<u<1/2}\Big[\frac12-\frac{1-v(u)}{2(2-H_2(u))}\Big]\in[0.2346743957157,\,0.2346743962158],
+\]
+which is below $c_{\rm RH}=0.2368377\ldots$ of Theorem~\ref{thm:growing-rh}.
+\end{theorem}
+\status{\REF}{Refereed (two independent referees, SOUND): R2 and R4, 15 December 2026. Both recomputed the character $\ell^1$ identity with explicit character tables modulo $2^{2r}$, the carry rate and the two-row inequality in exact arithmetic, and the optimization certificate, and reran the certificate. GRH for Dirichlet $L$-functions \cite{alpoge2026,sutherland2026}; the dyadic character estimate holds under GRH with $A=2$. The threshold for ``sufficiently large'' is astronomical ($\log_2n\gtrsim10^{10}$ at the parameters below); a smaller $\rho$ trades constant for threshold.}
+\status{\LEAN}{Lean, no inputs (GRH for Dirichlet $L$-functions from the public Lean proof; bridge in \texttt{lean/dyadic-grh}): \nolinkurl{DyadicGRH.carryBound_02347} and \nolinkurl{DyadicGRH.eventually_prime_add_powers_02347} (prime above $7n/8$, both parities) build with no hypotheses. The dyadic character estimate (GRHchar2, $|\psi(x,\chi)-\delta_\chi x|\ll\sqrt x\log^2x$ for $\chi\bmod2^K$) is derived by \nolinkurl{DyadicGRH.grhchar2_of_grhLean} from the Lean GRH theorem \cite{alpoge2026} and the zero data: uniform growth by Abel summation, Jensen's local count, Landau's lemma via the prime number theorem, and the left and horizontal edges of the contour. All seven axiom audits print standard axioms only; the bridge builds on the pin of the Lean GRH proof (Lean 4.35), like the RH bridge of Theorem~\ref{thm:growing-rh}.}
+
+\begin{proof}[Proof sketch]
+Full details and the exact optimization certificate are in the repository notes (\texttt{notes/carry-convolution-0.2347.md}). Let $n$ be odd; for even $n$ apply the odd case to $n-1$, since $\wt(s+1)\le\wt(s)+1$ and $15(n-1)/16>7n/8$. Put $L=\lfloor\log_2n\rfloor$, $r=\lfloor\rho L\rfloor$, $D=2^r$ and $Q=D^2$, and let $\nu$ be uniform on the sphere $S=\{t<D:\wt(t)=\lfloor ur\rfloor\}$, of size $M=2^{rH_2(u)+O(\log r)}$. Let $T=t_1+t_2\bmod D$ with $t_1,t_2$ independent of law $\nu$, and give an odd residue $a\bmod Q$ the weight $w(a)=\Pr(n-DT\equiv a\bmod Q)$.
+
+\emph{Exact Fourier norm.} Since $D^2\equiv0\pmod Q$, the map $t\mapsto1-Dn^{-1}t$ embeds $(\Z/D\Z,+)$ as a subgroup of $G=(\Z/Q\Z)^\times$. So $w$ is a translate of $\nu'*\nu'$, with $\nu'$ the image of $\nu$, and $|\widehat w(\chi)|=|\widehat{\nu'}(\chi)|^2$. Parseval on $G$ gives the exact identity $\sum_{\chi\bmod Q}|\widehat w(\chi)|=\varphi(Q)/M$; no cancellation between characters is assumed.
+
+\emph{Main term.} On $I=(15n/16,n]$, the dyadic character estimate and orthogonality give $\sum_{p\in I}w(p)\log p=|I|/\varphi(Q)+O(\sqrt n(\log n)^A/M)$. Since $\varphi(Q)/M=2^{(2-H_2(u))r+O(\log r)}$, the main term wins exactly when $\rho(2-H_2(u))<\frac12$.
+
+\emph{Carries.} For two words of independent Bernoulli$(u)$ digits, put $a=(1-u)^2$, $b=2u(1-u)$ and $d=u^2$. The carry chain of the sum has the weighted transfer matrix $P(t)=\big(\begin{smallmatrix}a+bt&d\\ at&b+dt\end{smallmatrix}\big)$, with rows indexed by the incoming carry and $t$ marking an output one. With $\gamma=(a+d-b)/(a+d)\ge0$, the vector $y=(1,1+\gamma(t-1))^{\top}$ satisfies $P(t)y\le(1+v(t-1))y$ entrywise for $t\ge1$: row $0$ with equality, row $1$ because its quadratic term $d\gamma(t-1)^2$ is at most $v\gamma(t-1)^2$. Iterating from carry $0$ and discarding the final carry gives $\mathbb E\,t^{\wt(T)}\le(1-v+vt)^r$, hence $\Pr(\wt(T)>(v+\eta)r)\le e^{-2\eta^2r}$; conditioning both words onto the sphere costs a factor $\ll r$. So carries lower the typical weight of $T$ from $2ur$ to $v(u)r$, while the Fourier norm is set by a single input sphere.
+
+\emph{Tails.} A prime $p\in I$ with $w(p\bmod Q)>0$ has $n-p=Dt+Qh$ with $t=T$ and $0\le h<2^{L-2r}$, so $\wt(n-p)=\wt(t)+\wt(h)$. Discarding the $t$ with $\wt(t)>(v+\eta)r$, and (by Hoeffding, for each $t$) the $h$ with $\wt(h)>(\frac12+\eta)(L-2r)$, removes $o(n/Q)$ of the weighted prime mass, against a main term $\asymp n/Q$. So some prime survives, with $\wt(n-p)\le\big(\rho(v+\eta)+(1-2\rho)(\frac12+\eta)\big)L+O(1)$. At $u=0.091$, $\rho=0.32046$ and $\eta=10^{-5}$, an exact rational certificate bounds this coefficient by $0.234690728566$; optimizing over $u$ gives $c_{\rm carry}$.
+\end{proof}
+
+\begin{remark}
+Compared with Proposition~\ref{prop:growing-neutral}, where $c_{\rm RH}$ is the optimum of GRH with Cauchy--Schwarz over characters, the gain comes from the test law: its character $\ell^1$ norm is an exact Parseval quantity for the input sphere, while carries put the output weight at $v(u)r<2ur$.
+\end{remark}
+
+\begin{corollary}[Markov-source refinement]\label{cor:growing-markov}
+Under the dyadic character estimate of Theorem~\ref{thm:growing-carry} (derived in Lean from GRH for Dirichlet $L$-functions, so with no inputs), every sufficiently large $n$ has a prime $p\in(7n/8,n]$ with
+\[
+\wt(n-p)\le0.23460702\log_2n.
+\]
+\end{corollary}
+\status{\LEAN}{Lean, no inputs (bridge in \texttt{lean/dyadic-grh}): \nolinkurl{DyadicGRH.carryBound_023460702}, \nolinkurl{DyadicGRH.carryBound_0234608} and \nolinkurl{DyadicGRH.eventually_prime_add_powers_023460702} build with no hypotheses, on the same GRH bridge as Theorem~\ref{thm:growing-carry}; all ten axiom audits print standard axioms only. The formalization covers the weighted extraction (Parseval for any law), the rational witness of order $4$, the pair-chain iteration, and the finite-state block moment bound (Doeblin contraction, convexity, induction over blocks, two-sided tails).}
+\status{\REF}{Refereed (three independent referees, SOUND): R1, R5 and R2, 15 December 2026; R1 and R5 reran the certificate with independent exact-rational code and reproduced every number. The gain over $c_{\rm carry}=0.2346744\ldots$ is about $6.7\cdot10^{-5}$, and the threshold $n_0$ is astronomically large (the Azuma rates are of order $10^{-22}$ per bit). Sources of order $1$, $2$, $3$ give the certified bounds $0.2346163$, $0.2346084$ and $0.2346073$.}
+
+\begin{proof}[Proof sketch]
+Full details and the exact certificate are in the repository notes (\nolinkurl{notes/carry-markov-0.234607.md}). Replace the sphere in the proof of Theorem~\ref{thm:growing-carry} by a binary Markov source of order $d$: in state $s<2^d$ it emits $1$ with probability $\alpha_s$ and moves to $(2s+b)\bmod2^d$. Let $\pi$ be its stationary law, $u$ the stationary density of ones and $h=\sum_s\pi_sH_2(\alpha_s)$ its entropy rate. For two independent copies with a carry, the stationary sum-bit density is exactly $v=2u-\kappa$, where $\kappa$ is the stationary probability of carry $1$.
+
+Let $\lambda_r$ be the law of the first $r$ bits and $\mu_r$ its restriction to the typical set $G_r=\{s:\lambda_r(s)\le2^{-r(h-\delta)}\}$, normalized; then $\|\mu_r\|_2^2\le\|\mu_r\|_\infty\le2\cdot2^{-r(h-\delta)}$. The Parseval identity holds for any law: $\sum_\chi|\widehat W(\chi)|=\varphi(Q)\|\mu_r\|_2^2$. So the main term wins when $\rho(2-h+\delta)<\frac12$. A Doeblin minorization of the source and of the pair-plus-carry chain, with the Azuma--Hoeffding inequality for the Doob martingale of bounded rewards, gives $\lambda_r(G_r)=1-O(e^{-cr})$ and an exponentially small upper tail for $\wt(T)>(v+\eta)r$. Conditioning both words on $G_r$ costs at most $\lambda_r(G_r)^{-2}\le4$. The trimming of the two tails is unchanged, and the coefficient is $\frac12-\rho(1-v)+\eta(1-\rho)$.
+
+At order $4$, with the transition probabilities given in the notes, an exact rational certificate gives $h\in[0.444661472391266,\,0.444661472391267]$ and $v\in[0.174448124666620,\,0.174448124666621]$. With $\rho=8036835563/25000000000$ and $\delta=\eta=10^{-9}$ it gives exponent slack $\frac12-\rho(2-h+\delta)>3.09\cdot10^{-11}$ and coefficient below $0.234607013847301$.
+\end{proof}
+
+\begin{proposition}[limits of character methods]\label{prop:growing-charlimits}
+Consider the methods that choose $q=2^K=x^\kappa$ and a probability measure $w$ on the residues modulo $q$, carrying at least a fixed positive mass on the unit residues $a$ with $\wt((n-a)\bmod q)\le\beta K$ (supported on these residues, for the reduction (i)), and that estimate $\sum_{p}w(p)\log p$ by applying GRH to each character modulo $q$ separately, with an absolute error per character. Let $q^{\gamma(\beta)+o(1)}$ be the least value of $\sum_\chi|\widehat w(\chi)|$ over such measures; in (i) the exponent is required at every large $K$.
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item The budget such a method gives is $c(\beta,\gamma)\log_2n$ with
+\[
+c(\beta,\gamma)=\frac12-\frac{1/2-\beta}{2\max(\gamma,1/2)}\qquad(\kappa=\min(1,1/(2\gamma))).
+\]
+The class contains Theorem~\ref{thm:growing-carry} and Corollary~\ref{cor:growing-markov}, and its Cauchy--Schwarz point $\gamma=1-H_2(\beta)/2$ gives exactly $c_{\rm RH}$.
+\item For $0<\delta<\beta<\frac12$, $\gamma(\beta)\ge1-H_2(\beta)+\eps_\delta(\beta)$, where
+\[
+\eps_\delta(\beta)=\frac{1-2\beta}2\min\Big\{D_2(\delta\|\beta),\ \frac{\beta(1-\beta)}{\ln2}\big(1-(1+2\delta)^{-1/2}\big)\Big\}>0 .
+\]
+\end{enumerate}
+Consequently the best coefficient of the class satisfies $c_{\rm class}\in[0.111295,\,0.23460702]$.
+\end{proposition}
+\status{\LEAN}{(i) and (ii) Lean, no hypotheses (GRH from the Lean proof of GRH via the dyadic bridge); the identification of the Cauchy--Schwarz optimum with $c_{\rm RH}$ is in Lean (\nolinkurl{cs_min_eq_cRH}). (i): \nolinkurl{Erdos10.E2.WG.reduction_grhLean}, \nolinkurl{cs_budget_grhLean}, \nolinkurl{cRH_budget_grhLean}, with GRHchar2 discharged by \nolinkurl{DyadicGRH.grhchar2_of_grhLean}: a method in the class with exponent $\gamma$ gives a prime $p\le n$ with $\wt(n-p)\le(c(\beta,\gamma)+\eps)\log_2n$ for all large $n$, and the Cauchy--Schwarz point $\gamma=1-H_2(\beta)/2$ is achievable. \nolinkurl{cs_min_eq_cRH}: $c_{\rm RH}=\frac12-\frac1{2\log_2(2+\sqrt3)}$ is the least value of $\beta\mapsto c(\beta,1-H_2(\beta)/2)$ on $(0,\frac12)$, attained at $u^*=(2-\sqrt3)/4$, through the tangent line of the concave $H_2$; \nolinkurl{cRH_bounds}: $0.236837759894\le c_{\rm RH}\le0.236837759895$. (ii): \nolinkurl{Erdos10.E2.WG.floor_main}, $\sum_\chi|\widehat\mu(\chi)|\ge2^{K(1-H_2(\beta)+\eps_\delta(\beta)-\eta)}$ for all $K\ge K_0$, every $n$ and every admissible $\mu$; \nolinkurl{gamma_floor}; and \nolinkurl{class_floor}, $c(\beta,\gamma)\ge0.111295$ for every $\beta$ and every achievable $\gamma$, with the six-box certificate checked by \nolinkurl{norm_num} in the kernel. Standard axioms only, no \nolinkurl{native_decide}; reproduced by \nolinkurl{check-e2-616.sh}. Lean-found; class definition corrected: the mass condition must count only unit residues (a measure on even residues has $\widehat\mu(\chi)=0$ for every $\chi$, so the least cost would be $0$); for the reduction the measure must be supported on the ball and the exponent achieved at every large $K$. The floor holds on the larger class, so the two parts are consistent.}
+\status{\REF}{Refereed (one independent referee per part, SOUND): R3, 15 December 2026, for the reduction (i) and, with no gaps, for the floor (ii), including the six-box rational certificate for $0.111295$; the pointwise crossing $0.11129519\ldots$ is numerical.}
+
+\begin{proof}[Proof sketch]
+Full details are in the repository notes (\nolinkurl{notes/character-methods-reduction.md} and \nolinkurl{notes/character-wiener-floor-0.111295.md}).
+
+(i) Applying GRH to each character with an absolute error, the error beats the main term $\asymp|I|/\varphi(q)$ exactly when $q^{\gamma}\sqrt n<n/q^{o(1)}$, that is $\kappa\gamma<\frac12$. Then the low $K$ bits of $n-p$ carry at most $\beta K$ ones and the remaining bits about half ones, which gives $c=\kappa\beta+\frac12(1-\kappa)=\frac12-\kappa(\frac12-\beta)$. For the ball indicator, Cauchy--Schwarz gives $\gamma=1-H_2(\beta)/2$ and the optimum is $c_{\rm RH}$; the self-convolution of Theorem~\ref{thm:growing-carry} has $(\beta,\gamma)=(v(u)/2,\,1-H_2(u)/2)$, which reproduces its formula.
+
+(ii) Parseval alone gives $\gamma\ge1-H_2(\beta)$ and the floor $H_2^{-1}(\frac12)=0.1100279\ldots$; the gain $\eps_\delta$ comes from a saving at high conductors. For a character of conductor $2^J$, write $t=u+2^rv+2^Jw$ with $r=\lceil J/2\rceil$ and $D=2^{\lfloor J/2\rfloor}$. On the subgroup $1+2^rh$ the character is additive in $h$, so the generating polynomial $\sum_tz^{\wt(t)}\chi(n-t)$ factors over the digits of $v$ as a product along the doubling orbit $2^i\ell/D$ of a frequency $\ell$. If the binary string of $\ell$ has at least $\delta s$ adjacent changes, the orbit mean has modulus at most $(1+2/s)/\sqrt{1+2\delta}$, so the product saves a factor $2^{-s\beta(1-\beta)(1-(1+2\delta)^{-1/2})/\ln2}$; the prefixes with fewer changes have mass $O(2^{-sD_2(\delta\|\beta)})$ by Chernoff. This gives $|\widehat{1_B}(\chi)|\ll2^{KH_2(\beta)-sb}$ with $b$ the minimum above. Averaging over cosets of the reduction kernel to $2^j$, $j=\lfloor(1-2\beta)K-K^{2/3}\rfloor$, removes the low conductors at an exponentially small cost (Hoeffding on the top $K-j$ bits), and duality, $\mu(B)-\|P_j1_B\|_\infty\le A_K(\mu)\max_\chi|\widehat f(\chi)|/|G|$, gives the bound. Feeding it into (i), a rational certificate on six boxes in $\beta$ shows $c(\beta,\gamma(\beta))\ge0.111295$ for every $\beta$; the upper end is Corollary~\ref{cor:growing-markov}.
+\end{proof}
+
+\begin{remark}
+Measures that are uniform on a coset of a subgroup $1+2^{K-s}\Z$, $s=\sigma K$, are perfectly flat ($\sum_\chi|\widehat w|=\varphi(q)/2^s$) but too heavy per element: the best coset has mean weight exactly $s/2$, and (i) gives cost exactly $\frac14$ for every $\sigma\le\frac12$. The carry gain of Theorem~\ref{thm:growing-carry} comes from sub-sampling inside the $\sigma=\frac12$ coset, trading entropy for a lower output density. (Numerics, not a theorem: linear-programming solutions for $\gamma(\beta)$ at $K\le18$ are essentially uniform on the ball with a damped top conductor, so further gains inside the class look small.)
+\end{remark}
+
+\begin{remark}[product measures]
+Within the GRH-character framework, any measure under which the low bits of $n-p$ are independent, any multiplicative Riesz product with single-bit generators, and any two-fold product Bernoulli law gives exactly the coefficient $\frac14$. The improvement of the carry construction comes only from conditioning the input law on its typical set, which replaces the collision entropy $R(u)$ by the Shannon entropy $H(u)$ in the character $\ell^1$ norm. (Proved in a note, not refereed separately; not in Lean. The note proves an $\ell^\infty$ floor $\sum_\chi|\widehat w(\chi)|\ge\varphi(q)\max w$, so $\gamma\ge1-H_\infty/K$; the bound $\frac14$ for independent bits and for single-bit Riesz products with adapted or fixed generators $1\pm2^a$, for every $K$; and $R(u)\le2v(u)$ on $(0,1)$, with equality only at $u=\frac12$. Details in \nolinkurl{notes/product-measures-no-gain.md}.) (Numerics, not a theorem: inside the subgroup geometry the character-norm problem is identical to the source optimization of Corollary~\ref{cor:growing-markov}; the certified orders $1$--$7$ converge, with an Aitken limit $\approx0.2346070$.)
+\end{remark}
+
+
+
+
+\subsection{Primes with a fixed proportion of ones near one half}
+
+For $0<q<1$ let $z=q/(1-q)$, $N=2^L$, and $w_q(n)=\prod_{j<L}(2q)^{n_j}(2(1-q))^{1-n_j}$ for $n<N$ with binary digits $n_j$ (mean $1$ over $[0,N)$). Let $g(t)=(1-q)+q\,e(t)$, so that $\widehat w(\theta)=N^{-1}\sum_{n<N}w_q(n)e(n\theta)=\prod_{j<L}g(2^j\theta)$, and for $p\ge1$ let $\rho_p(q)$ be the growth rate of $B^{(p)}_b(v)=\sum_{k\bmod2^b}\prod_{i=1}^b|g((k+v)/2^i)|^p$, that is, $\sup_vB^{(p)}_b(v)\le C2^{\rho_p(q)b}$, and $r^*(q)=\rho_1(q)$, so that $\sum_{h\bmod N}|\widehat w(h/N)|\le C_qN^{r^*(q)}$.
+
+\begin{lemma}[GRH with an additive twist]\label{lem:growing-G}
+Assume GRH for Dirichlet $L$-functions. There is an absolute constant $C$ such that for all integers $x\ge2$, $1\le q\le x$, characters $\chi$ modulo $q$ and real $\beta$ with $|\beta|\sqrt x\le16$,
+\[
+\Big|\sum_{n\le x}\Lambda(n)\chi(n)e(\beta n)-\delta_\chi V(\beta)\Big|\le C\,x^{1/2}(1+|\beta|x)^{1/2}\log^2(qx),\qquad V(\beta)=\sum_{n\le x}e(\beta n),
+\]
+with $\delta_\chi=1$ for the principal character and $0$ otherwise. Consequently, for $(a,q)=1$ and the same $\beta$, $S(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}V(\beta)+O(q^{1/2}x^{1/2}(1+|\beta|x)^{1/2}\log^2(qx))$.
+\end{lemma}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH and no premises: \nolinkurl{E5.lemmaGcharRestricted_grhLean} (the character form, with one $C$ uniform over $x\ge2$, $1\le q\le x$, $\chi\bmod q$ and $|\beta|\sqrt x\le16$) and \nolinkurl{E5.lemmaGRestricted_grhLean} (the coprime additive form, with main coefficient $\mu(q)/\varphi(q)$ and the extra $\sqrt q$, over the same range); reproduced by \nolinkurl{check-tilt-grh.sh}. The unrestricted form for all real $\beta$ (Remark below) is not in Lean.}
+\status{\REF}{Independent referee verdict SOUND (F2 final, 14 December 2026); a standard-type estimate. GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}).}
+\begin{proof}
+Use the truncated explicit formula at height $x$, uniform in $q$, and integrate against $e(\beta t)$; the truncation term costs $O((1+|\beta|x)\log^2)$. On a dyadic range $[Y,2Y]$ each zero $\rho=\frac12+i\gamma$ contributes $\int t^{i\gamma-1/2}e(\beta t)\,dt$ with phase $f(t)=\gamma\log t+2\pi\beta t$, $f'=(\gamma+2\pi\beta t)/t$ monotone, $|f''|=|\gamma|/t^2$. The $\ll(1+|\beta|Y)\log(qY)$ zeros in the stationary range $\gamma\in[-4\pi|\beta|Y-1,-2\pi|\beta|Y+1]$ contribute $\ll\min(|\beta|^{-1/2},Y^{1/2})$ each (second-derivative test), and every other zero, at distance $\Delta\ge1$ from that range, $\ll Y^{1/2}/\Delta$ (first-derivative test), which sums to $\ll Y^{1/2}\log^2(qx)$ by the zero density. Summing over dyadic $Y\le x$ gives $(x^{1/2}+|\beta|^{1/2}x)\log^2(qx)$. The consequence follows from the character expansion with $|\tau(\chi)|\le\sqrt q$.
+\end{proof}
+
+\begin{remark}[every real $\beta$]
+The proof above gives the same bound for every real $\beta$, without the restriction $|\beta|\sqrt x\le16$; this unrestricted form is not in Lean. Theorem~\ref{thm:growing-tilt} and Corollaries~\ref{cor:growing-tilt} and \ref{cor:growing-clt} use only $|\beta|\sqrt x\le15$.
+\end{remark}
+
+\begin{theorem}[a prime number theorem for tilted digits]\label{thm:growing-tilt}
+Assume GRH for Dirichlet $L$-functions. For every $A>0$ and $C>0$,
+\[
+\sum_{p<2^L}(\log p)\,z^{\wt(p)}=\frac{2z}{1+z}(1+z)^L\big(1+O_{A,C}(L^{-A})\big),
+\]
+uniformly for $z=\rho e^{i\varphi}$ with $q=\rho/(1+\rho)\in[0.416,0.584]$ and $|\varphi|\le C/\sqrt L$, for all sufficiently large $L$ (depending on $A$ and $C$). More generally the same holds for every $q$ for which some $p\in[1,2]$ has $\rho_p(q)<\frac12-\frac p4$.
+\end{theorem}
+\status{\REF}{Independent referee verdicts SOUND (F2 final, and F2 phase 5 for the present window, 14 December 2026), conditional on GRH for Dirichlet $L$-functions, now a theorem (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}). The window comes from an exact certificate at $p=3/2$, recomputed independently by the referee with interval arithmetic: $\rho_{3/2}(0.584)\le0.12479<\frac18$ (the certificate passes at $q=0.5841$ and fails at $0.5842$); the numerical optimum over $p$ ($p\approx1.55$) reaches $0.5843$. An earlier version with the criterion $r^*<1/5$ gave the window $[0.46677,0.53323]$. Numerically, at $L=26$ the ratio of the two sides is within $0.134\%$ of $1$ for real $q$ from $0.45$ to $0.742$.}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH and no analytic premise, for real and complex tilts: \nolinkurl{E5.thm_A3_grhLean} (real) and \nolinkurl{E5.thm_A3c_grhLean} (complex, via perturbed certificates), on the full window $[0.416,0.584]$ with the endpoint slack, through Lemma~\ref{lem:growing-G} in its restricted character form; Vaughan's minor-arc bound is not needed. Axioms: the standard ones and exactly two \nolinkurl{native_decide} certificates, \nolinkurl{E5.certF_ok} and \nolinkurl{E5.certG_ok} (\textdagger); the $27$ ported modules add none. Reproduced by \nolinkurl{check-tilt-grh.sh}. No error was found. Lean-found; fixed: the statement now says ``for all sufficiently large $L$''; for all $L\ge1$ it is false, since at small $L$ the main term can vanish (e.g.\ $z=-1$).}
+\status{\LEAN}{Certificates, Lean (\nolinkurl{native_decide}; checker soundness kernel): \nolinkurl{E5.cert_sound} proves the soundness of the certificate checker, including the monotonicity in $|q-\frac12|$, in the kernel; one \nolinkurl{native_decide} run per window certifies $r^*<\frac15$ on $[0.46677,0.53323]$, the $r^*<\frac16$ and $r^*<\frac14$ windows, $\rho_{3/2}<\frac18$ on $[0.416,0.584]$ and on $[0.4159,0.5841]$, and $r^*<\frac12$ on $[0.4159,0.5841]$ (\nolinkurl{lean/E5}). The deduction (circle method and the large-deviation corollary) is in progress.}
+\status{\CHECKED}{Two independent sieves (a segmented C sieve and a numpy sieve; G3's review, 14 December 2026) agree in all $563$ cells (bit length, number of ones) up to $2^{36}$, and the deviation $10^4(R-1)$ of the ratio $R$ of the two sides shrinks from $L=26$ to $L=36$: $-1.62\to-0.04$ at $q=0.46677$, $-1.25\to-0.05$ at $q=0.5$, $+0.80\to+0.19$ at $q=0.40$, $+5.71\to-0.05$ at $q=0.60$. For the $\ell^1$ rate, an independent two-sided certificate ($m=16$) puts $r^*=1/5$ at $q=0.466720$ and $r^*=1/2$ at $q=0.320340$, and gives $r^*(0.2368)=0.63860$.}
+\begin{proof}[Proof outline]
+\emph{(i) The $L^p$ rates.} $B^{(p)}_b=\mathcal L_p^b1$ for the transfer operator
+\[
+(\mathcal L_pf)(v)=\sum_{k_0\in\{0,1\}}\Big|g\Big(\frac{k_0+v}2\Big)\Big|^pf\Big(\frac{k_0+v}2\Big);
+\]
+a majorant matrix over $2^{13}$ dyadic intervals, with exact interval suprema, and a Collatz--Wielandt eigenvector certify $\rho_{3/2}(0.584)<\frac18$. Since $|g_q(t)|^2=1-4q(1-q)\sin^2(\pi t)$ increases pointwise with $|q-\frac12|$, the majorant is entrywise monotone in $|q-\frac12|$, so the endpoint certificate covers the window with uniform constants. A direct certificate gives $r^*=\rho_1<\frac12$ on $[0.4159,0.5841]$, which the remaining steps use. For complex tilts, $g_z(t)=g(t+\varphi/2\pi)$ and $|g(t+\varphi')|^p\le|g(t)|^p+pq|\varphi|$, so the eigenvalue grows to at most $\lambda+2pq\kappa|\varphi|$ ($\kappa\approx1.31$), a factor $N^{o(1)}$ overall.
+
+\emph{(ii) Arcs and classes.} Use Dirichlet's theorem with $Q_D=N^{1/2}$: every $\theta=a/q_0+\beta$ with $q_0\le N^{1/2}$ and $|\beta|\le1/(q_0N^{1/2})$, and Lemma~\ref{lem:growing-G} applies to every such $q_0$ (at $q_0\asymp N^{1/2}$ it reproduces the GRH minor-arc bound $N^{3/4}$ of Hardy and Littlewood, their Lemma~9 as cited in \cite{johnstontrudgian2026}; the proof uses Lemma~\ref{lem:growing-G} itself). With the model $\Lambda_{Q_m}$, $Q_m=N^{\delta'}$, write $S-S_{Q_m}=E_1'+E_1''+E_2$, where $E_1'=\varphi(q_0)^{-1}\sum_{\chi\ne\chi_0}\bar\chi(a)\tau(\chi)\psi'(\chi,\beta)$ with $\psi'(\chi,\beta)=\sum_{n\le N}\Lambda(n)\chi(n)e(\beta n)$, $E_1''$ (the principal character and prime powers) is smaller, and $E_2$ collects the missing main terms and the other fractions of the model. Group the points $h/N$ into $O(L^2)$ classes $C(Q_0,B)$ by $q_0\sim Q_0$ and $|\beta|\sim B$.
+
+\emph{(iii) Large sieve, $L^p$ sum and H\"older.} For fixed $q$ and $\beta$, orthogonality over reduced $a$, $|\tau(\chi)|^2\le q$ and Lemma~\ref{lem:growing-G} give $\sum_a|E_1'(a/q+\beta)|^2\le qN(1+|\beta|N)L^4$, and Gallagher's Sobolev inequality in $\beta$ passes to the grid: $\sum_{h\in C}|E_1'(h/N)|^2\lesssim Q_0^2\max(1,BN)N(1+BN)L^4$, while $\sup_C|E_1'|\le\sqrt{Q_0N(1+BN)}L^2$. Writing $|\widehat w|\le|F_{J'}|\,|P_2|$ with $2^{J'}\asymp Q_0^2$ and $P_2$ of period $\asymp BN$, one gets $\sum_{h\in C}|\widehat w(h/N)|^p\lesssim(Q_0^2\max(1,BN))^{\rho_p}N^{o(1)}$; the Gallagher step uses the $L^p$ Bernstein inequality $\int|(|F|^p)'|\le p\|F\|_p^{p-1}\|F'\|_p\le2\pi p\,2^{J'}\int|F|^p$ ($p\ge1$, $F$ a trigonometric polynomial of degree below $2^{J'}$), which is uniform in $q$. H\"older's inequality with exponents $p$ and $p'\ge2$ then bounds $\sum_C|\widehat w||E_1'|$ by $N^e$ with $e=\frac1p(2t+u)\rho_p+(t+u)(\frac32-\frac1p)+\frac12$, where $Q_0=N^t$, $BN=N^u$, $t,u\ge0$, $t+u\le\frac12$. This is linear, maximal at the vertex $(t,u)=(\frac12,0)$, where $e=\frac54+\frac1p(\rho_p-\frac12)<1$ exactly when $\rho_p<\frac12-\frac p4$: the binding class is $q_0\asymp N^{1/2}$ with $\beta$ tiny. (The Lean proof replaces the classes $C(Q_0,B)$ by one global H\"older inequality with exponents $(\frac32,3)$ over all grid points; the binding condition is then exactly $\rho_{3/2}<\frac18$.)
+
+\emph{(iv) The rest.} The other fractions of the model contribute $N^{r^*+\delta'+1/2+o(1)}$ and the missing main terms $N^{1-\delta'(1-2r^*)+o(1)}$, both $o(N^{1-\delta})$ since $r^*<\frac12$. The model term is treated as before: $q'=1,2$ give the main term; for $q'\le L^{A'}$ the pointwise decay of $|g|$ at the positions with $\|2^j\theta\|\ge\frac14$ (for complex tilts $\|2^j\theta+\varphi'\|\ge\frac15$ there) gives a superpolynomially small total; for larger $q'$ Gallagher's lemma, Bernstein's inequality and $\|F_b\|_1\ll2^{(r^*-1)b}$ give $\ll L^{-A'(1-2r^*)}$, with the factor $(1+O(|\varphi|))^{b_1}$ at level $b_1$ for complex tilts. Prime powers contribute $N^{0.6}$.
+\end{proof}
+
+\begin{corollary}[large deviations of the digit sum of primes]\label{cor:growing-tilt}
+Assume GRH for Dirichlet $L$-functions. For $\lambda\in[0.416,\frac12)$, $\#\{p<2^L:\wt(p)\le\lambda L\}=2^{LH_2(\lambda)+O(\sqrt{L\log L})}$, and for $\lambda\in(\frac12,0.584]$, $\#\{p<2^L:\wt(p)\ge\lambda L\}=2^{LH_2(\lambda)+O(\sqrt{L\log L})}$.
+\end{corollary}
+\status{\LEAN}{On the full window $[0.416,0.584]$: Lean, with GRH from the Lean proof of GRH and no analytic premise (\nolinkurl{E5.cor_6_15_v24_grhLean}; the two certificates of Theorem~\ref{thm:growing-tilt}, \textdagger), through Theorem~\ref{thm:growing-tilt} on the slack window $[0.4159,0.5841]$; the Chernoff upper bounds and the two-sided tilting lower bound are kernel-checked. The Lean proof gives the error $O(\sqrt L)$, sharper than the $O(\sqrt{L\log L})$ stated here. In the model-term step of Theorem~\ref{thm:growing-tilt}, the Lean development replaces Gallagher's lemma and Bernstein's inequality by a certificate bound over $2^{-b}$-separated points, uniform in $q$ including $q=\frac12$.}
+\status{\REF}{Same verdict, with the referee's two corrections (the upper bound by Chernoff over all integers; the endpoint slack stated below). This extends Drmota--Mauduit--Rivat's central window \cite{dmr2009} to linear deviations at the level of exponents; we did not check the exact range of their window. The closest prior art is Bourgain's work on prescribed binary digits \cite{bourgain2013,bourgain2015}, which gives exponent lower bounds for such deviations, but not exact exponents.}
+\begin{proof}
+Take $\lambda>\frac12$ (the other case is symmetric) and $z=\lambda/(1-\lambda)$. \emph{Upper bound}, over all integers: $\#\{n<2^L:\wt(n)\ge\lambda L\}\le z^{-\lambda L}(1+z)^L=2^{LH_2(\lambda)}$. \emph{Lower bound.} Let $\nu$ be the probability on primes $p<2^L$ proportional to $(\log p)z^{\wt(p)}$. Theorem~\ref{thm:growing-tilt} at $z$ and $ze^{\pm\eta}$ and $\log\frac{1+ze^\eta}{1+z}=\lambda\eta+\lambda(1-\lambda)\eta^2/2+O(\eta^3)$ give $\nu(\wt-\lambda L\ge t)\le e^{-\eta t+L\lambda(1-\lambda)\eta^2/2+O(L\eta^3)}(1+O(L^{-A}))$; with $t=T=C_1\sqrt{L\log L}$ and $\eta=T/(L\lambda(1-\lambda))$ this is at most $L^{-2}$, and likewise for the lower tail. So $\nu(|\wt-\lambda L|\le T)\ge\frac12$, and $\#\{p:|\wt(p)-\lambda L|\le T\}\ge\frac12z^{-\lambda L-T}\sum_p(\log p)z^{\wt(p)}/(L\log2)=2^{LH_2(\lambda)-O(\sqrt{L\log L})}$; shift $\lambda$ by $T/L$. At the endpoint $\lambda=0.584$ the tilts and the shift correspond to $q=\lambda+O(\sqrt{\log L/L})$, slightly beyond $0.584$; this is covered for large $L$ because the certificate passes at $q=0.5841$ (exactly, at $p=3/2$), with the same monotonicity.
+\end{proof}
+
+\begin{corollary}[a tilted central limit theorem]\label{cor:growing-clt}
+Assume GRH for Dirichlet $L$-functions. Let $q\in[0.416,0.584]$, $z=q/(1-q)$, $\mu_L=Lq$ and $\sigma_L^2=Lq(1-q)$. For fixed $a<b$,
+\[
+\sum_{\substack{p<2^L\\ \mu_L+a\sigma_L\le\wt(p)\le\mu_L+b\sigma_L}}(\log p)\,z^{\wt(p)}=\frac{2z}{1+z}(1+z)^L\big(\Phi(b)-\Phi(a)+o(1)\big),
+\]
+with $\Phi$ the standard normal distribution function: an asymptotic at resolution $\sqrt L$ for tilt-weighted counts at linear deviation from $L/2$.
+\end{corollary}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH and no analytic premise (\nolinkurl{E5.cor_6_16_GRH_grhLean}), through Theorem~\ref{thm:growing-tilt} for complex tilts; apart from the two certificates \nolinkurl{E5.certF_ok} and \nolinkurl{E5.certG_ok} of that theorem (\textdagger), standard axioms only. The proof goes through characteristic functions, Mathlib's L\'evy continuity theorem and the portmanteau theorem.}
+\status{\REF}{Same verdict; the complex-tilt version of Theorem~\ref{thm:growing-tilt} with the referee's per-level accounting.}
+\begin{proof}
+By Theorem~\ref{thm:growing-tilt} with $\varphi=u/\sigma_L$, the characteristic function of $\wt(p)$ under the tilted measure is $e^{i\varphi}((1+ze^{i\varphi})/(1+z))^{L-1}(1+o(1))$ for each fixed $u$; L\'evy's continuity theorem gives the limit (the centring $Lq$ differs from the exact mean by $O(1)$).
+\end{proof}
+
+Unweighted counts, of primes with exactly $k$ ones or with $\wt(p)$ in a window of width $\sqrt L$, remain open: untilting by $z^{-\wt}$ varies by $e^{\pm c\sqrt L}$ across such a window, so one needs the characteristic function at $|\varphi|\asymp1$, and there neither the pointwise nor the Gallagher bound covers the moduli between $2^{O(1/\varphi^2)}$ and $N^{c\varphi^2}$.
+
+The corollaries are asymptotic, and their effective range is far beyond computation: for the earlier $\ell^1$ certificate G3 estimated that the complex-tilt perturbation needs $L\gtrsim10^{10}C^2$ at its window endpoint (slack about $10^{-4}$) and $L\gtrsim6\cdot10^4C^2$ at $q=\frac12$; the slack of the $L^{3/2}$ certificate at $0.584$ is of the same order ($\frac18-0.12479\approx2\cdot10^{-4}$).
+
+\begin{remark}[a Newman secondary term]\label{rem:growing-newman}
+Numerically, $\sum_{p<2^L}(\log p)(-1)^{\wt(p)}\approx-c_{L\bmod2}\,3^{L/2}$ with $c_{\rm even}\approx0.995$--$1.03$ and $c_{\rm odd}\approx0.58$--$0.60$ for $L=16,\dots,36$: this is the singular-series term of the modulus $3$, as in Newman's phenomenon for the digit sums of multiples of $3$ ($|1-e(1/3)|^L=3^{L/2}$). The ratios $S_k/M_k$ of the weighted prime counts with exactly $k$ ones to the binomial model oscillate in sign with $k$, with root-mean-square $1.10$--$1.15\cdot2^{(\log_43-1)L}$ for every $L$ from $20$ to $36$. Consequently any local law for the number of primes below $N$ with exactly $k$ ones near $L/2$, without a Newman correction to the main term, has relative error at least $N^{\log_43-1-o(1)}=N^{-0.2075}$. This fixes the first secondary term of such a law; it does not contradict it.
+\end{remark}
+\status{\CHECKED}{Two independent sieves (G3's review, 14 December 2026); the interpretation through the modulus $3$ is heuristic.}
+
+In plain words: under GRH, primes with a fixed proportion of binary ones between about $41.6\%$ and $58.4\%$ are counted exactly. This does not move Erd\H{o}s \#10, whose frontier is at $23.7\%$ ones in $n-p$ (Theorem~\ref{thm:growing-rh}).
+
+\paragraph{Assessment (heuristic, not a theorem).} The methods available for the Type~II sums of digit-weighted primes (the circle method with $\sup\times\ell^1$ bounds, Maynard's large sieve with hybrid bounds, and Mauduit--Rivat type chains, which the autocorrelation of a tilt defeats) all pay the tilt's Fourier $\ell^1$ norm $N^{r^*(q)}$ against at most square-root cancellation, so they need $r^*(q)<1/2$; the wall $r^*=1/2$ is crossed at $q\approx0.3203$ and $q\approx0.6797$ (two independent certificates, differing only in the fifth digit; Proposition~\ref{prop:barriers-tilt}). At the Erd\H{o}s frontier $q=0.2368$ one has $r^*\approx0.6386$ (the majorant bound and the direct slope of $B_{24}$ agree), so beating $76.316\%$ ones by digit methods needs a Type~II bound that bypasses the Fourier $\ell^1$ norm. The $L^p$ structure of Theorem~\ref{thm:growing-tilt} does not help there at any $p$: even at $p=2$, where $\rho_2(q)=1+\log_2(q^2+(1-q)^2)$ exactly by Parseval and the threshold is $0$, one has $\rho_2(0.237)=0.3524$; beyond $0.584$ the method would need cancellation among the characters in $E_1'$, which GRH alone does not give. A transfer of Maynard's method to tilts would give the asymptotic for $q\in[0.44821,0.55179]$ ($r^*<1/4$, certified) without GRH; this is a hypothesis.

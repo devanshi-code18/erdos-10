@@ -1,0 +1,4 @@
+L=30 k=2 y=100 C_y=4.1557 expected_fail=0.444214  of_which_n%15==0: 0.444212
+L=30 k=2 y=30000 C_y=9.1841 expected_fail=4.53908  of_which_n%15==0: 4.53901
+L=32 k=2 y=100 C_y=4.1557 expected_fail=1.12746  of_which_n%15==0: 1.12746
+L=32 k=2 y=30000 C_y=9.1841 expected_fail=5.94861  of_which_n%15==0: 5.9486

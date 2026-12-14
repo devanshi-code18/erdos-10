@@ -1,0 +1,52 @@
+c++ (GCC) 14.4.1 20260724 (Red Hat 14.4.1-4)
+
+Segmented sieve and successive shift-ORs
+$ c++ -std=c++20 -O3 -march=native first_four.cc -o first_four
+$ ./first_four 1117175146 3
+checked_through=1073741824
+odd_budget_2_exception=1117175145
+first_budget_3_exception=1117175146
+
+Unsegmented sieve and direct shifts
+$ c++ -std=c++20 -O3 verify_first_four.cc -o verify_first_four
+$ ./verify_first_four
+All odd inputs 3 through 1117175143 pass at budget two.
+1117175145 needs exactly three powers.
+1117175146 is the first input >= 2 to need four powers.
+
+Four-power range
+$ ./first_four 34359738368 4
+checked_through=1073741824
+checked_through=2147483648
+checked_through=3221225472
+checked_through=4294967296
+checked_through=5368709120
+checked_through=6442450944
+checked_through=7516192768
+checked_through=8589934592
+checked_through=9663676416
+checked_through=10737418240
+checked_through=11811160064
+checked_through=12884901888
+checked_through=13958643712
+checked_through=15032385536
+checked_through=16106127360
+checked_through=17179869184
+checked_through=18253611008
+checked_through=19327352832
+checked_through=20401094656
+checked_through=21474836480
+checked_through=22548578304
+checked_through=23622320128
+checked_through=24696061952
+checked_through=25769803776
+checked_through=26843545600
+checked_through=27917287424
+checked_through=28991029248
+checked_through=30064771072
+checked_through=31138512896
+checked_through=32212254720
+checked_through=33285996544
+checked_through=34359738368
+all_integers_2_through=34359738368 represented_at_budget_4
+Wall 43.02 s | peak RSS 6292744 KiB

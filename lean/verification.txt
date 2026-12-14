@@ -1,0 +1,34 @@
+Lean (version 4.10.0, x86_64-unknown-linux-gnu, commit c375e19f6b65, Release)
+Checked Erdos10.lean
+Checked Applications.lean
+Checked FiniteCertificate.lean
+Checked ExplicitExceptions.lean
+Checked FirstFour.lean
+Checked CoprimeRemainders.lean
+'Erdos10.exceptional_after_subtraction' depends on axioms: [propext]
+'Erdos10.block_exception_lower_bound' depends on axioms: [propext, Quot.sound]
+'Erdos10.eventual_iff_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.bounded_period_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.odd_prime_rep_from_successor' depends on axioms: [propext, Quot.sound]
+'Erdos10.three_powers_miss_30_mod_32' depends on axioms: [propext, Quot.sound]
+'Erdos10.successor_of_failed_two_at_31' depends on axioms: [propext, Quot.sound]
+'Erdos10.progressions_of_local_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.mersenne_cofactor_of_local_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FiniteCertificate.bundles_valid' does not depend on any axioms
+'Erdos10.FiniteCertificate.every_small_residue_covered' does not depend on any axioms
+'Erdos10.FiniteCertificate.three_powers_avoid_primes_through_37' depends on axioms: [propext, Quot.sound]
+'Erdos10.ExplicitExceptions.certificate_valid' does not depend on any axioms
+'Erdos10.ExplicitExceptions.odd_exception' depends on axioms: [propext, Quot.sound]
+'Erdos10.ExplicitExceptions.even_exception' depends on axioms: [propext, Quot.sound]
+'Erdos10.ExplicitExceptions.witness_prime' depends on axioms: [propext, Quot.sound]
+'Erdos10.ExplicitExceptions.odd_representation' depends on axioms: [propext, Quot.sound]
+'Erdos10.ExplicitExceptions.even_representation' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.odd_certificate_valid' does not depend on any axioms
+'Erdos10.FirstFour.odd_exception' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.three_powers_miss_360_mod_512' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.even_exception' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.witness_prime' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.odd_representation' depends on axioms: [propext, Quot.sound]
+'Erdos10.FirstFour.even_representation' depends on axioms: [propext, Quot.sound]
+'Erdos10.gcd_sub_two_pows_eq_mersenne' depends on axioms: [propext, Quot.sound]
+'Erdos10.pairwise_coprime_sub_two_pows' depends on axioms: [propext, Quot.sound]

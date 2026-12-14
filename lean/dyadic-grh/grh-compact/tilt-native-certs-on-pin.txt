@@ -1,0 +1,7 @@
+'E5.certA_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certA_ok._native.native_decide.ax_1_1]
+'E5.certB_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certB_ok._native.native_decide.ax_1_1]
+'E5.certC_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certC_ok._native.native_decide.ax_1_1]
+'E5.certSl_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certSl_ok._native.native_decide.ax_1_1]
+'E5.certE_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certE_ok._native.native_decide.ax_1_1]
+'E5.certF_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certF_ok._native.native_decide.ax_1_1]
+'E5.certG_ok' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certG_ok._native.native_decide.ax_1_1]

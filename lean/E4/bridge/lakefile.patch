@@ -1,0 +1,29 @@
+diff --git a/grh-compact/lakefile.toml b/grh-compact/lakefile.toml
+index 171c6a3..a71dcf6 100644
+--- a/grh-compact/lakefile.toml
++++ b/grh-compact/lakefile.toml
+@@ -30,3 +30,24 @@ roots = ["Statements", "Main"]
+ [[lean_lib]]
+ name = "Challenge"
+ srcDir = ".."
++
++[[lean_lib]]
++name = "E4"
++srcDir = "e4"
++
++[[lean_lib]]
++name = "E4Bridge"
++srcDir = "e4"
++
++[[lean_lib]]
++name = "E4RH"
++srcDir = "e4"
++
++[[lean_lib]]
++name = "E4BridgeRH"
++srcDir = "e4"
++
++[[require]]
++name = "PrimeNumberTheoremAnd"
++git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
++rev = "a4fb6989b07e9c76b511807ae93e33e25b820e9b"

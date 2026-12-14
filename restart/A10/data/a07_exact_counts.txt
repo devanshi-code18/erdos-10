@@ -1,0 +1,18 @@
+# relayed from A07 via coordinator (2026-12-13): exact counts of odd n in [2^k, 2^{k+1}) with f(n) = 3, k = 30..45
+# all 5,067 members to 2^46 are ≡ 255 mod 510; 90.1% divisible by 257; no n <= 2^46 needs 5.
+30 1
+31 6
+32 6
+33 4
+34 6
+35 10
+36 17
+37 43
+38 47
+39 83
+40 148
+41 258
+42 414
+43 691
+44 1206
+45 2127

@@ -1,0 +1,12 @@
+q=3 ord=2 values=3 maxkill=0.37500
+q=5 ord=4 values=5 maxkill=0.20312
+q=11 ord=10 values=11 maxkill=0.09100
+q=17 ord=8 values=17 maxkill=0.06445
+q=31 ord=5 values=25 maxkill=0.04800
+q=41 ord=20 values=41 maxkill=0.02513
+q=257 ord=16 values=225 maxkill=0.01392
+q=61681 ord=40 values=6681 maxkill=0.00202
+q=4278255361 ord=80 deferred (values=69361), maxkill=0.000486
+deferred 1 primes, union-bound kill 0.000486: survival >= 0.337229, normalized sigma_min >= 0.785799
+k=3 Lambda=80 primes=8 nodes=23154  min survival=172910/512000=0.337715  normalized sigma_min=0.786933
+argmin residues: 1 mod 3 1 mod 5 2 mod 11 1 mod 17 5 mod 31 23 mod 41 1 mod 257 16 mod 61681

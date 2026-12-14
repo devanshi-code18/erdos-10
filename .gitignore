@@ -1,0 +1,7 @@
+*.olean
+*.ilean
+*.profraw
+__pycache__/
+/exact/counts11
+/exact/first_four
+/exact/verify_first_four

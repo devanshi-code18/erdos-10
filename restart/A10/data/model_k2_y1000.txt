@@ -1,0 +1,7 @@
+L=29 k=2 y=1000 C_y=6.1755 expected_fail=0.574147  of_which_n%15==0: 0.574146
+L=30 k=2 y=1000 C_y=6.1755 expected_fail=1.0429  of_which_n%15==0: 1.0429
+L=31 k=2 y=1000 C_y=6.1755 expected_fail=1.96549  of_which_n%15==0: 1.96549
+L=32 k=2 y=1000 C_y=6.1755 expected_fail=3.83592  of_which_n%15==0: 3.83592
+L=33 k=2 y=1000 C_y=6.1755 expected_fail=5.39861  of_which_n%15==0: 5.3986
+L=34 k=2 y=1000 C_y=6.1755 expected_fail=8.20472  of_which_n%15==0: 8.20471
+L=35 k=2 y=1000 C_y=6.1755 expected_fail=12.3564  of_which_n%15==0: 12.3564

@@ -1,0 +1,12 @@
+Erdos10.Explicit.Signed.signed_k10_window_cert (A₁ : ℝ) (hA₀ : 0 ≤ A₁) (hA₁ : A₁ ≤ Erdos10.Explicit.Signed.a1cap)
+  (hcis : Erdos10.Explicit.Signed.CircleInputs Erdos10.Explicit.Signed.Layout.window A₁)
+  (hLL : Erdos10.Explicit.Signed.LiLiuProp52) (hS : Erdos10.Explicit.Signed.SelbergWindowInput) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ↑{n ∈ Erdos10.Explicit.targets X | ¬Erdos10.Explicit.IsRep 10 n}.card ≤ (7 / 2500 + ε) * (X / 2)
+Erdos10.Explicit.Signed.signed_k10_prefix_cert (A₁ : ℝ) (hA₀ : 0 ≤ A₁) (hA₁ : A₁ ≤ Erdos10.Explicit.Signed.a1cap)
+  (hcis : Erdos10.Explicit.Signed.CircleInputs Erdos10.Explicit.Signed.Layout.prefix A₁)
+  (hLL : Erdos10.Explicit.Signed.LiLiuProp52) (hJT : Erdos10.Explicit.Signed.JohnstonTrudgianProp2) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in Filter.atTop,
+      ↑{n ∈ Erdos10.Uncond.oddUpTo X | ¬Erdos10.Explicit.IsRep 10 n}.card ≤ (459 / 200000 + ε) * (X / 2)

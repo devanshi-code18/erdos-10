@@ -1,0 +1,6 @@
+L=30 M=1 S=0 y=1000
+min r3 = 238 at n=2065343749 (model lambda3=274.7); min simulated r3 = 238
+min r3/lambda3 = 0.7905 at n=1954971767 (lambda3=317.5); min simulated z3/lambda3 = 0.8073
+L=32 M=1 S=0 y=1000
+min r3 = 275 at n=7570801847 (model lambda3=331.3); min simulated r3 = 272
+min r3/lambda3 = 0.7984 at n=7265439241 (lambda3=437.1); min simulated z3/lambda3 = 0.8019

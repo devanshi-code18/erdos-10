@@ -1,0 +1,55 @@
+\section{The Lean modules}\label{sec:lean}
+
+\paragraph{One pin.} All Lean work is now built on one pin, Lean 4.36 with Mathlib commit \texttt{fc4f59e5}. The legacy modules below (Theorems~\ref{thm:equiv-polylog} and the other results of Section~\ref{sec:equiv}, the results of Section~\ref{sec:computation} certified in Lean, and the finite certificates of Section~\ref{sec:congruence}) were rebuilt on it; the eleven exception certificates of Theorem~\ref{thm:comp-first48} have been rebuilt too. The later developments (E0--E7) are named in the status lines of the results they cover. Every result of Section~\ref{sec:equiv} is now kernel-checked, and Mertens' reciprocal estimate is proved from Mathlib, so it is no longer a named input anywhere. The description below is of the original Lean 4.10 build.
+
+\paragraph{GRH inputs.} GRH for Dirichlet $L$-functions is a Lean theorem \cite{alpoge2026,sutherland2026}. GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof. The dyadic character estimate GRHchar2, $|\psi(x,\chi)-\delta_\chi x|\ll\sqrt x\log^2x$ for $\chi\bmod2^K$, is now derived from it in Lean (\nolinkurl{DyadicGRH.grhchar2_of_grhLean}), so the results that used it (Theorems~\ref{thm:growing-cylinder} and \ref{thm:growing-carry}, Corollary~\ref{cor:growing-markov} and Proposition~\ref{prop:growing-charlimits}) have no inputs. A second bridge derives the additive-twist major-arc estimate and the circle-method inputs of Theorem~\ref{thm:fixed-signed} (\nolinkurl{DyadicGRH.signedAdditiveGRH_grhLean}). The same bridge gives the window input of Theorem~\ref{thm:fixed-X3}, and Proposition~\ref{prop:fixed-grh}, Theorem~\ref{thm:fixed-explicit} and Corollary~\ref{cor:fixed-classes}. It also gives Lemma~\ref{lem:growing-G}, Theorem~\ref{thm:growing-tilt}, Corollaries~\ref{cor:growing-tilt} and \ref{cor:growing-clt}, and the $\lambda\ge0.73$ clause of Proposition~\ref{prop:fixed-rates}. No consequence-form GRH input remains anywhere in the paper: every GRH-conditional result takes GRH from the Lean proof of GRH (\texttt{grh-lean} at commit \texttt{72fead1}; statement checked genuine, proof not audited by us), with Lemma~\ref{lem:growing-G} proved in its restricted form, its unrestricted all-$\beta$ form being a remark that is not in Lean.
+
+\paragraph{Reproducing the GRH bridge.} Check out \texttt{lsernau/grh-lean} at commit \texttt{72fead1}, unpack \texttt{lean/dyadic-grh} at its root, then run
+\begin{verbatim}
+cd grh-compact && lake exe cache get && bash check-markov-carry.sh
+\end{verbatim}
+for Corollary~\ref{cor:growing-markov}; the same archive contains \texttt{check-dyadic-grh.sh} for Theorem~\ref{thm:growing-carry}, for Theorem~\ref{thm:fixed-signed}, \texttt{check-signed-grh.sh} followed by \texttt{python3 verify-signed-grh-audit.py signed-grh-audit.txt}; \texttt{check-signed-witnesses.sh} for Theorem~\ref{thm:fixed-signeduncond}; \texttt{check-e2-616.sh} for Proposition~\ref{prop:growing-charlimits}; and \texttt{check-weighted-moment-barrier.sh} for Proposition~\ref{prop:growing-weighted}; \texttt{check-pr-window.sh} for Theorem~\ref{thm:fixed-X3}; \texttt{check-fixed-explicit.sh} for Proposition~\ref{prop:fixed-grh}, Theorem~\ref{thm:fixed-explicit} and Corollary~\ref{cor:fixed-classes}; and \texttt{check-tilt-grh.sh} for Lemma~\ref{lem:growing-G}, Theorem~\ref{thm:growing-tilt} and Corollaries~\ref{cor:growing-tilt} and \ref{cor:growing-clt}.
+This bridge, like the RH bridge of Theorem~\ref{thm:growing-rh}, builds on the pin of the Lean GRH proof (Lean 4.35) rather than the common pin above.
+
+\paragraph{Input audit.} All $75$ named literature inputs of the Lean development were checked against their sources. Five were stated more strongly than the source and are fixed: the endpoint of (I4) in Theorem~\ref{thm:growing-main} (zeros with $\beta>\sigma$, not $\Re\rho\ge\sigma$), the range $n\ge8$ of Schinzel's lemma in Lemma~\ref{lem:lower-hong}, the cap on $A_1$ in Theorem~\ref{thm:fixed-uncond} (now from the published bounds $C_0<0.6601619$ and $R_0<1.93656$), the input of Theorem~\ref{thm:fixed-X3} (a window analogue of Pintz--Ruzsa~I, Lemma~13, which is printed as a prefix bound; now proved in Lean from the dyadic GRH bridge), and Greaves's lemma (Lemma~\ref{lem:almostprime-greaves}, now restricted to $z\le(\log Y)^C$, which covers its applications). The $\beta$-sieve input is restated: an earlier Lean form paired the dimension condition of the main theorem of Iwaniec and Kowalski with the error term of their Lemma~6.3; the audit caught this, and the input now states \cite[Lemma 6.3]{iwaniec2004} verbatim, which changes only constants. Its dimension condition (6.34) is now stated over all sub-intervals, exactly as printed: $\prod_{w\le p<z_1}(1-g(p))^{-1}\le K(\log z_1/\log w)^\kappa$ for all $2\le w<z_1\le z$; every call site obtains it from a uniform Mertens estimate, and all theorems stated modulo published inputs were rebuilt. Pintz--Ruzsa~I \cite{pintzruzsa2003}, \S7 Corollaries~1 and~2, were audited against the printed paper (15 December; faithful), and Greaves's Theorem~1 against its source (with $\delta_2=0.044560$ his numerical value, not a certified bound). The caps on $\Delta_2,\Delta_3,\Delta_4$ are Khalfalah--Pintz's Theorem~2 values as quoted in Johnston--Trudgian \S3 (primary source not re-checked); the caps for $k=5,\dots,19$ are certified in Lean; those for $k\ge20$ are numerical, Checked by two programs.
+
+
+Lean 4.10.0, standard library only, no Mathlib. The six modules were rebuilt from clean sources on 13 December 2026 with \texttt{lean -{}-trust=0 -D warningAsError=true}; the script refuses any \texttt{sorryAx} or externally evaluated axiom. Total build time about one minute. In the table P, C, Q stand for \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; all names are in the namespace \texttt{Erdos10} (with sub-namespaces \texttt{FiniteCertificate}, \texttt{ExplicitExceptions}, \texttt{FirstFour} for those modules).
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Main theorems & Axioms printed\\
+\midrule
+\texttt{Erdos10.lean} & \texttt{exceptional\_after\_subtraction} & P\\
+ & \texttt{block\_exception\_lower\_bound} & P, Q\\
+ & \texttt{eventual\_iff\_polylog} & P, C, Q\\
+ & \texttt{bounded\_period\_shift} & P, C, Q\\
+ & \texttt{odd\_prime\_rep\_from\_successor} & P, Q\\
+\texttt{Applications.lean} & \texttt{three\_powers\_miss\_30\_mod\_32} & P, Q\\
+ & \texttt{successor\_of\_failed\_two\_at\_31} & P, Q\\
+ & \texttt{progressions\_of\_local\_avoidance} & P, C, Q\\
+ & \texttt{mersenne\_cofactor\_of\_local\_avoidance} & P, C, Q\\
+\texttt{FiniteCertificate.lean} & \texttt{bundles\_valid}, \texttt{every\_small\_residue\_covered} & none\\
+ & \texttt{three\_powers\_avoid\_primes\_through\_37} & P, Q\\
+\texttt{ExplicitExceptions.lean} & \texttt{certificate\_valid} & none\\
+ & \texttt{odd\_exception}, \texttt{even\_exception}, \texttt{witness\_prime} & P, Q\\
+ & \texttt{odd\_representation}, \texttt{even\_representation} & P, Q\\
+\texttt{FirstFour.lean} & \texttt{odd\_certificate\_valid} & none\\
+ & \texttt{odd\_exception}, \texttt{three\_powers\_miss\_360\_mod\_512} & P, Q\\
+ & \texttt{even\_exception}, \texttt{witness\_prime} & P, Q\\
+ & \texttt{odd\_representation}, \texttt{even\_representation} & P, Q\\
+\texttt{CoprimeRemainders.lean} & \texttt{gcd\_sub\_two\_pows\_eq\_mersenne} & P, Q\\
+ & \texttt{pairwise\_coprime\_sub\_two\_pows} & P, Q\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Definitions.} \texttt{shift es} is $\sum_{e\in es}2^e$ for a list of natural numbers; \texttt{IsPrime p} is $p\ge2$ with only the divisors $1,p$; \texttt{Represents base k n} says $n=p+\texttt{shift es}$ with \texttt{base p} and \texttt{es.length} $\le k$; \texttt{PrimeRepresents} is \texttt{Represents IsPrime}. \texttt{HasAtLeastExceptions base h upper count} is an injection of \texttt{Fin count} into the integers $\le$ \texttt{upper} that fail at budget $h$; \texttt{PolylogExceptionBound base} is $\exists h,C,D\ \forall m$, $\neg$\texttt{HasAtLeastExceptions base h (2\^{}m) (C(m+1)\^{}D+1)}.
+
+\paragraph{Reproduce.}
+\begin{verbatim}
+unzip lean-proofs.zip
+bash lean/check.sh /path/to/lean-4.10.0/bin/lean
+\end{verbatim}
+The output lists the six checked modules and the axiom audit above. Paper theorems using these modules: Lemmas~\ref{lem:equiv-sub}, \ref{lem:equiv-block}, \ref{lem:equiv-period}, \ref{lem:equiv-parity}, \ref{lem:cong-gcd}; Theorems~\ref{thm:equiv-polylog}, \ref{thm:comp-first}, \ref{thm:comp-pair}, \ref{thm:cong-37}; Propositions~\ref{prop:equiv-ap}, \ref{prop:equiv-mersenne}.

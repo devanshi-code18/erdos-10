@@ -1,0 +1,4 @@
+Build completed successfully (10019 jobs).
+Seven cap-parametric declarations use exactly the standard axioms
+Certified corollary inherits exactly the nine existing DeltaK10 certificate axioms
+Both headline modules passed leanchecker

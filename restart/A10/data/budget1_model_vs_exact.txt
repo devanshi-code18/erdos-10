@@ -1,0 +1,10 @@
+26 model 2.482e+06 exact 2477682 ratio 1.0017
+27 model 5.098e+06 exact 5070810 ratio 1.0054
+28 model 1.034e+07 exact 10310458 ratio 1.0029
+29 model 2.106e+07 exact 21068425 ratio 0.9996
+30 model 4.276e+07 exact 42778177 ratio 0.9996
+31 model 8.738e+07 exact 86988124 ratio 1.0045
+32 model 1.757e+08 exact 176004921 ratio 0.9983
+33 model 3.579e+08 exact 357556397 ratio 1.0010
+34 model 7.243e+08 exact 723608549 ratio 1.0010
+35 model 1.461e+09 exact 1462564654 ratio 0.9989

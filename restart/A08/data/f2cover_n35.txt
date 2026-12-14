@@ -1,0 +1,31 @@
+n=35 irreducibles=981706806
+d=0 count=981706806
+d=1 count=9415658170
+d=2 count=16042179150
+d=3 count=7764211014
+d=4 count=155983228
+maxd=4
+farthest layer by class (f(0),f(1)): (0,0)=0 (0,1)=155983228 (1,0)=0 (1,1)=0
+d(t^n)=2
+d(t^n+1)=1
+d(all-ones)=1
+far f=0x800000042
+far f=0x800000050
+far f=0x8000000a0
+far f=0x80000028a
+far f=0x8000002e0
+far f=0x80000031e
+far f=0x800000492
+far f=0x8000004f8
+far f=0x800000628
+far f=0x800000656
+far f=0x8000006aa
+far f=0x80000072a
+far f=0x8000007a8
+far f=0x800000802
+far f=0x800000914
+far f=0x800000a1e
+far f=0x800000a72
+far f=0x800000a96
+far f=0x800000b26
+far f=0x800000b94

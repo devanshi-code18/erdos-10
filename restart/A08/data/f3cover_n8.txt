@@ -1,0 +1,17 @@
+p=3 n=8 irreducibles=810
+d=0 count=810
+d=1 count=4158
+d=2 count=1583
+d=3 count=10
+maxd=3
+far f: t^8 + 2 t^1 + 2 t^3 + 2 t^4 + 1 t^5 + 1 t^7
+far f: t^8 + 1 t^1 + 2 t^2 + 2 t^3 + 2 t^5 + 1 t^7
+far f: t^8 + 1 t^1 + 1 t^2 + 2 t^3 + 2 t^5 + 1 t^6 + 1 t^7
+far f: t^8 + 1 t^1 + 2 t^2 + 2 t^3 + 2 t^4 + 2 t^5 + 1 t^6 + 1 t^7
+far f: t^8 + 1 t^1 + 2 t^3 + 2 t^5 + 2 t^6 + 1 t^7
+far f: t^8 + 2 t^1 + 2 t^2 + 1 t^3 + 1 t^5 + 2 t^7
+far f: t^8 + 1 t^1 + 1 t^3 + 2 t^4 + 2 t^5 + 2 t^7
+far f: t^8 + 2 t^1 + 1 t^2 + 1 t^3 + 1 t^5 + 1 t^6 + 2 t^7
+far f: t^8 + 2 t^1 + 2 t^2 + 1 t^3 + 2 t^4 + 1 t^5 + 1 t^6 + 2 t^7
+far f: t^8 + 2 t^1 + 1 t^3 + 1 t^5 + 2 t^6 + 2 t^7
+d(t^n)=2

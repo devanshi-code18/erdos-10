@@ -1,0 +1,27 @@
+n=15 irreducibles=2182
+d=0 count=2182
+d=1 count=10291
+d=2 count=14119
+d=3 count=6093
+d=4 count=83
+maxd=4
+far f=0x80aa
+far f=0x84d0
+far f=0x8606
+far f=0x864e
+far f=0x896a
+far f=0x8ae8
+far f=0x8af6
+far f=0x8b20
+far f=0x8ba2
+far f=0x8ba8
+far f=0x8c9c
+far f=0x8e04
+far f=0x8f82
+far f=0x91d2
+far f=0x95d0
+far f=0x9750
+far f=0x97c6
+far f=0x986a
+far f=0x9d0c
+far f=0x9e0c

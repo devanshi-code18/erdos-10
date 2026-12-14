@@ -1,0 +1,4 @@
+# J=2 Q=2000 samples/stratum=8000 CQ=6.7870 S=[3, 5, 17, 257, 65537] (stratified over divisibility pattern by S)
+# k  pred_bernoulli  rel_se  pred_poisson  top strata (T: share)
+46 4042 0.062 5.142e+04 3x5x17x257:0.90 3x5x17:0.10 3x5x17x257x65537:0.00
+47 6301 0.056 8.172e+04 3x5x17x257:0.92 3x5x17:0.08 3x5x17x257x65537:0.00

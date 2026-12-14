@@ -1,0 +1,5 @@
+n=33 13.51 s 4195176 KB
+n=34 28.01 s 8389448 KB
+n=35 55.99 s 16660752 KB
+Command terminated by signal 9
+n=36 226.70 s 18643172 KB

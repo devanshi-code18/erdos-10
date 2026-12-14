@@ -1,0 +1,20 @@
+import E3
+#print axioms E3.HU.card_box_two_hit_le
+#print axioms E3.HU.probC_avoidC_eq_headProb
+#print axioms E3.HU.probC_hitC_eq_hitProb
+#print axioms E3.HU.hitProb_le_sparse
+#print axioms E3.HU.step_count
+#print axioms E3.HU.touch_sum_le
+#print axioms E3.HU.iterate_upper
+#print axioms E3.HU.det_upper
+#print axioms E3.HU.sparse_old_le
+#print axioms E3.HU.prod_factor_le
+#print axioms E3.HU.Vprod_sdiff_le
+#print axioms E3.HU.Vprod_lower
+#print axioms E3.HU.oneStepUpper_of_inputs
+#print axioms E3.HU.oneStepUpper_of_inputs_BGK
+#print axioms E3.HU.oneStepUpper_core
+#print axioms E3.HU.mertensUpper_proof
+#print axioms E3.HU.oneStepUpper_of_inputs_noMertens
+#print axioms E3.HU.oneStepUpper_of_inputs_noMertens_BGK
+#print axioms Erdos10.mertensReciprocal_proof

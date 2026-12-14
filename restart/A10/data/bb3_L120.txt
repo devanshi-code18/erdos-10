@@ -1,0 +1,15 @@
+q=3 ord=2 values=3 maxkill=0.37500
+q=5 ord=4 values=5 maxkill=0.20312
+q=7 ord=3 values=7 maxkill=0.22222
+q=11 ord=10 values=11 maxkill=0.09100
+q=13 ord=12 values=13 maxkill=0.07697
+q=17 ord=8 values=17 maxkill=0.06445
+q=31 ord=5 values=25 maxkill=0.04800
+q=41 ord=20 values=41 maxkill=0.02513
+q=61 ord=60 values=61 maxkill=0.01639
+q=151 ord=15 values=151 maxkill=0.00889
+q=241 ord=24 values=241 maxkill=0.00868
+q=331 ord=30 values=331 maxkill=0.00556
+q=1321 ord=60 values=1321 maxkill=0.00306
+q=61681 ord=40 values=6681 maxkill=0.00202
+q=4562284561 ord=120 deferred (values=212281), maxkill=0.000347

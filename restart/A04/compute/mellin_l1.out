@@ -1,0 +1,6 @@
+Lp=10 k=2 |S|=56: I/(T|S|^1/2): linear 0.7021  log-phase 0.8141
+Lp=12 k=2 |S|=79: I/(T|S|^1/2): linear 0.7021  log-phase 0.8193
+Lp=14 k=2 |S|=106: I/(T|S|^1/2): linear 0.7026  log-phase 0.8247
+Lp=16 k=2 |S|=137: I/(T|S|^1/2): linear 0.7028  log-phase 0.8289
+Lp=12 k=3 |S|=299: I/(T|S|^1/2): linear 0.5482  log-phase 0.7746
+Lp=14 k=3 |S|=470: I/(T|S|^1/2): linear 0.5462  log-phase 0.7833

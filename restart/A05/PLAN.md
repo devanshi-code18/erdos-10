@@ -1,0 +1,7 @@
+# A05 first-principles plan
+
+- Target: for every large n, find a prime p <= n with s_2(n-p)=o(log n), or obtain a bounded budget on a genuinely large explicit set defined without primality. If these fail, prove a uniform quantitative substitute and a precise barrier to prescribed-digit existence/counting.
+- Why: subtraction in base 2 is a two-state automaton; measure how much a pattern can constrain the difference before invoking a prime theorem. Fixing a prefix can place primes below n, and strong counts (not just existence) can discard a binomial upper tail within a sufficiently short interval.
+- First lemma to prove: if p ranges over a binary subcube with d free positions, the projection of n-p modulo 2^L onto those same positions is bijective. Vary positions from low to high; the borrow into a position is then already determined. Thus the subcube contains at most sum_{j<=k} C(d,j) usable candidates. Work out explicit borrow runs and test sharpness, including parity and n-p >= 0.
+- Next: check precise hypotheses and uniformity of Bourgain, Swaenepoel and missing-digit results. Try extending the first lemma to a quantitative obstruction preserving uniform prime counts, and combine short-interval prime counts with the exact binary tail.
+- Referee pass: test worst-case n (especially near powers of 2 and all-ones words), small p and parity, asymptotic constants and quantifiers; distinguish a limitation of the black-box estimates from a limitation of their proofs or a result about actual primes.

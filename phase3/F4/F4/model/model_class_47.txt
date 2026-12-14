@@ -1,0 +1,6 @@
+L=47 D=65535 X=0 |Q|=302 C=6.3107 samples=20000 mean_Pfail=6.001e-06 (se 2.2e-07) class_size=1.074e+09 expected=6444 (se 2.3e+02)
+L=47 D=3855 X=1 |Q|=302 C=6.3107 samples=2000000 mean_Pfail=4.681e-12 (se 6e-13) class_size=1.718e+10 expected=0.08043 (se 0.01)
+L=47 D=15 X=2 |Q|=302 C=6.3107 samples=2000000 mean_Pfail=4.268e-15 (se 5.5e-16) class_size=4.398e+12 expected=0.01877 (se 0.0024)
+L=47 D=3 X=1 |Q|=302 C=6.3107 samples=400000 mean_Pfail=2.419e-19 (se 7.2e-20) class_size=1.876e+13 expected=4.54e-06 (se 1.3e-06)
+L=47 D=255 X=1 |Q|=302 C=6.3107 samples=200000 mean_Pfail=1.528e-09 (se 8.7e-11) class_size=2.749e+11 expected=419.9 (se 24)
+# X lists: D=3855 X={17}; D=15 X={17,257}; D=3 X={5}; D=255 X={257}

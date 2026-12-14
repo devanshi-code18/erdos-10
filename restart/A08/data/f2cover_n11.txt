@@ -1,0 +1,9 @@
+n=11 irreducibles=186
+d=0 count=186
+d=1 count=696
+d=2 count=836
+d=3 count=328
+d=4 count=2
+maxd=4
+far f=0x85c
+far f=0xba0

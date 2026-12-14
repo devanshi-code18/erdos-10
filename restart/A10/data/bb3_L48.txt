@@ -1,0 +1,11 @@
+q=3 ord=2 values=3 maxkill=0.37500
+q=5 ord=4 values=5 maxkill=0.20312
+q=7 ord=3 values=7 maxkill=0.22222
+q=13 ord=12 values=13 maxkill=0.07697
+q=17 ord=8 values=17 maxkill=0.06445
+q=97 ord=48 values=97 maxkill=0.01043
+q=241 ord=24 values=241 maxkill=0.00868
+q=257 ord=16 values=225 maxkill=0.01392
+q=673 ord=48 values=673 maxkill=0.00236
+k=3 Lambda=48 primes=9 nodes=966293  min survival=30946/110592=0.279821  normalized sigma_min=0.718729
+argmin residues: 1 mod 3 1 mod 5 0 mod 7 4 mod 13 1 mod 17 4 mod 97 240 mod 241 1 mod 257 418 mod 673

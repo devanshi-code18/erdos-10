@@ -1,0 +1,162 @@
+'E5.normSq_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Bsum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Bsum_mono_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.sin_ge7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cos_ge6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.rstar_fifth' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certA_ok._native.native_decide.ax_1_1]
+'E5.rstar_sixth' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certB_ok._native.native_decide.ax_1_1]
+'E5.rstar_quarter' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certC_ok._native.native_decide.ax_1_1]
+'E5.rstar_fifth_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certSl_ok._native.native_decide.ax_1_1]
+'E5.rho_three_halves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certE_ok._native.native_decide.ax_1_1]
+'E5.rho_three_halves_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1]
+'E5.rstar_half' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certG_ok._native.native_decide.ax_1_1]
+'E5.hoeffding_bernoulli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.sum_pow_s2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.chernoff_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.chernoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cor_6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cor_6_15_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cor_6_15_Aprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.fourier_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.step0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.parseval_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.model_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.model_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.step2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cert_sound_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.sum_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.totient_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.what_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.model_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.count_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.shell_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.norm_VN_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.SQ_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.dirichlet_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.weighted_pnt' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certSl_ok._native.native_decide.ax_1_1]
+'E5.thm_Aprime' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certSl_ok._native.native_decide.ax_1_1]
+'E5.cor_6_15_Aprime_GRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certSl_ok._native.native_decide.ax_1_1]
+'E5.res_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.gallagher_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.gallagher_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.meansq_fA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.meansq_fD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Grid.sumE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Grid.supE2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.holder3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Grid.sum_Vt_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.weighted_raw3' depends on axioms: [propext, Classical.choice, Quot.sound, E5.certG_ok._native.native_decide.ax_1_1]
+'E5.weighted_pnt3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.thm_A3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.cor_6_15_v24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.thm_Aprime_of_A3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.Lower.fermat_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.fermat_prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.prod_fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.halves_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.halves_mul' depends on axioms: [propext, Quot.sound]
+'E5.Lower.halves_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.primitive_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.second_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.successor_not_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.W0_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.supply47_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.exists_disjoint_finsets_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.Cover47.count_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.lower47_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.thm_4_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Lower.prop_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.tendsto_gam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.charFun_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cor_6_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.cert_sound_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.sum_whatT_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.model_tailT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.weighted_pnt3T' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.thm_A3c' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.cor_6_16_GRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.certF_ok._native.native_decide.ax_1_1,
+ E5.certG_ok._native.native_decide.ax_1_1]
+'E5.certX_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.level_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.prop_8_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.boxes05_ok._native.native_decide.ax_1_1,
+ E5.boxes06_ok._native.native_decide.ax_1_1,
+ E5.boxes072_ok._native.native_decide.ax_1_1,
+ E5.boxes073_ok._native.native_decide.ax_1_1,
+ E5.boxes07_ok._native.native_decide.ax_1_1,
+ E5.boxes08_ok._native.native_decide.ax_1_1]
+'E5.prop_8_10_consequently' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ E5.boxes073_ok._native.native_decide.ax_1_1]
+'E5.dirichletRecip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.prop_4_8_BT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.neutral_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.refined_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.refined_cost_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.refine_any_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.mix_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.testBit_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.digits_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.card_cyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.sum_cyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.piece_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.cylinder_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.free_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Transfer.transfer_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.many_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.f_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.parseval_chars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.sumB_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Cyl.cylinder_count_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Refined.pair_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Refined.rich_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E5.Refined.refined_method' depends on axioms: [propext, Classical.choice, Quot.sound]

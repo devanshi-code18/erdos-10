@@ -1,0 +1,49 @@
+\subsection*{The answer in brief}\label{sec:brief}
+\addcontentsline{toc}{subsection}{The answer in brief}
+Is there one $k$ such that every large integer is a prime plus at most $k$ powers of two? Nobody knows. Here is what is now proved.
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{At least four powers are needed; none of the integers up to about $1.5\cdot10^{15}$ needs five} (and none up to $10^{16}$, by one program). Infinitely many integers need four powers; their count up to $x$ is at least $x\exp(-(\frac{32}{9}+\eta)\frac{\log\log\log x}{\log\log x}\log x)$ (Theorem~\ref{thm:lower-main}; Ding, Sun and Zhao had $4$ in place of $\frac{32}{9}$). No $n$ up to about $1.5\cdot10^{15}$ ($2^{50.41}$) needs five powers of two (two independent programs); exactly $57{,}377$ need four; one exact pass extends this to $10^{16}$, with $232{,}504$ needing four (one program, Proposition~\ref{prop:comp-1e16}), the first being $1{,}117{,}175{,}146$ (Theorems~\ref{thm:comp-47} and \ref{thm:comp-48}).
+\item \emph{Almost every integer needs only a few powers.} The integers up to $X$ that need more than $k$ powers number at most $CXe^{-k/200}$, for all $k\le\log X$ (Theorem~\ref{thm:growing-main}). Every large $n$ needs at most $0.23461\log_2n$ (Corollary~\ref{cor:growing-markov}, using GRH for Dirichlet $L$-functions, now proved; fully checked in Lean; the sphere version, Theorem~\ref{thm:growing-carry}, gives $0.2347\log_2n$); with the Riemann hypothesis alone, at most $(\frac12-\frac1{2\log_2(2+\sqrt3)}+o(1))\log_2n\approx0.2368\log_2n$ (Theorem~\ref{thm:growing-rh}), the limit of RH-type inputs (Proposition~\ref{prop:growing-weighted}). If the prime may be a product of two primes, a fixed number of powers serves all $n\le X$ but $O(X/\log^AX)$ (Theorem~\ref{thm:almostprime-p2}).
+\item \emph{Congruences cannot answer no.} One fixed $K$ beats every finite set of forbidden residues (Theorem~\ref{thm:cong-uniform}); three powers suffice for all primes up to $10{,}000$ and for all primes of prime-power order (Theorems~\ref{thm:cong-10000}, \ref{thm:cong-ppower}). Covering constructions from Fermat factors, cyclotomic or Aurifeuillian identities fail at three powers (Section~\ref{sec:barriers}). No covering construction by odd primes with modulus at most $n^A$ blocks one fixed budget $K_*$, the same for every $A$ (Theorem~\ref{thm:barriers-NC}, from the dimension-one head, Theorem~\ref{thm:barriers-head}, and the fixed-gap middle sieve, Theorem~\ref{thm:barriers-MSnat}); so any negative answer must come from something other than covering systems.
+\item \emph{What a yes needs.} The problem is equivalent to bounding the exceptions at one fixed budget by a power of $\log X$ (Theorem~\ref{thm:equiv-polylog}, Lean), and to using only primes $p\ge cn$ (Theorem~\ref{thm:equiv-comparable}). A yes must find a prime in the set $\{n-s:\wt(s)\le k\}$ of size $(\log n)^{O(1)}$ for every $n$. Weighted prime models that keep near-square-root error terms, level of distribution $1-\epsilon$ and generic correlations still have exceptional density $e^{-Ck}$ at every budget $k\le c\log\log x$ (Theorems~\ref{thm:barriers-mask}, \ref{thm:barriers-exp}). Deleting $x^{o(1)}$ primes, which leaves every zero of every Dirichlet, Hecke and Artin $L$-function in $\Re s>0$ unchanged, can make the answer no (Theorem~\ref{thm:barriers-zeros}, Corollary~\ref{cor:barriers-zeros-yes}); this is why the proof of the Riemann hypothesis does not settle the problem. So the standard inputs cannot settle it; a proof must use the primes on these specific sparse sets.
+\end{itemize}
+
+\begin{table}[htbp]\centering\footnotesize\renewcommand{\arraystretch}{0.85}
+\begin{tabular}{@{}p{0.405\textwidth}lp{0.17\textwidth}l@{}}
+\toprule
+Result & Status & Where & Lean\\
+\midrule
+Fixed budget $\Leftrightarrow$ $E_h(X)=O((\log X)^D)$ at one budget & \LEAN & Thm~\ref{thm:equiv-polylog} & kernel\\
+Fixed budget $\Leftrightarrow$ fixed budget with primes $p\ge cn$ & \REF & Thm~\ref{thm:equiv-comparable} & kernel\\
+Infinitely many $n$ need four powers; count $\ge x^{1-(32/9+\eta)\frac{\log\log\log x}{\log\log x}}$ & \REF & Thm~\ref{thm:lower-main} & mod lit.\\
+No $n\le1.5\cdot10^{15}$ needs five powers; exactly $57{,}377$ need four ($10^{16}$, $232{,}504$: one program) & \CHECKED & Thms~\ref{thm:comp-47}, \ref{thm:comp-48} & 11 exc.\\
+Exact budgets $3,4$ at $1{,}117{,}175{,}145$ and $1{,}117{,}175{,}146$ & \LEAN & Thm~\ref{thm:comp-first} & kernel\\
+$E_k(X)\ll Xe^{-k/200}$, effective, $3\le k\le\log X$ & \REF & Thm~\ref{thm:growing-main} & mod (I1)--(I6)\\
+$f(n)\le(\frac12-\frac1{2\log_2(2+\sqrt3)}+o(1))\log_2n$ for every large $n$ & \REF\ (with RH) & Thm~\ref{thm:growing-rh} & Lean\\
+$f(n)\le0.23461\log_2n$ for every large $n$ & \REF\ (with GRH) & Cor~\ref{cor:growing-markov} & Lean\\
+Primes with $41.6$--$58.4\%$ ones counted exactly (GRH) & \REF & Thm~\ref{thm:growing-tilt} & mod Lem \ref{lem:growing-G}\\
+$P_2$ plus $k_A$ powers for all but $O(X/\log^AX)$ integers & \REF & Thm~\ref{thm:almostprime-p2} & ---\\
+Exact variance identity for the local density & \REF & Thm~\ref{thm:fixed-variance} & kernel\\
+The tail of local obstructions vanishes: $S(Y)\ll(\log Y)^7/Y$ & \REF & Thm~\ref{thm:fixed-SY} & mod Mertens II\\
+Infinite local obstructions reduce to finite coverings: $\Pr(D_\infty=0)=\pi_{\rm cov}(k)$ & \REF & Thm~\ref{thm:fixed-romanoff} & mod Mertens II\\
+Under Hardy--Littlewood, Erd\H{o}s \#9 $\iff$ a finite two-power covering exists & \COND & Cor~\ref{cor:fixed-erdos9} & ---\\
+Under uniform Hardy--Littlewood, failure density $=\pi_{\rm cov}(k)$, $0$ for $k\ge K_{\rm univ}$ & \COND & Thm~\ref{thm:fixed-density} & mod inputs\\
+Critical cancellation scale $\sqrt X\exp(\Theta((\log X)^{1-1/k}))$ & \REF & Thm~\ref{thm:fixed-scale} & mod LS, McD.\\
+At most $28\%$ of odd $n$ fail at budget $10$, $0.223\%$ at budget $30$ (GRH) & \REF & Thm~\ref{thm:fixed-explicit} & mod inputs\\
+At most $0.28\%$ of odd $n$ fail at budget $10$ (GRH; $1.1017\%$ by Thm~\ref{thm:fixed-X3}) & \REF & Thm~\ref{thm:fixed-signed} & mod inputs\\
+No GRH: at most $4.4029\%$ of odd $n$ fail at budget $10$ (below $0.91\%$ by Thm~\ref{thm:fixed-signeduncond}) & \REF & Thm~\ref{thm:fixed-uncond} & mod lit.\\
+One fixed $K$ avoids every finite set of forbidden residues & \REF & Thm~\ref{thm:cong-uniform} & mod inputs\\
+Three powers: all primes $\le10^4$; all prime-power orders; primes $\le37$ & \REF/\CHECKED/\LEAN & Sec.~\ref{sec:congruence} & Lean\\
+Pairwise coprime remainders free of primes of order $\le\exp(c\sqrt{\log\log n})$ & \REF & Thm~\ref{thm:cong-coprime} & (5) mod inputs\\
+Every large $n$ is a $(\log n)^c$-rough number plus $K^*$ powers of $2$ (no GRH) & \REF & Thm~\ref{thm:cong-rough} & published\\
+Fermat, cyclotomic and identity-based coverings fail at three powers & \REF & Sec.~\ref{sec:barriers} & \ref{thm:barriers-cyclo} kernel\\
+Short geometric sums modulo two primes of large order save a power & \REF & Thm~\ref{thm:barriers-q2} & mod B--C 4.5\\
+No covering if all orders are small or large, or the middle is sparse or periodic & \REF & Thms~\ref{thm:barriers-S}--\ref{thm:barriers-Striple} & S--S$'''$ publ.\\
+Small-order head has dimension one, $\asymp\prod(1-1/p)$ & \REF & Thms~\ref{thm:barriers-head}, \ref{thm:barriers-MSprime} & 10.20 published\\
+No covering with modulus $\le n^A$ blocks a fixed budget $K_*$ & \REF & Thms~\ref{thm:barriers-MSnat}, \ref{thm:barriers-NC} & published\\
+Masking models keep standard inputs, exceptional density $e^{-Ck}$ & \REF & Thms~\ref{thm:barriers-mask}, \ref{thm:barriers-exp} & ---\\
+Zeros of $L$-functions in $\Re s>0$ cannot decide the problem & \REF & Thm~\ref{thm:barriers-zeros} & kernel\\
+\bottomrule
+\end{tabular}
+\caption{The main results, their status, and how much of each is kernel-checked in Lean (``---'': nothing yet).}\label{tab:summary}
+\end{table}

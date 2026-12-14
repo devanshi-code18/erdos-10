@@ -1,0 +1,19 @@
+p=2: primes [3, 5, 17, 257, 641, 65537, 6700417]  base [3, 5, 17, 257, 641]  S_base_min=0.40878  sum kappa(rest)=0.00397  sigma_p >= 0.81089
+p=3: primes [7, 73, 262657]  base [7, 73, 262657]  S_base_min=0.75034  sum kappa(rest)=0.00000  sigma_p >= 0.88756
+p=5: primes [31, 601, 1801]  base [31, 601, 1801]  S_base_min=0.94816  sum kappa(rest)=0.00000  sigma_p >= 0.98194
+p=7: primes [127, 4432676798593]  base [127]  S_base_min=0.98251  sum kappa(rest)=0.00005  sigma_p >= 0.99025
+p=11: primes [23, 89]  base [23, 89]  S_base_min=0.93238  sum kappa(rest)=0.00000  sigma_p >= 0.98584
+p=13: primes [8191]  base [8191]  S_base_min=0.99727  sum kappa(rest)=0.00000  sigma_p >= 0.99739
+p=17: primes [131071]  base [131071]  S_base_min=0.99878  sum kappa(rest)=0.00000  sigma_p >= 0.99879
+p=19: primes [524287]  base [524287]  S_base_min=0.99913  sum kappa(rest)=0.00000  sigma_p >= 0.99913
+p=23: primes [47, 178481]  base [47, 178481]  S_base_min=0.97682  sum kappa(rest)=0.00000  sigma_p >= 0.99806
+p=29: primes [233, 1103, 2089]  base [233, 1103]  S_base_min=0.99336  sum kappa(rest)=0.00123  sigma_p >= 0.99779
+p=31: primes [2147483647]  base []  S_base_min=1.00000  sum kappa(rest)=0.00020  sigma_p >= 0.99980
+p=37: primes [223, 616318177]  base [223]  S_base_min=0.99514  sum kappa(rest)=0.00012  sigma_p >= 0.99951
+p=41: primes [13367, 164511353]  base [13367]  S_base_min=0.99965  sum kappa(rest)=0.00009  sigma_p >= 0.99964
+p=43: primes [431, 9719, 2099863]  base [431, 9719]  S_base_min=0.99668  sum kappa(rest)=0.00008  sigma_p >= 0.99902
+p=47: primes [2351, 4513, 13264529]  base [2351, 4513]  S_base_min=0.99861  sum kappa(rest)=0.00006  sigma_p >= 0.99920
+p=53: primes [6361, 69431, 20394401]  base [6361]  S_base_min=0.99968  sum kappa(rest)=0.00016  sigma_p >= 0.99969
+p=59: primes [179951, 3203431780337]  base [179951]  S_base_min=0.99988  sum kappa(rest)=0.00003  sigma_p >= 0.99986
+p=61: primes [2305843009213693951]  base []  S_base_min=1.00000  sum kappa(rest)=0.00003  sigma_p >= 0.99997
+T=64: min over all classes of sigma_3(n; prime-power-order primes, order <= T) >= 0.68158

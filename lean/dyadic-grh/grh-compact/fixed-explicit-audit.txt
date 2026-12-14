@@ -1,0 +1,75 @@
+Build completed successfully (10032 jobs).
+Erdos10.GRH.prop_fixed_grh_i_grhLean : Erdos10.GRH.FixedLocalBound
+Erdos10.GRH.prop_fixed_grh_ii_grhLean (δ : ℝ) (hδ : 0 < δ) (hδ4 : δ < 1 / 4) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in atTop, ∀ (α : ℝ), ‖Erdos10.GRH.S X α - Erdos10.GRH.SQ X (X ^ (1 / 4 - δ)) α‖ ≤ X ^ (3 / 4 + δ + ε)
+Erdos10.Explicit.Signed.fixed_mainTermInput {k : ℕ} (hk : 2 ≤ k) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 5000) :
+  MainTermInput k δ (1 + DeltaK k)
+Erdos10.Explicit.Signed.fixed_varianceInput_grhLean {k : ℕ} (hk : 2 ≤ k) {δ cR : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 5000)
+  (hcR : 2 ≤ cR) (hA : Aone ≤ a1cap) (hPR : PRCor1Printed) (hS : SelbergWindowInput) :
+  GRHVarianceInput k δ ((3 / 4) ^ (2 * k - 2) * (375 / 100 * cR + 65 / 100))
+Erdos10.Explicit.Signed.thm_fixed_explicit_grhLean (k : ℕ) (hk : 10 ≤ k) (hA : Aone ≤ a1cap) (hPR : PRCor1Printed)
+  (hS : SelbergWindowInput) (h10 : DeltaK 10 ≤ 10979 / 10000000) (ε : ℝ) :
+  ε > 0 → ∀ᶠ (X : ℝ) in atTop, ↑(#({n ∈ targets X | ¬IsRep k n})) ≤ (Bk C10up (vk k) + ε) * (X / 2)
+Erdos10.Explicit.Signed.thm_fixed_explicit_all_grhLean (k : ℕ) (hk : 10 ≤ k) (hA : Aone ≤ a1cap) (hPR : PRCor1Printed)
+  (hS : SelbergWindowInput) (h10 : DeltaK 10 ≤ 10979 / 10000000) (ε : ℝ) :
+  ε > 0 →
+    ∀ᶠ (X : ℝ) in atTop,
+      ↑(#({n ∈ targetsAll X | ¬IsRep (k + 1) n})) ≤ ((Bk C10up (vk (k + 1)) + Bk C10up (vk k)) / 2 + ε) * X
+Erdos10.Explicit.Signed.cor_fixed_classes_grhLean (hA : Aone ≤ a1cap) (hPR : PRCor1Printed) (hS : SelbergWindowInput)
+  (h10 : DeltaK 10 ≤ 10979 / 10000000) (M : ℕ) (hM : 1 ≤ M) (hM480 : M ≤ 480) (r : ℕ) :
+  ∃ c > 0, ∀ᶠ (Y : ℝ) in atTop, c * Y ≤ ↑(#({n ∈ Icc 1 ⌊Y⌋₊ | n ≡ r [MOD M] ∧ IsRep 31 n}))
+'Erdos10.GRH.prop_fixed_grh_i_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.GRH.prop_fixed_grh_ii_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.tendsto_fixedRQArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prWindow_length_transfer_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.FixedRQ.rqSquare_compares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.FixedRQ.rqMixed_compares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.fixed_model_square_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.fixed_mixed_moment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.fixed_pureMoment_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.fixed_mainTermInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.fixed_varianceInput_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.thm_fixed_explicit_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.thm_fixed_explicit_all_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.cor_fixed_classes_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.thm_fixed_explicit_grhLean_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Explicit.Signed.cor_fixed_classes_grhLean_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Delta10.DeltaK10_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+Fourteen cap-parametric declarations: exactly the three standard axioms
+Both certified wrappers inherit the same nine existing DeltaK10 certificate axioms
+All six numerical rows type-checked
+All three headline modules passed leanchecker

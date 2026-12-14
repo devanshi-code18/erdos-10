@@ -1,0 +1,15 @@
+\section{How the results are labelled and verified}\label{sec:labels}
+
+Every theorem, proposition, lemma and corollary carries a status line, boxed, immediately after its statement (two lines when different parts rest on different evidence).
+
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=2pt]
+\item[\fbox{\textsf{\REF}}] A complete hand proof is given here, and an independent referee (a separate agent session that did not write the proof) read it line by line and returned the verdict SOUND. The referee session and date are recorded. Where the referee's verdict depends on a cited published input, the status line names it. Fixes the referee requested are applied in the text.
+\item[\fbox{\textsf{\LEAN}}] The statement is a theorem in Lean~4 (version 4.10.0, standard library only, no Mathlib), checked at trust level~0 with warnings as errors. We give the Lean name, the file, and the axioms printed by \texttt{\#print axioms}. The only axioms that occur are Lean's standard \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}; several finite certificates use none. No \texttt{sorry}, no \texttt{native\_decide}, no compiled evaluation: finite checks are kernel reductions (\texttt{decide}). We rebuilt all six modules from clean sources on 13 December 2026 (Appendix~\ref{sec:lean}).
+\item[\fbox{\textsf{\CHECKED}}] A finite computation whose output was produced by two independent programs (different algorithms, separately written) that agree exactly, with certificates where stated.
+\item[\fbox{\textsf{\KNOWN}}] A result of other authors, cited with the exact theorem used, and not reproved here.
+\item[\fbox{\textsf{\COND}}] A refereed proof of an implication from a stated hypothesis that is not proved.
+\end{description}
+
+Nothing else is stated as a result. Claims from the same research program that are proved on paper but not yet refereed are listed, as statements only, in Appendix~\ref{sec:awaiting}; no proof in the body uses them. Heuristic models and predictions are labelled as such where they are mentioned and are never used as inputs.
+
+\paragraph{Provenance.} The results come from a research program on this problem run in December 2026: an initial report (12 December), twelve independent research agents (12 December), a third phase of targeted agents (13 December), and independent referee sessions for every refereed claim. Referee verdicts are quoted by referee and date: R1, R2 and R3 are three independent referees of the first two phases, R4 and R5 are further independent referees (December 15), and later verdicts are named after the work refereed (an agent label such as F1 or G2, with its milestone). All code and Lean sources are in the public repository \texttt{github.com/devanshi-code18/erdos-10}.

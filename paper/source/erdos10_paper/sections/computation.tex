@@ -1,0 +1,154 @@
+\section{Computations}\label{sec:computation}
+
+\begin{lemma}[the reduction used by the programs]\label{lem:comp-reduction}
+Let $b^\circ(n)=\min\{\wt(n-p):p\le n\text{ an odd prime}\}$ and, for $j\ge0$, $E_j^\circ=\{n\text{ odd}: b^\circ(n)>j\}$. For odd $n$, $f(n)=\min\{b^\circ(n),\wt(n-2)\}$ (the prime $2$ or an odd prime). For even $n\ge4$, an odd prime $p\le n$ has $p\le n-1$ and $n-p$ odd, so $\wt(n-p)=1+\wt((n-1)-p)$; hence $f(n)=\min\{1+b^\circ(n-1),\wt(n-2)\}$. Consequently the integers with $f\ge4$ are the even $n+1$ with $n\in E_2^\circ$ and $\wt(n-1)\ge4$, together with the odd $n\in E_3^\circ$ with $\wt(n-2)\ge4$; and $f\ge5$ requires $E_3^\circ\ne\emptyset$ in the relevant range.
+\end{lemma}
+\status{\LEAN}{Kernel-checked (E2): \nolinkurl{odd_reduction}, \nolinkurl{even_reduction}, \nolinkurl{five_powers_needs}.}
+\status{\REF}{Independent referee verdict SOUND (F3 milestone 1, 13 December 2026: own exact computation agrees for all even $n<200{,}000$); elementary.}
+
+\subsection{Exhaustive search to $2^{47}$}
+
+\begin{theorem}[budgets up to $2^{47}$]\label{thm:comp-47}
+For $2\le N\le2^{47}$:
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item exactly $8{,}898$ integers $N$ have $f(N)=4$, and no $N$ has $f(N)\ge5$;
+\item all of them are even, $N=n+1$ with $n\in E_2^\circ$ and $b^\circ(n)=3$; the set $E_2^\circ\cap[3,2^{47})$ has exactly $8{,}898$ members and $E_3^\circ\cap[3,2^{47})=\emptyset$;
+\item the least is $N=1{,}117{,}175{,}146$;
+\item every $n\in E_2^\circ\cap[3,2^{47})$ satisfies $n\equiv255\pmod{510}$ (so $3\cdot5\cdot17\mid n$) and $\wt(n-1)\ge11$.
+\end{enumerate}
+The counts per dyadic block are in Table~\ref{tab:comp-blocks}.
+\end{theorem}
+\status{\CHECKED}{Two independent programs. A: segmented sieve in C, shifted bit-vector OR over all shifts of weight $\le2$, Miller--Rabin with Sinclair's seven bases (deterministic below $2^{64}$). B: Python/numba with its own sieve, backward scan over candidates, Miller--Rabin to the bases $2,\dots,17$ (deterministic below $3.4\cdot10^{14}>2^{47}$). Both produce identical lists of $E_2^\circ$ on every dyadic block below $2^{47}$ (sha256 of the sorted list \texttt{f5af43d9\dots c62f8}). Below $10^{12}$ the list agrees exactly with the terms of OEIS A156695 computed by G.~Resta \cite{oeisA156695}, after removing the terms $t$ with $t$ or $t-2$ prime ($204=204$). Each member carries a certificate: the least prime factor of $n-m$ for every even $m\le n-3$ with $\wt(m)\le2$, and a weight-$3$ witness prime proved prime by trial division; a separate 100-line pure-Python checker verifies all certificates.}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+$k$ & $\#E_2^\circ\cap[2^k,2^{k+1})$ & first member & $k$ & $\#E_2^\circ\cap[2^k,2^{k+1})$ & first member\\
+\midrule
+30 & 1 & 1{,}117{,}175{,}145 & 39 & 83 & 551{,}701{,}253{,}385\\
+31 & 6 & 2{,}544{,}265{,}305 & 40 & 148 & 1{,}116{,}904{,}682{,}055\\
+32 & 6 & 4{,}447{,}794{,}915 & 41 & 258 & 2{,}208{,}440{,}962{,}215\\
+33 & 4 & 9{,}055{,}691{,}835 & 42 & 414 & 4{,}400{,}748{,}714{,}735\\
+34 & 6 & 19{,}373{,}391{,}165 & 43 & 691 & 8{,}808{,}308{,}809{,}695\\
+35 & 10 & 42{,}671{,}808{,}885 & 44 & 1{,}206 & 17{,}595{,}297{,}652{,}575\\
+36 & 17 & 77{,}996{,}807{,}925 & 45 & 2{,}127 & 35{,}190{,}318{,}792{,}075\\
+37 & 43 & 141{,}671{,}531{,}415 & 46 & 3{,}831 & 70{,}398{,}060{,}129{,}435\\
+38 & 47 & 276{,}685{,}689{,}855 & 47$^\dagger$ & 6{,}938 & 140{,}743{,}913{,}439{,}495\\
+ & & & 48$^\dagger$ & 12{,}346 & 281{,}477{,}876{,}110{,}125\\
+ & & & 49$^\dagger$ & 19{,}904 & 562{,}990{,}858{,}598{,}865\\
+ & & & 50$^\ddagger$ & 9{,}291 & 1{,}125{,}958{,}014{,}957{,}675\\
+\bottomrule
+\end{tabular}
+\caption{Odd $n$ with $b^\circ(n)>2$, by dyadic block (none below $2^{30}$). Each such $n$ has $b^\circ(n)=3$, and $N=n+1$ has $f(N)=4$ exactly. Totals: $8{,}898$ below $2^{47}$, $15{,}836$ below $2^{48}$, $28{,}182$ below $2^{49}$, $48{,}086$ below $2^{50}$, $57{,}377$ below $F=2^{50}+21\cdot2^{44}$. $^\dagger$Theorem~\ref{thm:comp-48}. $^\ddagger$Only the part $[2^{50},F)$ of the block, Theorem~\ref{thm:comp-48}.}\label{tab:comp-blocks}
+\end{table}
+
+\begin{theorem}[the range $[2^{47},F)$, $F\approx2^{50.41}$]\label{thm:comp-48}
+Let $F=2^{50}+21\cdot2^{44}=1{,}495{,}335{,}813{,}775{,}360\approx1.5\cdot10^{15}$. $E_2^\circ$ has exactly $6{,}938$, $12{,}346$ and $19{,}904$ members in the blocks $[2^{47},2^{48})$, $[2^{48},2^{49})$ and $[2^{49},2^{50})$, and exactly $9{,}291$ in $[2^{50},F)$; each has $b^\circ(n)=3$, and $E_3^\circ\cap[3,F)=\emptyset$. Hence exactly $57{,}377$ integers $N\le F$ need four powers of two ($48{,}086$ of them up to $2^{50}$), all even with $N=n+1$, and none needs five. Exactly three members below $F$ are not divisible by $255$, all below $2^{50}$:
+\[
+\begin{aligned}
+275{,}984{,}581{,}255{,}575&=3\cdot5^2\cdot241\cdot257\cdot59{,}411{,}893,\\
+892{,}797{,}182{,}086{,}365&=3^4\cdot5\cdot61\cdot241\cdot257\cdot583{,}469,\\
+949{,}806{,}618{,}679{,}575&=3^2\cdot5^2\cdot241\cdot257\cdot68{,}155{,}751;
+\end{aligned}
+\]
+all three have $3\cdot5\cdot241\cdot257\mid n$ and $17\nmid n$.
+\end{theorem}
+\status{\CHECKED}{Two independent programs on every chunk of length $2^{44}$ of $[3,F)$ (F4): the GPU programs G1 (odd-only bit map, word-parallel window over the shifts of weight $\le2$, Sinclair's seven-base Miller--Rabin, 64-bit Montgomery arithmetic) and G2 (byte map, per-$n$ backward scan, BPSW, floating-point modular multiplication), and for the last chunk $[2^{50}+20\cdot2^{44},F)$ G1 and the CPU program of the earlier report; identical member lists, prime counts and window survivors on every chunk. Both count exactly $\pi(2^{48})-\pi(2^{47})=4{,}269{,}555{,}883{,}753$, $\pi(2^{49})-\pi(2^{48})=8{,}363{,}243{,}713{,}308$ and $\pi(2^{50})-\pi(2^{49})=16{,}388{,}947{,}026{,}629$ primes, and G1 reproduces the list below $2^{47}$ of Theorem~\ref{thm:comp-47} (same sha256). Every member carries a certificate (a factor of $n-m$ for every $m$ of weight $\le2$, and a weight-$3$ witness prime), verified by a separate pure-Python checker; the class counts agree with independent class programs ($6{,}522$, $11{,}678$, $18{,}947$ members with $65535\mid n$; $13$, $10$, $28$ with $(2^{32}-1)\mid n$).}
+
+The largest public exhaustive computation we found reaches $1.117\cdot10^9\approx2^{30}$, where the first integer needing four powers lies \cite{epad10}; Theorem~\ref{thm:comp-48} reaches $2^{50.41}$, and Proposition~\ref{prop:comp-1e16} below, with one program, reaches $10^{16}$.
+
+\begin{proposition}[the range $(F,10^{16}]$, one program]\label{prop:comp-1e16}
+Exactly $175{,}127$ integers in $(F,10^{16}]$ need exactly four powers of two, and none needs five or more. Hence no $n\le10^{16}$ needs five powers of two, and exactly $232{,}504$ integers $N\le10^{16}$ need exactly four.
+\end{proposition}
+\status{One program}{Computed in one exact pass over $484$ shards ($416$ on CPU, $68$ on GPU); the CPU and GPU engines agree on calibration probes, and the pass reproduces G1's independent count of $31{,}728$ members in $(2^{50},2^{51}]$. Every exactly-four target has a factor certificate. A second independent pass is pending, so this is not labelled Checked.}
+
+\emph{Beyond $F$ (single program, not checked).} G1 alone counted $31{,}728$ members in the whole block $[2^{50},2^{51})$, all certified at the time with $b^\circ(n)=3$ and all divisible by $255$, but its lists were lost before a second program finished (the pass of Proposition~\ref{prop:comp-1e16} reproduces this count); and code A of the earlier report alone found $83{,}628$ members with $65535\mid n$ in $[2^{52},2^{53})$, all with $b^\circ(n)=3$. Neither is a two-program result.
+
+Below $2^{47}$ every member is an odd multiple of $255$, and so is every member in $[2^{50},F)$. The three members above replace the factor $17$ by $241$ ($\ord_{241}(2)=24$, $2^{12}\equiv-1\pmod{241}$): $3,5,257$ kill every pair $2^a+2^b$ with $\nu_2(b-a)\in\{0,1,3\}$, $241$ kills a third of the pairs with $\nu_2(b-a)=2$, and the remaining candidates are composite by chance.
+
+\begin{remark}[heuristic, model comparisons]\label{rem:comp-models}
+This is not a result. A zero-parameter local model of the exceptional set, fixed before these blocks were computed, predicted $7{,}067$, $12{,}300$ and $19{,}660$ members of $E_2^\circ$ in the blocks $47$, $48$, $49$, against the observed $6{,}938$, $12{,}346$ and $19{,}904$ (within $2\%$; out-of-sample $\chi^2=5.6$ over the three blocks, against $116$--$209$ for curves fitted to the blocks $34$--$46$). By residue class the model agrees within a few percent, and the weight-$3$ representation counts of the members match the model's means to within $2.5\%$ on average. Under the same model the expected number of $N>2^{50}$ needing five powers is below $10^{-220}$.
+
+\emph{An open observation.} The class $3\cdot5\cdot241\cdot257\mid n$, $17\nmid n$ has three members below $2^{50}$ against $0.32$ expected by the model (Poisson $p\approx0.004$ before allowing for the about ten classes examined, about $0.04$ after), while the analogous replacement of $257$ by $97$ matches the model ($476$ members against $463$). We do not know whether this is chance or a defect of the model.
+\end{remark}
+
+\subsection{Exact budgets at explicit integers}
+
+\begin{theorem}[the first integer that needs four powers]\label{thm:comp-first}
+$f(1{,}117{,}175{,}145)=3$ and $f(1{,}117{,}175{,}146)=4$, with
+\[
+1{,}117{,}175{,}145=9{,}874{,}793+2^{12}+2^{25}+2^{30},\qquad 1{,}117{,}175{,}146=9{,}874{,}793+2^0+2^{12}+2^{25}+2^{30},
+\]
+where $9{,}874{,}793$ is prime. Every $N<1{,}117{,}175{,}146$ has $f(N)\le3$.
+\end{theorem}
+\status{\LEAN}{The exact values, the representations and the primality of $9{,}874{,}793$: \nolinkurl{Erdos10.FirstFour.odd_exception}, \nolinkurl{even_exception}, \nolinkurl{odd_representation}, \nolinkurl{even_representation}, \nolinkurl{witness_prime} in \nolinkurl{FirstFour.lean}; axioms: \nolinkurl{propext, Quot.sound} (the certificate \nolinkurl{odd_certificate_valid} uses none).}
+\status{\CHECKED}{Minimality: Theorem~\ref{thm:comp-47}, and independently the two exhaustive programs of the earlier report (a segmented sieve with two rounds of shift-OR, and an unsegmented sieve ORing the prime vector for each shift of weight $\le2$).}
+\status{\KNOWN}{That $1{,}117{,}175{,}146$ needs four powers was observed by B.~Grechuk \cite{erdosproblems10}, and its minimality was checked exhaustively in the Erd\H{o}s Problem a Day report \#10 \cite{epad10}; its odd predecessor is in OEIS A156695 \cite{oeisA156695}. New here: the Lean certificate of both exact budgets.}
+\begin{proof}[Proof of the exact values]
+Lean checks that for every shift $s$ of at most two powers with $s\le n=1{,}117{,}175{,}145$, the remainder $n-s$ is below $2$ or has a proper divisor from an explicit list of $38$ primes, so $f(n)\ge3$. For $n+1$: an odd prime would leave an odd shift of at most three powers, and removing its unit gives a representation of $n$ with at most two (Lemma~\ref{lem:equiv-parity}(i)); the prime $2$ would leave $n-1\equiv360\pmod{512}$, and no sum of at most three powers of two is $\equiv360\pmod{512}$ (Lean checks the residues; $\wt(360)=4$). The displayed representations give the matching upper bounds.
+\end{proof}
+
+\begin{theorem}[an explicit adjacent pair]\label{thm:comp-pair}
+$f(208{,}730{,}613{,}375)=3$ and $f(208{,}730{,}613{,}376)=4$, with
+\[
+208{,}730{,}613{,}375=2{,}571{,}658{,}879+2^{19}+2^{36}+2^{37}
+\]
+and $2{,}571{,}658{,}879$ prime; add $2^0$ for the even integer.
+\end{theorem}
+\status{\LEAN}{\nolinkurl{Erdos10.ExplicitExceptions.odd_exception}, \nolinkurl{even_exception}, \nolinkurl{witness_prime}, \nolinkurl{odd_representation}, \nolinkurl{even_representation} in \nolinkurl{ExplicitExceptions.lean}; axioms: \nolinkurl{propext, Quot.sound} (the certificate \nolinkurl{certificate_valid} uses none).}
+\begin{proof}
+The odd integer lies in the progression $65535(32j+1)$, so it is $\equiv31\pmod{32}$ and divisible by $3,5,17,257$. Lean checks every shift of at most two powers against $40$ witness divisors, then applies Lemma~\ref{lem:equiv-parity}(iii) for the even successor; primality of the witness is by bounded trial division in the kernel.
+\end{proof}
+
+\begin{theorem}[eleven explicit exceptions above $2^{47}$]\label{thm:comp-first48}
+Each of the following $N$ is not a prime plus at most three powers of two, and $N-p$ is a sum of four powers of two for the prime $p$ shown; so $f(N)=4$.
+\begin{center}\small
+\begin{tabular}{@{}rlr@{}}
+\toprule
+$N$ & role & witness prime $p$\\
+\midrule
+$140{,}743{,}913{,}439{,}496$ & first $N>2^{47}$ needing four & $2{,}129{,}985{,}799$\\
+$275{,}984{,}581{,}255{,}576$ & $N-1$ the first member not divisible by $255$ & $64{,}869{,}758{,}787{,}991$\\
+$281{,}445{,}091{,}702{,}096$ & last $N<2^{48}$ needing four & $68{,}139{,}835{,}913{,}551$\\
+$281{,}477{,}876{,}110{,}126$ & first $N>2^{48}$ needing four & $751{,}915{,}309$\\
+$562{,}855{,}812{,}852{,}556$ & last $N<2^{49}$ needing four & $140{,}643{,}213{,}568{,}843$\\
+$562{,}990{,}858{,}598{,}866$ & first $N>2^{49}$ needing four & $6{,}478{,}330{,}321$\\
+$892{,}797{,}182{,}086{,}366$ & $N-1$ the second member not divisible by $255$ & $47{,}822{,}496{,}140{,}509$\\
+$949{,}806{,}618{,}679{,}576$ & $N-1$ the third member not divisible by $255$ & $105{,}381{,}554{,}329{,}879$\\
+$1{,}125{,}878{,}963{,}888{,}206$ & last $N\le2^{50}$ needing four & $140{,}716{,}545{,}400{,}909$\\
+$1{,}125{,}958{,}014{,}957{,}676$ & first $N>2^{50}$ needing four & $22{,}674{,}634{,}859$\\
+$2{,}251{,}772{,}613{,}973{,}306$ & last $N<2^{51}$ needing four$^*$ & $527{,}738{,}381{,}620{,}537$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\status{\LEAN}{F4's modules \nolinkurl{F4Generic.lean}, \nolinkurl{F4Prime.lean}, \nolinkurl{F4Kernel.lean} and one module per exception (Lean 4.10.0, \nolinkurl{--trust=0}, no Mathlib); statement $\neg$\nolinkurl{PrimeRepresents 3 N} $\wedge$ \nolinkurl{PrimeRepresents 4 N}, evaluated by the kernel through \nolinkurl{kernel_rfl}; axioms \nolinkurl{propext, Quot.sound} only. All eleven certificates have since been rebuilt on the current pin (Lean 4.36, Mathlib \texttt{fc4f59e5}).}
+\status{\CHECKED}{The roles (first, last): Theorem~\ref{thm:comp-48}. $^*$The role of the last entry rests on G1 alone (beyond $F$); that this $N$ needs exactly four powers is kernel-checked, through a chunked prime certificate (\nolinkurl{F4Chunks.lean}).}
+
+\subsection{Fermat classes far beyond the exhaustive range}
+
+\begin{theorem}[two Fermat classes]\label{thm:comp-fermat}
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item Among odd $n<2^{63}$ with $(2^{32}-1)\mid n$, exactly $224{,}856$ lie in $E_2^\circ$; every one has $b^\circ(n)=3$ and $\wt(n-1)\ge31$, so $f(n+1)=4$ exactly. None has $f(n+1)\ge5$ or $f(n)\ge4$.
+\item Among odd $n\in[2^{46},2^{52})$ with $65535\mid n$, exactly $121{,}398$ lie in $E_2^\circ$ (per block $k=46,\dots,51$: $3563$, $6522$, $11678$, $18947$, $30379$, $50309$); every one has $b^\circ(n)=3$ and $\wt(n-1)\ge15$.
+\end{enumerate}
+\end{theorem}
+\status{\CHECKED}{Two independent class programs with identical output: one discards candidates $m$ with $\gcd(m,2^{32}-1)>1$ (a Fermat prime then divides $n-m$) and tests the rest by Miller--Rabin with Sinclair's seven bases; the other scans all weight-$\le2$ candidates for each $n$ with BPSW in 128-bit arithmetic. Both tests are deterministic below $2^{64}$. Both programs were validated against the full search below $2^{47}$ (all $8$ members of class (i) and, for the first program, all $4{,}378$ members with $65535\mid n$ in $[2^{40},2^{46})$). The weight-$3$ witnesses are found for every member; $300$ random members were rechecked with GMP.}
+
+Why these classes: if $(2^{2^j}-1)\mid n$ then $F_s\mid n$ for $s<j$, and by Lemma~\ref{lem:lower-fermat}(i) every shift $2^a(1+2^h)$ with $2^j\nmid h$ leaves a multiple of a Fermat prime; only the shifts with $2^j\mid h$ and the single powers remain as candidates. This is the covering mechanism behind every member of $E_2^\circ$ found: all members below $2^{47}$ are divisible by $3\cdot5\cdot17$, and $91.3\%$ by $257$.
+
+\subsection{Mersenne-type targets up to length $6000$}
+
+Let $z(L)$ and $w(L)$ be the least number of zeros, respectively ones, in the binary expansion of an $L$-bit prime. For $n=2^L-1$ the complement rule gives $f(2^L-1)\le z(L)$, and $f(2^L)\le f(2^L-1)+1$.
+
+\begin{theorem}[sparse primes at every length]\label{thm:comp-sparse}
+For every $3\le L\le6000$ there is an $L$-bit BPSW probable prime with at most $2$ zeros and one with at most $4$ ones. The distribution is $z(L)=0$ for $19$ lengths, $z(L)=1$ for $5200$, $z(L)=2$ for $779$; and $w(L)=2$ for $4$ lengths, $3$ for $5173$, $4$ for $821$. Moreover $z(L)=0$ exactly at the $19$ Mersenne prime exponents $3\le L\le6000$, and $w(L)=2$ exactly at $L=3,5,9,17$ (the Fermat primes $5,17,257,65537$). Consequently, provided these probable primes are prime, $f(2^L-1)\le2$ and $f(2^L)\le3$ for $3\le L\le6000$.
+\end{theorem}
+\status{\LEAN}{Lean (witnesses kernel; minimality rescans \nolinkurl{native_decide} \textdagger); witnesses are BPSW probable primes. \nolinkurl{BPSW.sparse58} (E2): for every $3\le L\le6000$ there is an $L$-bit BPSW probable prime with exactly $z(L)$ zeros, resp.\ exactly $w(L)$ ones, and every $L$-bit number with fewer zeros, resp.\ fewer ones, is not prime; the distribution of $z(L)$ and $w(L)$ is as stated, and the corollary \nolinkurl{sparse_witnesses} gives the first sentence. The witnesses are kernel checks (\nolinkurl{decide +kernel}); the minimality rescans are $18$ documented \nolinkurl{native_decide} chunks ($277{,}000$ Fermat tests). The rigorous Mersenne and two-ones clauses were already kernel-checked. The bounds $f(2^L-1)\le2$ and $f(2^L)\le3$ still rest on the witnesses being prime.}
+\status{\CHECKED}{Two independent programs (F2): A uses gmpy2 (BPSW plus ten Miller--Rabin rounds, trial division to $2000$); B is pure Python with its own strong base-$2$ Miller--Rabin, strong Lucas test and trial division. B re-verified all $5998$ witnesses (length, number of zeros or ones, BPSW) and, for every $L\le2500$, rescanned all candidates with fewer zeros or ones and found them composite; $0$ mismatches. Compositeness is rigorous (each rejection has a witness); the prime witnesses are BPSW probable primes, not certified (no BPSW counterexample is known). The referee re-verified $120$ witnesses at $60$ random lengths with independent code ($0$ failures), checked minimality at $16$ random lengths, and confirmed by Lucas--Lehmer that $z(L)=0$ exactly at the $19$ Mersenne exponents and by P\'epin's test that $w(L)=2$ exactly at $L=3,5,9,17$ (F2 final, 13 December 2026).}
+
+So Mersenne-type targets are not an obstruction anywhere in this range. The proportion of lengths with $z(L)\ge2$ ($13.0\%$) matches a Cram\'er model with local factors.
+
+\begin{remark}[heuristic, not a result]
+A Bernoulli sieve model (each candidate $n-s$ surviving sieving by primes up to $Q\ge1000$ is prime independently with the matching probability) reproduced the block counts of Table~\ref{tab:comp-blocks} for $k=36,\dots,45$ within about $10\%$, including blind predictions made before the runs ($k=44$: $1199$ predicted, $1206$ found; $k=45$: $2089$ vs.\ $2127$), and the Fermat-class counts of Theorem~\ref{thm:comp-fermat} within about $10\%$ per block. The same model gives $\#\{N\le x: f(N)=4\}=x\exp(-(c+o(1))\sqrt{\log x})$ and assigns probability below $2^{-900}$ per dyadic block near $2^{44}$ to the best congruence class for $f\ge5$. This suggests, but does not prove, that no integer needs five powers. The model is never used as an input in this paper.
+\end{remark}

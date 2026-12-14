@@ -1,0 +1,11 @@
+n=12 irreducibles=335
+d=0 count=335
+d=1 count=1355
+d=2 count=1709
+d=3 count=693
+d=4 count=4
+maxd=4
+far f=0x1286
+far f=0x16aa
+far f=0x1aac
+far f=0x1c28

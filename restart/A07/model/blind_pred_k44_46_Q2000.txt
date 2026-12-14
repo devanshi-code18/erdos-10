@@ -1,0 +1,5 @@
+# J=2 Q=2000 samples=40000 CQ=6.7869
+# k  pred_poisson  pred_bernoulli  rel_se  mean_survivors(weighted, in E-mass)
+44 1.702e+04 1199 0.024 21.6
+45 2.775e+04 2059 0.021 22.1
+46 4.798e+04 3708 0.033 22.6

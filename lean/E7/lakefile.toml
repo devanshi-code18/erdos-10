@@ -1,0 +1,28 @@
+name = "E7"
+defaultTargets = ["E7"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "E7"
+
+[[lean_lib]]
+name = "E6Variance"
+roots = ["E6.Variance"]
+
+[[lean_lib]]
+name = "E1"
+
+[[lean_lib]]
+name = "E6Bundle"
+roots = ["E6.VarianceBound", "E6.Romanoff", "E6.Cantelli", "E6.Dinfty"]
+
+# Head minima (Corollary 10.7, vendored from E2/E6): compiled computational core used by `native_decide`.
+[[lean_lib]]
+name = "HeadsCore"
+srcDir = "heads"
+roots = ["HeadsCore"]
+precompileModules = true

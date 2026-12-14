@@ -1,0 +1,11 @@
+Lambda=120 T=1728000 classes(E)=324429105
+X q=61 ord=60 maxkill=0.01639
+X q=151 ord=15 maxkill=0.00889
+X q=241 ord=24 maxkill=0.00868
+X q=331 ord=30 maxkill=0.00556
+X q=1321 ord=60 maxkill=0.00306
+X q=61681 ord=40 maxkill=0.00202
+X q=4562284561 ord=120 maxkill=0.00035
+E-only min survival 427166/1728000 = 0.247203
+first class surv 0.230119
+candidates with E-surv < best+G: 8120012

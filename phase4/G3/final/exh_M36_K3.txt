@@ -1,0 +1,1 @@
+K=3 H=36 primes: 3 5 7 13 19 37 73 109  N=7140 exhaustive min uncovered=1909 (0.26737) residues: 1 1 0 4 10 19 0 46

@@ -1,0 +1,108 @@
+\section{Elementary reductions and the equivalences}\label{sec:equiv}
+
+All statements in this section are Lean theorems. In Lean, ``$n$ is represented at budget $k$ over a base set $B$'' is the predicate \texttt{Represents B k n}: there are $p\in B$ and a list of exponents $e_1,\dots,e_j$ with $j\le k$ and $n=p+2^{e_1}+\dots+2^{e_j}$ (repeats and $e_i=0$ allowed). Primality is the elementary predicate \texttt{IsPrime}. Every statement below holds for an arbitrary base set $B$ unless primes are named; for $B$ the primes it is the notion of Section~\ref{sec:problem}.
+
+\subsection{Exceptions propagate downward}
+
+\begin{lemma}[subtraction]\label{lem:equiv-sub}
+If $n$ is not represented at budget $h+d$, and $s=2^{e_1}+\dots+2^{e_d}\le n$ is any sum of exactly $d$ powers of two, then $n-s$ is not represented at budget $h$.
+\end{lemma}
+\status{\LEAN}{\nolinkurl{Erdos10.exceptional_after_subtraction} in \nolinkurl{Erdos10.lean}; axioms: \nolinkurl{propext}.}
+\begin{proof}
+A representation $n-s=p+t$ with $t$ a sum of at most $h$ powers gives $n=p+(t+s)$ with at most $h+d$ powers.
+\end{proof}
+
+\begin{lemma}[block amplification]\label{lem:equiv-block}
+Let $w\ge1$, $d\ge0$ and $2^{wd}\le n$. If $n$ is not represented at budget $h+d$, then there are at least $w^d$ distinct integers $m\le n$ that are not represented at budget $h$.
+\end{lemma}
+\status{\LEAN}{\nolinkurl{Erdos10.block_exception_lower_bound} in \nolinkurl{Erdos10.lean}; axioms: \nolinkurl{propext, Quot.sound}.}
+\begin{proof}
+For each $f:\{0,\dots,d-1\}\to\{0,\dots,w-1\}$ put $s_f=\sum_{j<d}2^{jw+f(j)}$. The exponents lie in the disjoint blocks $[jw,(j+1)w)$, so $s_f<2^{wd}\le n$ and $s_f$ determines $f$ (read the binary digits block by block). By Lemma~\ref{lem:equiv-sub} the $w^d$ distinct integers $n-s_f$ all fail at budget $h$.
+\end{proof}
+
+\subsection{The polylogarithmic equivalence}
+
+\begin{theorem}[fixed budget $\Leftrightarrow$ polylogarithmic exceptional set]\label{thm:equiv-polylog}
+For every base set $B$ the following are equivalent.
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item There are $k$ and $N$ such that every $n\ge N$ is represented over $B$ at budget $k$.
+\item There are $h$, $C$ and $D$ such that for every $m\ge0$ at most $C(m+1)^D$ integers $n\le 2^m$ fail to be represented over $B$ at budget $h$.
+\end{enumerate}
+In particular, Erd\H{o}s \#10 has a positive answer if and only if $E_h(X)=O((\log X)^D)$ for some fixed $h$ and $D$.
+\end{theorem}
+\status{\LEAN}{\nolinkurl{Erdos10.eventual_iff_polylog} in \nolinkurl{Erdos10.lean} (the bound in (b) is the predicate \nolinkurl{PolylogExceptionBound}); axioms: \nolinkurl{propext, Classical.choice, Quot.sound}.}
+\begin{proof}
+(a)$\Rightarrow$(b): take $h=k$, $D=0$, $C=N$; every failure is below $N$.
+(b)$\Rightarrow$(a): put $d=D+1$ and take $k=h+d$. Suppose $n$ is large and fails at budget $h+d$. Let $m=\lfloor\log_2 n\rfloor$ and $w=\lfloor m/d\rfloor$, so $2^{wd}\le n\le 2^{m+1}$. Lemma~\ref{lem:equiv-block} gives $w^d$ failures at budget $h$ below $2^{m+1}$. Since $m+2\le 3dw$, we have $C(m+2)^D\le C(3d)^Dw^{D}<w^{d}$ once $w>C(3d)^D$, contradicting (b) at $m+1$. The Lean proof takes $N=2^{(C(3d)^D+1)d}$.
+\end{proof}
+
+\begin{remark}
+The equivalence needs an exceptional-set bound polynomial in $\log X$. The density and almost-all results of Sections~\ref{sec:growing} and~\ref{sec:almostprime} give much weaker savings, so they do not reach it.
+\end{remark}
+
+\subsection{Bounded exponents and the parity lift}
+
+\begin{lemma}[reduction to one period]\label{lem:equiv-period}
+Let $T\ge1$ and $M\ge1$ with $2^T\equiv1\pmod M$. For every list of $j\le k$ exponents there is a list of the same length with every exponent in $[1,T]$, with the same sum of powers modulo $M$, and with that sum at most $k2^T$.
+\end{lemma}
+\status{\LEAN}{\nolinkurl{Erdos10.bounded_period_shift} in \nolinkurl{Erdos10.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}.}
+\begin{proof}
+Replace each exponent $e$ by its representative in $\{1,\dots,T\}$ modulo $T$; then $2^e\equiv2^{e'}\pmod M$.
+\end{proof}
+
+\begin{lemma}[parity lift]\label{lem:equiv-parity}
+(i) If $n$ is odd and $n+1=p+2^{e_1}+\dots+2^{e_{k+1}}$ with $p$ an odd prime, then $n$ is represented at budget $k$.
+(ii) No sum of at most three powers of two is $\equiv30\pmod{32}$.
+(iii) If $n\equiv31\pmod{32}$ and $n$ is not represented at budget $2$, then $n+1$ is not represented at budget $3$.
+\end{lemma}
+\status{\LEAN}{\nolinkurl{Erdos10.odd_prime_rep_from_successor}, \nolinkurl{Erdos10.three_powers_miss_30_mod_32}, \nolinkurl{Erdos10.successor_of_failed_two_at_31} in \nolinkurl{Erdos10.lean} and \nolinkurl{Applications.lean}; axioms: \nolinkurl{propext, Quot.sound}.}
+\begin{proof}
+(i) The sum of powers $n+1-p$ is odd, so some $e_i=0$; removing that unit leaves a representation of $n$ with $k$ powers. (ii) Since $\wt(a+b)\le\wt(a)+\wt(b)$, a sum $x$ of at most three powers has $\wt(x)\le3$, and reduction modulo $32$ keeps only the low five bits, so $\wt(x\bmod 32)\le3<4=\wt(30)$. (Lean checks the finitely many residues of powers modulo $32$.) (iii) A representation of $n+1$ with the prime $2$ gives a sum of at most three powers equal to $n-1\equiv30\pmod{32}$, excluded by (ii); with an odd prime, (i) represents $n$ at budget $2$.
+\end{proof}
+
+\subsection{Consequences of finite congruence avoidance}
+
+The following two implications are verified in Lean with the congruence statement as a premise. The premise, \emph{finite congruence avoidance at budget $k$}, is the statement:
+\begin{quote}
+for every $m\ge1$ and every integer $r$ there are $j\le k$ positive exponents with $2^{e_1}+\dots+2^{e_j}\not\equiv r\pmod p$ for every odd prime $p\mid m$
+\end{quote}
+(\texttt{AvoidsOddDivisors k}). It holds for a fixed even $k=K$ by Theorem~\ref{thm:cong-uniform} (refereed), and for $k=3$ and the primes up to $37$ by a Lean certificate (Theorem~\ref{thm:cong-37}).
+
+\begin{proposition}[progressions]\label{prop:equiv-ap}
+Assume finite congruence avoidance at budget $k$. Then every arithmetic progression $r\bmod m$ contains arbitrarily large integers represented at budget $k+1$.
+\end{proposition}
+\status{\LEAN}{\nolinkurl{Erdos10.progressions_of_local_avoidance} in \nolinkurl{Applications.lean}; axioms: \nolinkurl{propext, Classical.choice, Quot.sound}. The Dirichlet premise of the earlier version is now discharged by Mathlib's \nolinkurl{Nat.forall_exists_prime_gt_and_eq_mod} (Lean 4.36, Mathlib \nolinkurl{fc4f59e5}), so only the avoidance hypothesis remains.}
+\begin{proof}
+Let $u=1$ if $r$ is even and $u=0$ otherwise, and $r'=r+2m-u$, which is odd and $\equiv r-u\pmod m$. Choose positive exponents with sum $s$ (even) avoiding $r'$ modulo every odd prime factor of $m$. Then $r'-s$ is coprime to $m$ (odd primes by avoidance; $2$ because $r'-s$ is odd); Dirichlet gives arbitrarily large primes $p\equiv r'-s\pmod m$, and $n=p+s+u\equiv r\pmod m$ uses at most $k+1$ powers.
+\end{proof}
+
+\begin{proposition}[Mersenne cofactors]\label{prop:equiv-mersenne}
+Assume finite congruence avoidance at budget $k$. For every $T\ge1$ and $n\ge 2k2^T$ there are $j\le k$ exponents in $[1,T]$ with sum $s$ such that $n-s\ge n/2$ and $\gcd(n-s,2^T-1)=1$.
+\end{proposition}
+\status{\LEAN}{\nolinkurl{Erdos10.mersenne_cofactor_of_local_avoidance} in \nolinkurl{Applications.lean} (avoidance is an explicit premise); axioms: \nolinkurl{propext, Classical.choice, Quot.sound}.}
+\begin{proof}
+Apply avoidance with $m=2^T-1$ and target $n$, then Lemma~\ref{lem:equiv-period} with $M=2^T-1$; the sum stays $\le k2^T\le n/2$, and $2^T-1$ is odd, so coprimality to its odd prime factors is coprimality to it.
+\end{proof}
+
+\subsection{Comparable primes}
+
+\begin{theorem}[comparable-prime criterion]\label{thm:equiv-comparable}
+Erd\H{o}s \#10 has a positive answer if and only if there are $h'$ and $c>0$ such that every sufficiently large $n$ is $p+t$ with $p\ge cn$ prime and $\wt(t)\le h'$. More precisely, if every large $n$ is represented at budget $h$, then every large $n$ is represented at budget $h+1$ with a prime $p>2^{-L-1}n$, where $L=(h+1)(h+2)+h$.
+\end{theorem}
+\status{\LEAN}{Kernel-checked (E2).}
+\status{\REF}{Independent referee verdict SOUND (referee R2, 13 December 2026, item 2); the key digit lemma checked exhaustively for $h\le3$ and on $2\cdot10^5$ random cases for each $h=4,5,6$. Elementary.}
+\begin{proof}
+One direction drops the condition $p\ge cn$. Conversely assume budget $h$ represents every large integer. For large $n$ let $B=2^{\lfloor\log_2n\rfloor-L}$ and $q=\lfloor n/B\rfloor$, so $2^L\le q<2^{L+1}$ and $B>2^{-L-1}n$. Choose $a=0$ or a power of two $a\le2^{L-1}$ such that both $q-a$ and $q-a-1$ have more than $h$ ones: if $\wt(q)\ge h+2$ take $a=0$ (subtracting $1$ loses at most one one); otherwise the $L$ bits below the leading bit hold at most $h$ ones, so they contain a run of at least $h+2$ zeros, and if it starts at position $j$ take $a=2^j$, so that borrowing fills the run with ones in $q-a$ and $q-a-1$ keeps at least $h+1$ of them. Now write $n-Ba\ge n/2$ as $p+t$ with $\wt(t)\le h$. If $p<B$, then $\lfloor t/B\rfloor\in\{q-a,q-a-1\}$, while $\wt(\lfloor t/B\rfloor)\le\wt(t)\le h$ (division by a power of two only drops bits), a contradiction. So $p\ge B$, and $n=p+t+Ba$ uses at most $h+1$ powers. Here $c=2^{-L-1}$.
+\end{proof}
+
+\begin{proposition}[separated primes and local patterns]\label{prop:equiv-local}
+(i) Assume every large $n$ is represented at budget $h$. Fix $\eta\in(0,1)$, $d>h$, put $B=2^{\lceil\eta\log_2n\rceil}$ and $m=\lfloor\log_2(n/(2B))\rfloor$. Then every large $n$ has $\gg_{h,d,\eta}(\log n)^{d-h}$ primes $p$, pairwise at least $B$ apart, with $\wt(n-p)\le h+d$.
+(ii) If $n$ fails at budget $h+d$, then for all $0\le a<b$ with $2^b\le n/2$ the $\binom{b-a}{d}$ integers $n-s$, $s$ a sum of $d$ distinct powers with exponents in $[a,b)$, are distinct, lie in $[n-2^b,n]$, are $\equiv n\pmod{2^a}$, and all fail at budget $h$.
+\end{proposition}
+\status{\REF}{Same referee verdict (referee R2, item 2: ``the follow-up paragraphs on separated primes and the local pattern also check'').}
+\status{\LEAN}{Kernel-checked (E2), including (i): primes pairwise at least $B$ apart with $\wt(n-p)\le h+d$, and $\gg(\log n)^{d-h}$ of them. With this, every result of this section is kernel-checked.}
+\begin{proof}
+(i) Let $q=\lfloor n/B\rfloor$ and apply the hypothesis to $n-Ba$ for each $m$-bit $a$ of weight $d$, giving representations of $n$ with at most $h+d$ powers. A prime in $[jB,(j+1)B)$ can occur in the representation of $n-Ba$ only if $q-a-j$ or $q-a-j-1$ has weight at most $h$ (as in the proof of Theorem~\ref{thm:equiv-comparable}); since $q<2^{m+2}$ there are $O_h(m^h)$ such $a$ per interval. The $\binom md$ choices of $a$ therefore occupy $\gg(\log n)^{d-h}$ intervals, and every other occupied interval gives primes at least $B$ apart. (ii) Distinctness by binary expansion; each $n-s$ fails at $h$ by Lemma~\ref{lem:equiv-sub}.
+\end{proof}
+
+Ruling out the configuration in (ii) uniformly, for some fixed $h,d$ and some choice of $a,b$ at each large $n$, would settle the problem.

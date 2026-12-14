@@ -1,0 +1,78 @@
+name = "GRH"
+srcDir = "src"
+defaultTargets = ["Lib", "New", "Main"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Lib"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "New"
+globs = ["New.+"]
+
+[[lean_lib]]
+name = "Main"
+roots = ["Statements", "Main"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = ".."
+
+[[lean_lib]]
+name = "E4"
+srcDir = "e4"
+
+[[lean_lib]]
+name = "E4Bridge"
+srcDir = "e4"
+
+[[lean_lib]]
+name = "E4RH"
+srcDir = "e4"
+
+[[lean_lib]]
+name = "E4BridgeRH"
+srcDir = "e4"
+
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "a4fb6989b07e9c76b511807ae93e33e25b820e9b"
+
+[[lean_lib]]
+name = "DyadicGRH"
+globs = ["DyadicGRH.+"]
+
+[[lean_lib]]
+name = "E5"
+srcDir = "carry"
+globs = ["E5.+"]
+
+[[lean_lib]]
+name = "E6"
+srcDir = "e6"
+globs = ["E6.+"]
+
+[[lean_lib]]
+name = "D10Core"
+srcDir = "e6"
+precompileModules = true
+
+# Erdős #10 cluster E2: Prop 6.16 (ported from Lean 4.36 + Mathlib fc4f59e5)
+[[lean_lib]]
+name = "E2"
+srcDir = "e2"
+globs = ["E2.+"]

@@ -1,0 +1,9 @@
+# A09 attack plan (before prior report)
+
+Target: a uniform bound `max_{2<=n<=X} min_{p<=n prime} s2(n-p) = o(log X)` from short-interval distribution of primes modulo `2^m` or `2^m-1`. Then isolate what additional input could make the budget constant. If the known estimates miss the target, prove the precise limitation and pivot to uniform savings or a structurally weaker target.
+
+First lemma: for `q=2^m`, and `0<=H<q*2^j`, write `d=n-p=qu+t`, `0<=t<q`. Then `s2(d)=s2(t)+s2(u)`; hence hitting the specified low-weight classes in `[n-H,n]` gives at most `k+j`. The converse needs a high-block weight condition, not merely the existence of a congruent prime, and must allow arbitrary borrow from n. Count candidate integers in the restricted window, not just reduced classes; even n requires t odd, odd n t even, unless using p=2 separately. For a Mersenne modulus, `q=2^m-1`, the same quotient argument fails because of subtraction/borrow; derive the correct carry relation before invoking any estimate.
+
+Attack: verify published pointwise regions `(H,q)`, distinguishing full counts, short-interval asymptotics, least-prime statements and averaged level of distribution. Optimize `log_2(H/q)+k`, checking prime powers, quantifiers and endpoint conventions. Investigate whether summing over the translated Hamming ball can actually change the exponent via character Fourier norms or collecting good shifts. Stress-test distribution-only arguments by deleting just the prime candidates for sparse exceptional n, both at fixed k and when k=o(log n); compare deletion cost to the published error scales. Check alternate lifting via wrap-around, parity and fixed-n zero avoidance.
+
+Validation: hostile self-referee; exact small-model checker for split/lift and the sharp geometric bound; private git bundle, no outward contact or publishing.

@@ -1,0 +1,2 @@
+L=48 head=[3, 5, 7, 13, 17, 97, 241, 257, 673] triples=110592 min_uncovered=30946 fraction=0.27982 nodes=1054139
+tail=[] tail_capacity=0.00000  => min uncovered >= 0.27982

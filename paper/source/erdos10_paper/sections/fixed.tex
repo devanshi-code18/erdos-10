@@ -1,0 +1,463 @@
+\section{Fixed budgets: what a density statement needs}\label{sec:fixed}
+
+No density-one statement is known for primes at any fixed budget. This section shows what would decide the density: under a uniform Hardy--Littlewood hypothesis the density of failures is a purely local quantity, and pointwise it is equivalent to a precise amount of cancellation of the prime exponential sum on the binary-structured frequencies.
+
+\paragraph{Setting.} Fix $k\ge2$. Odd targets $n\in(X,2X]$; $L=\lfloor\log_2(X/(4k))\rfloor$; shifts $s(a)=\sum_{i\le k}2^{a_i}$ for $a\in[1,L]^k$ (ordered, repeats allowed); $N=L^k$; $R(n)=\sum_a\Lambda(n-s(a))$. With $P_z=\prod_{3\le p\le z}p$ let $\Lambda_z(m)=2\frac{P_z}{\varphi(P_z)}1_{(m,2P_z)=1}$ and $R_z(n)=\sum_a\Lambda_z(n-s(a))$. The \emph{profinite local density} is $D_z(r)=\Ex_{a\in\hat\Z^k}\big[\frac{P_z}{\varphi(P_z)}1_{(r-s(a),P_z)=1}\big]$ for $r\in\hat\Z$ uniform. Let $\mathfrak S(h)=2C_2\sum_{q\mid h,\ q\text{ odd squarefree}}g(q)$ with $g(q)=\prod_{p\mid q}(p-2)^{-1}$, the singular series, and $\mathfrak S_z$ its restriction to $P^+(q)\le z$. $F_k(X)$ is the set of odd $n\in(X,2X]$ that are not $p+(\text{at most }k\text{ powers})$ with $p$ odd.
+
+\begin{lemma}[collisions]\label{lem:fixed-collision}
+For odd $q\ge3$ and independent uniform $s=s(a)$, $s'=s(a')$, $\Pr(q\mid s-s')\le C_k\min(L,\log_2q)^{-k}$; the same holds for exponents uniform in $\hat\Z^k$. Consequently $\Ex[1_{s\ne s'}\mathfrak S(s-s')]=O(1)$ and $\tau_k(z):=\sum_{P^+(q)>z,\ q\le k2^L}g(q)\min(L,\log q)^{-k}\to0$ as $z\to\infty$, uniformly in $L$ (the sum is over odd squarefree $q$ that can divide a nonzero $s-s'$).
+\end{lemma}
+\status{\LEAN}{The main bound, for every odd $q\ge3$ (no squarefree condition is needed), and its profinite version are kernel-checked (E7); the consequences are kernel-checked too, through the dyadic bound $\sum_{2^j\le q<2^{j+1}}w(q)=O(1)$ (\nolinkurl{E7.CollisionCons.dyadic_mass}). Lean-found; fixed: $\tau_k$ now sums over $q\le k2^L$, the moduli that can divide a nonzero $s-s'$, without the earlier ``$+O(1/z)$'' (summed over all $q$ the series diverges for fixed $L$).}
+\status{\REF}{Independent referee verdict SOUND (F1 milestone 1, 13 December 2026); exact Fourier checks for primes below $3000$ and products, $L=5,\dots,80$.}
+\begin{proof}
+$\Pr(q\mid s-s')=\frac1q\sum_t|\phi(t)|^{2k}$ with $\phi(t)=L^{-1}\sum_{a\le L}e(t2^a/q)$. Cut $[1,L]$ into blocks of length between $B/2$ and $B$, $B=\lfloor\log_2(q/(2k))\rfloor$, and use convexity of $|\phi|^{2k}$ to bound by the block average. Inside a block, after dividing out the leading power of $2$, both $k$-term sums are below $q/2$, so a congruence is an equality, which has probability $\le C_k/\ell^k$ for block length $\ell$ (a sum has $O_k(1)$ ordered representations). If $L<B$ use the single block $[1,L]$. The consequences follow from $\sum_{q\le Y}g(q)=c\log Y+O(1)$ and the convergence of $\sum g(q)(\log q)^{-k}$; the diagonal must be excluded since $\mathfrak S(0)=\infty$.
+\end{proof}
+
+\begin{hypothesis}[one-sided uniform Hardy--Littlewood, averaged]\label{hyp:fixed-uhl}
+$\sum_{s\ne s'}\sum_{m\in I}\Lambda(m)\Lambda(m+s-s')\le(1+o(1))X\sum_{s\ne s'}\mathfrak S(s-s')$, the sums over pairs of $k$-shifts and $I$ the relevant intervals of length $X$. (It follows from the usual uniform Hardy--Littlewood conjecture with error $o(X)$ for $0<|h|\le X$.)
+\end{hypothesis}
+
+\begin{theorem}[the density is decided locally]\label{thm:fixed-local}
+Let $k\ge2$ and $\pi_{\rm cov}(k)=\sup_y\Pr(D_y=0)$, the measure of the residue classes killed by a finite covering.
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item Unconditionally, the lower density of $F_k$ among odd integers is at least $\pi_{\rm cov}(k)$.
+\item The limit $D_\infty=\lim_zD_z$ exists almost surely and in $L^2$, and under Hypothesis~\ref{hyp:fixed-uhl} the upper density of $F_k$ is at most $\Pr(D_\infty=0)$.
+\item $\Pr(D^{(k+1)}_\infty=0)\le\Pr(D^{(k)}_\infty=0)$ and $\pi_{\rm cov}(k)\le\Pr(D^{(k)}_\infty=0)$.
+\item For all integers and total budget $k\ge3$, under Hypothesis~\ref{hyp:fixed-uhl} the density of failures is at most $\frac12[\Pr(D^{(k)}_\infty=0)+\Pr(D^{(k-1)}_\infty=0)]$.
+\end{enumerate}
+In particular, under Hypothesis~\ref{hyp:fixed-uhl}, $\Pr(D^{(k)}_\infty=0)=0$ implies that almost all odd integers are represented at budget $k$. (The converse is not proved: a class with $D_\infty=0$ but no finite covering is not shown to fail with positive density.)
+\end{theorem}
+\status{\LEAN}{Complete (E7): \nolinkurl{fixedLocal83_uncond}, modulo only the prime number theorem in progressions to a fixed modulus (de la Vall\'ee Poussin; \cite[Corollary 11.21]{montgomeryvaughan2007}). It contains (a), \nolinkurl{E7.FixedLocal.fixedLocal_lower}; the $L^2$ limit $D_z\to D_\infty$ in (b), \nolinkurl{E7.FL2.fixedLocal_L2}, with no inputs (the martingale differences are orthogonal, so $\|D_m-D_n\|_2^2=\Delta_{Q_m}-\Delta_{Q_n}$, which is Cauchy by Theorem~\ref{thm:fixed-variance}); and the upper bound under Hypothesis~\ref{hyp:fixed-uhl}.}
+\status{\REF}{(a) and (c): independent referee verdict SOUND (F1 milestone 1, 13 December 2026), unconditional.}
+\status{\COND}{(b) and (d): refereed implication from Hypothesis~\ref{hyp:fixed-uhl} (same verdict), with the referee's correction that only the direction stated in the last sentence is proved.}
+\begin{proof}
+\emph{Variance.} $\sum_n(R-R_z)^2=\sum_{a,a'}(A-2B+C)$ with, for $h=s-s'\ne0$: $A=\sum\Lambda(n-s)\Lambda(n-s')\le(\mathfrak S(h)+o(1))X$ on average by the hypothesis; $B=\sum\Lambda(n-s)\Lambda_z(n-s')=X\mathfrak S_z(h)+o(X)$ by Siegel--Walfisz modulo the fixed $P_z$; $C=X\mathfrak S_z(h)+O(P_z^2)$; and the diagonal has $O_k(N)$ pairs of size $O(X\log X)$, which is $o(XN^2)$ as $N\gg\log X$ for $k\ge2$. With $|\mathfrak S-\mathfrak S_z|(h)\le O(1/z)\mathfrak S(h)+2C_2\sum_{q\mid h,\,P^+(q)>z}g(q)$ and Lemma~\ref{lem:fixed-collision}, $\mathrm{Var}_z:=\sum_n(R-R_z)^2\le XN^2(\tau_k(z)+o(1))$.
+
+\emph{Chebyshev.} $\#\{R(n)=0\}\le\#\{R_z(n)<2\eps N\}+\mathrm{Var}_z/(\eps^2N^2)$; also $R_z(n)/(2N)-D_z(n\bmod P_z)\to0$ and $n$ is equidistributed modulo $P_z$, so $\limsup|F_k|/(X/2)\le\Pr(D_z<3\eps)+2\tau_k(z)/\eps^2$. Restricting shifts to $[1,L]^k$ and ignoring the prime $2$ only enlarge the failure set. Since $\Lambda$ counts prime powers, a failure has $R(n)=0$ or is represented only through proper prime powers; the latter are $O_k(\sqrt X(\log X)^{k+1})$ in number and are added to $\{R=0\}$ explicitly (Lean-found; fixed).
+
+\emph{Martingale.} For fixed $a$ the new factor at a prime $p$ averages to $1$ over $r\bmod p$, independently by the Chinese remainder theorem, so $\Ex[D_{z'}\mid r\bmod P_z]=D_z$; and $\Ex D_z^2=\frac12\Ex\mathfrak S_z(s-s')=O(1)$ by the profinite collision bound. So $D_z\to D_\infty$ almost surely and in $L^2$, and $\limsup_z\Pr(D_z<3\eps)\le\Pr(D_\infty\le3\eps)\to\Pr(D_\infty=0)$. This proves (b).
+
+(a) If $D_y(r)=0$, every exactly-$k$ sum is $\equiv n$ modulo some $p\le y$; sums of $j<k$ powers are congruent modulo $P_y$ to exactly-$k$ sums ($2^c\equiv2^{c-1}+2^{c-1}$, $2\equiv2^T+2^T$ with $T$ the period), so every remainder of $n\equiv r$ has a prime factor $\le y$. Such a remainder can still be a prime $\le y$, and the remainder $n$ itself ($j=0$) is not covered when $0$ is not a $k$-sum modulo $P_y$; so subtract the $O_{y,k}((\log X)^k)$ integers representable using a prime $\le y$ and the primes themselves, both of density $0$ (Lean-found; fixed). (c) $D^{(k+1)}_z(r)=\Ex_cD^{(k)}_z(r-2^c)$ passes to the $L^1$ limit. (d) Even $n$ reduce to $n-1$ with budget $k-1$.
+\end{proof}
+
+\begin{remark}[steps made explicit by the formalization]
+The Lean proof of Theorem~\ref{thm:fixed-local} also proves several steps the text leaves implicit: the convergence of the product defining the twin-prime constant, with $C_2$ at most every partial product; the contribution of prime powers on the failure set; the count of diagonal pairs; and the equidistribution of the exponent box.
+\end{remark}
+
+Since $\pi_{\rm cov}(k)\le\Pr(D^{(k)}_\infty=0)$, density one at total budget three would need, in particular, that no finite covering exists for two powers (this is Erd\H{o}s's conjecture \cite{erdos1980}, open), and at budget four that none exists for three powers (known only for the primes up to $10{,}000$ and for prime-power orders, Theorems~\ref{thm:cong-10000}, \ref{thm:cong-ppower}).
+
+\subsection{The critical cancellation scale}
+
+Let $U(\alpha)=\sum_{a=1}^Le(2^a\alpha)$ and $G(\alpha)=\sum_ae(-s(a)\alpha)=\bar U(\alpha)^k$, and $\mathcal H(\eta)=\{\alpha:|G(\alpha)|\ge\eta N\}=\{|U|\ge\eta^{1/k}L\}$. With $t=\Lambda-\Lambda_z$ on the range, $T=S-S_z$ its exponential sum, and $\mu_T(E)=\int_E|T|^2$, the layer-cake formula and Parseval give
+\begin{equation}\label{eq:fixed-layer}
+\mathrm{Var}_z\le\int_0^1|T|^2|G|^2=N^2\int_0^12\eta\,\mu_T(\mathcal H(\eta))\,d\eta
+\end{equation}
+(an inequality, since targets near the ends of the range also appear on the right).
+
+\begin{lemma}[level sets of $U$]\label{lem:fixed-level}
+$\mathrm{meas}\{\alpha:|U(\alpha)|\ge\lambda L\}\le4\exp(-\lambda^2L/(4\pi^2))$ for all $\lambda>0$; hence $\mathrm{meas}\,\mathcal H(\eta)\le4\exp(-\eta^{2/k}L/(4\pi^2))$.
+\end{lemma}
+\status{\REF}{Independent referee verdict SOUND (F1 milestone 1); $\sum_ic_i^2<4\pi^2L$ recomputed; Monte Carlo below the bound.}
+\status{\LEAN}{Lean (E7), modulo McDiarmid's bounded-differences inequality only \cite[Lemma 1.2]{mcdiarmid1989}: \nolinkurl{E7.Level.level_set} and \nolinkurl{level_set_H}, with the constant $4\exp(-\lambda^2L/(4\pi^2))$; the $M$-bit discretization and the bounded differences are proved in Lean.}
+\begin{proof}
+Write $\alpha=\sum_id_i2^{-i}$ with independent fair bits. Changing $d_i$ moves $e(2^j\alpha)$ for $j<i$ by at most $2\pi2^{j-i}$, so $U$ changes by $c_i\le2\pi\sum_{j<i,\,j\le L}2^{j-i}$ with $\sum_ic_i^2<4\pi^2L$; $\Ex U=0$. McDiarmid's inequality for $\Re U$ and $\Im U$ at level $\lambda L/\sqrt2$ gives the bound (truncate to finitely many digits).
+\end{proof}
+
+\paragraph{Models.} For $Q$ with $4Q^2\le X$ put $\Lambda_Q(m)=2\cdot1_{m\text{ odd}}\sum_{q\le Q,\ q\text{ odd}}\mu(q)c_q(m)/\varphi(q)$ ($c_q$ the Ramanujan sum), $S_Q(\alpha)=\sum_{m\in I'}\Lambda_Q(m)e(m\alpha)$ with $I'=[3X/4,2X]$ (all arcs, no localization), and $R_Q(n)=\sum_a\Lambda_Q(n-s(a))$. For $P_z\le Q$, $\Lambda_z$ is the same sum over $q\mid P_z$.
+
+\begin{lemma}[large sieve for the models]\label{lem:fixed-ls}
+Let $4Q^2\le X$ and $P_z\le Q$. Then (ii) $\|\Lambda_Q1_{I'}\|^2\ll X\log Q$, and (iii) $\sum_{n\in(X,2X]}|R_Q(n)-R_z(n)|^2\le XN^2\eps_k(z)$ with $\eps_k(z)\to0$ as $z\to\infty$, uniformly in $X$ and $Q$, for $k\ge2$.
+\end{lemma}
+\status{\REF}{Independent referee verdict SOUND (F1 report v4, 13 December 2026), including the identity, the spacing of the frequencies and a numerical check of (iii) at $k=2$; the condition $P_z\le Q$ is the referee's addition.}
+\status{\LEAN}{(E7) (ii): Lean modulo the dual large sieve inequality only (\nolinkurl{E7.LS.ls_ii}), taken in the weaker form with $N+\delta^{-1}$ (Montgomery and Vaughan give $N-1+\delta^{-1}$); the Lean proof gets the frequencies $(2Q^2)^{-1}$-spaced, sharper than the $(4Q^2)^{-1}$ stated in the proof. (iii): Lean modulo the dual large sieve only (\nolinkurl{E7.LS.ls_iii}).}
+\begin{proof}
+$2\cdot1_{m\text{ odd}}c_q(m)=\sum^*_b[e(bm/q)-e(m(b/q+\frac12))]$. The fractions $b/q$ and $b/q+\frac12=(2b+q)/(2q)$ are reduced with denominators at most $2Q$, hence $(4Q^2)^{-1}$-spaced, and the dual large sieve gives $\sum_{n\in J}|\sum_ry_re(n\alpha_r)|^2\le(|J|+4Q^2)\sum|y_r|^2$. This gives (ii) as $\le(1.25X+4Q^2)\cdot2\sum_{q\le Q}1/\varphi(q)$. For (iii) let $\mathcal Q$ be the odd squarefree $q\le Q$ with $P^+(q)>z$. Since every $s(a)$ is even, $R_Q(n)-R_z(n)=\sum_{q\in\mathcal Q}\frac{\mu(q)}{\varphi(q)}\sum^*_bG_q(b)[e(bn/q)-e(n(b/q+\frac12))]$ with $G_q(b)=\sum_ae(-bs(a)/q)$, and $\sum^*_b|G_q(b)|^2\le qN^2\Pr(q\mid s-s')$. The large sieve and Lemma~\ref{lem:fixed-collision} (with $q\le Q<2^L$) give $\sum_n|R_Q-R_z|^2\le4XN^2\sum_{q\in\mathcal Q}\frac q{\varphi(q)^2}C_k(\log_2q)^{-k}$, and $\sum_q(q/\varphi(q))^2q^{-1}(\log q)^{-k}$ converges for $k\ge2$; every $q\in\mathcal Q$ exceeds $z$.
+\end{proof}
+
+\begin{theorem}[critical scale]\label{thm:fixed-scale}
+Let $k\ge2$.
+\begin{enumerate}[label=(\alph*),itemsep=0pt]
+\item (Sufficiency.) Let $Q_c=\sqrt X\exp(-\frac c2L^{1-1/k})$. If $|S(\alpha)-S_{Q_c}(\alpha)|\le\sqrt X\exp(cL^{1-1/k})$ for all $\alpha$, then the upper density of $F_k$ is at most $\Pr(D_\infty\le\eps)+O_k((8\pi^2c)^k/\eps^2)$ for every $\eps>0$; if this holds with $c=c(X)\to0$, it is at most $\Pr(D_\infty=0)$.
+\item (Necessity, for every bounded weighting of the primes with the same local data.) If the lower density of $F_k$ exceeds $\Pr(D_\infty=0)+\delta$, then for suitable $\eps,z$ and $c_\delta=(\delta'\eps^2/(64C_0\ln2))^{1/k}/(8\pi^2)$, $\delta'=\delta/2$, with $Q_\delta=\sqrt X\exp(-\frac{c_\delta}2L^{1-1/k})$,
+\[
+\sup_\alpha|S-S_{Q_\delta}|\ \ge\ (\delta'\eps^2/32)^{1/2}\sqrt X\exp(c_\delta L^{1-1/k}).
+\]
+This exceeds the unavoidable floor (the main terms of the missing denominators, at most $1.25(X/Q_\delta)e^\gamma\log\log X$) by a factor $\gg_{\delta,\eps}e^{(c_\delta/2)L^{1-1/k}}/\log\log X$.
+\end{enumerate}
+So the critical size of pointwise cancellation at budget $k$ is $\sqrt X\exp(\Theta((\log X)^{1-1/k}))$: a loss of any fixed power of $\log X$ suffices for every $k\ge2$, while a loss $X^\eps$ does not (Theorem~\ref{thm:barriers-mask}). In $L^2$ form it suffices that $\int_0^12\eta\,\mu_T(\mathcal H(\eta))\,d\eta=o(X)$, against $\int|T|^2\asymp X\log X$ (sufficiency only).
+\end{theorem}
+\status{\LEAN}{(a): Lean (E7), \nolinkurl{E7.P2.fixed_scale_a}, modulo the dual large sieve and McDiarmid's inequality only; the layer-cake and Parseval inequality is kernel-checked, the variance core gives $K=2^{k+1}C$ with the split at $\lambda^2=16\pi^2cL^{-1/k}$, and the Chebyshev--martingale step and the identity $\Lambda_z=(2/V)\,1[\text{odd, unit mod }P_z]$ are proved. (b): Lean (E7), \nolinkurl{E7.Scale.fixedScaleB}, modulo the dual large sieve and McDiarmid's inequality; so Theorem~\ref{thm:fixed-scale} is complete in Lean modulo those two inputs. The two floor estimates in (b) add Mertens' third theorem with its error term (for the exact constant $e^\gamma$) and Vinogradov's lemma \cite[Lemma 2.2]{vaughan1997}.}
+\status{\REF}{Independent referee verdicts SOUND (F1 milestone 1 and F1 report v4, 13 December 2026). The choice $Q$ close to $\sqrt X$ is essential: with $Q=X^{1/4-\delta}$ the main terms $X/\varphi(q_0)$ of the missing denominators $q_0\in(Q,X^{1/2-\eps})$ would make (a) vacuous and (b) trivial. The constants in (a) and (b) do not match.}
+\begin{proof}
+\emph{The floor.} For odd squarefree $q_0>Q_c$ the main term at $a/q_0$ is at most $1.25X/\varphi(q_0)\le(1.25X/Q_c)(e^\gamma\log\log X+O(1))=\sqrt X e^{(c/2)L^{1-1/k}}O(\log\log X)$, inside the allowance of (a). The model's own values off the arcs $|2\alpha-a/q|\le Q/(qX)$, $q\le Q$, are $\ll(X/Q)\log^2X\log\log X$, by the divisor form $\Lambda_Q(m)=\sum_{d\mid m,\ d\text{ odd squarefree}\le Q}w_d$ with $|w_d|\le2\frac d{\varphi(d)}(\log(Q/d)+O(1))$ and Vinogradov's lemma $\sum_{d\le Q}\min(X/d,\|2d\alpha\|^{-1})\ll(X/q+Q+q)\log(qX)$; this is again inside the allowance.
+
+(a) With $t=(\Lambda-\Lambda_{Q_c})1_{I'}$, $\|t\|^2\le C_0X\log X$ by Lemma~\ref{lem:fixed-ls}(ii). By \eqref{eq:fixed-layer} with $S_{Q_c}$ in place of $S_z$, split at $\eta_1=(\vartheta/\log X)^{1/2}$ with $\vartheta^{1/k}=8\pi^2c(1+\delta)(\log2)^{1/k}$: the part $\eta<\eta_1$ is at most $\eta_1^2C_0X\log X\cdot N^2=O(\vartheta XN^2)$, and the part $\eta\ge\eta_1$ is at most $4XN^2\exp(L^{1-1/k}(2c-\vartheta^{1/k}(\log 2)^{-1/k}/(4\pi^2)))=o(XN^2)$ by Lemma~\ref{lem:fixed-level}. So $\mathrm{Var}(R-R_{Q_c})\le XN^2(O((8\pi^2c)^k)+o(1))$, and $\mathrm{Var}(R-R_z)\le2\mathrm{Var}(R-R_{Q_c})+2XN^2\eps_k(z)$ by Lemma~\ref{lem:fixed-ls}(iii). Conclude with the Chebyshev and martingale steps of Theorem~\ref{thm:fixed-local}.
+
+(b) Choose $\eps,z$ with $\Pr(D_\infty<2\eps)<\delta/2$ and $\eps_k(z)\le\delta'\eps^2/4$. An excess failure density forces $\mathrm{Var}(R-R_z)\ge\delta'\eps^2XN^2$ (restrict to failing $n$ with $D_z(n)\ge2\eps$), hence $\mathrm{Var}(R-R_{Q_\delta})\ge\delta'\eps^2XN^2/4$. Splitting at $\eta_1^2=\delta'\eps^2/(16C_0\log X)$, the low part is at most $\delta'\eps^2X/16$ by (ii), so $\mu_T(\mathcal H(\eta_1))\ge\delta'\eps^2X/8$, and Lemma~\ref{lem:fixed-level} bounds $\mathrm{meas}\,\mathcal H(\eta_1)$, giving the stated lower bound for $\sup|T|$ ($c_\delta$ depends only on $\delta',\eps,C_0,k$, so there is no circularity with $Q_\delta$). Compare with the floor above at $Q=Q_\delta$.
+\end{proof}
+
+\begin{proposition}[GRH falls short pointwise]\label{prop:fixed-grh}
+Assume GRH for Dirichlet $L$-functions. Then $|S(a/q+\beta)-\frac{\mu(q)}{\varphi(q)}v(\beta)|\ll\sqrt{qX}(1+|\beta|X)^{1/2}\log^2X$. Consequently: (i) for the localized approximant $S_Q^{\rm loc}$ at $Q=\sqrt X$ (one rational's term on its Dirichlet arc), $\sup|S-S_Q^{\rm loc}|\ll X^{3/4}\log^2X$; (ii) for the Ramanujan-sum approximant over all $q\le Q=X^{1/4-\delta}$, $\sup|S-S_Q|\ll X^{3/4+\delta+o(1)}$. Both are short of the critical scale of Theorem~\ref{thm:fixed-scale} by a power of $X$ (unconditionally, Vaughan's bound gives $X^{4/5}$).
+\end{proposition}
+\status{\REF}{Independent referee verdicts SOUND (F1 milestone 1 and F1 report v3, 13 December 2026). GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}).}
+\status{\LEAN}{Both parts: Lean, with GRH from the Lean proof of GRH and no premises: \nolinkurl{Erdos10.GRH.prop_fixed_grh_i_grhLean} and \nolinkurl{prop_fixed_grh_ii_grhLean}, for the exact von Mangoldt spectrum on the window $[3X/4,2X]$. The Lean statement is localized to the Dirichlet arcs that are needed; the unrestricted major-arc bound displayed above (\nolinkurl{GRHMajorArc}) is not claimed in Lean. The expansion into rationals with denominators $q$ and $2q$, the coefficient matching, $|v(\beta)|\le1/(2\|\beta\|)$, the spacing lemma and Dirichlet approximation are kernel-checked. GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof. No gap was found.}
+\begin{proof}
+The displayed bound is the standard Hardy--Littlewood major-arc estimate under GRH. (i) At $|\beta|\le1/(qQ)$ with $q\le Q=\sqrt X$ it is $\ll X^{3/4}\log^2X$. (ii) Take $\alpha$ near $a_0/q_0$ by Dirichlet's theorem with $q_0\le\sqrt X$. The terms of $S_Q$ at the other rationals $a/q$, $q\le Q$, satisfy $\|\alpha-a/q\|\ge1/(2qq_0)$, so their total is $\ll\sum_{q\le Q}\frac q{\varphi(q)}(q_0+\log q)\ll Q\sqrt X$. The factor $1_{m\ \rm odd}$ in the model also produces rationals with denominator $2q$; these change nothing, because $2Q\le\sqrt X/2$. If $q_0\le Q$ the GRH error is $\ll X^{3/4}\log^2X$; if $q_0>Q$ the main term itself is at most $X/\varphi(q_0)\le X^{3/4+\delta+o(1)}$.
+\end{proof}
+
+\subsection{Explicit densities under GRH}
+
+For a rational $\alpha=a/q$ with $q$ odd let $U_\infty(\alpha)=\lim_{L\to\infty}L^{-1}\sum_{j\le L}e(2^j\alpha)$, and put
+\[
+C_h=\sum_{q\ \mathrm{odd\ squarefree}}\varphi(q)^{-2}\sideset{}{^*}\sum_{a\bmod q}|U_\infty(a/q)|^{2h},
+\]
+so that $\Ex\,\mathfrak S(s-s')\to2C_h$ for $h$-shifts; $C_h$ decreases in $h$, and $C_h=1+\Delta_h$ in the notation of Theorem~\ref{thm:fixed-variance}.\footnote{The restriction to squarefree $q$ matches the factor $\mu(q)$ in $\mathfrak S$ and in the Ramanujan-sum model; the identity fails for the sum over all odd $q$, whose extra prime-power terms are nonzero only at Wieferich-type moduli such as $q=1093^2$, where $\ord_{1093^2}(2)=\ord_{1093}(2)=364$ (numerically negligible). A02's certificate $C_{10}\le1.0010979$ is computed for the squarefree sum (odd squarefree $q\le16384$ plus a tail bound). The Lean formalization found the earlier wording ``$q$ odd''.}
+
+\begin{theorem}[explicit fixed-budget densities]\label{thm:fixed-explicit}
+Assume GRH for Dirichlet $L$-functions. For every $k\ge10$,
+\[
+\limsup_{X\to\infty}\frac{\#\{n\in(X,2X]\text{ odd}:\ n\ne p+(\text{at most }k\text{ powers of }2)\}}{X/2}\ \le\ B_k,
+\]
+\[
+B_k:=1-\Big(\sqrt{C_k}+\sqrt{v_k/2}\Big)^{-2},\qquad v_k=0.75^{2k-2}\cdot11.22,
+\]
+with $C_k\le C_{10}\le1.0010979$. Numerically:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$k$ & 10 & 15 & 20 & 25 & 30 & 31\\
+\midrule
+$B_k\le$ & 0.2799 & 0.08032 & 0.0208 & 0.005826 & 0.002222 & 0.001941\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values are rounded up (exact: $B_{10}=0.279852$, $B_{15}=0.0803164$, $B_{20}=0.0207972$, $B_{25}=0.0058252$, $B_{30}=0.0022218$, $B_{31}=0.0019407$).
+
+For all integers at total budget $k$ the failure density is at most $\frac12(B_k+B_{k-1})$.
+\end{theorem}
+\status{\REF}{Independent referee verdict SOUND (F1 report v3, 13 December 2026), all constants reproduced with the referee's own code: $I(0.75)\ge0.5217$ (Chernoff bound, $10$-digit window, $16$ directions; $\ge0.5337$ with $12$ digits), $c_R\le2.8176$ (exact rational M\"obius sum over orders $\le60$ plus a tail bound checked to $3000$ and then by Rosser--Schoenfeld), and $C_{10}\le1.0010979$ from A02's exact certificate (re-run by the referee, $q\le16384$). GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}). The previous best explicit figure was $0.7503$ at $k=10$ (unconditional, not refereed; Appendix~\ref{sec:awaiting}). The constants $0.75$ and $11.22$ are not optimized; the true $C_k$ are much closer to $1$.}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH: \nolinkurl{Erdos10.Explicit.Signed.thm_fixed_explicit_grhLean} and \nolinkurl{thm_fixed_explicit_all_grhLean} (all six rows and the all-integers version), from \nolinkurl{fixed_mainTermInput} (arithmetic only) and \nolinkurl{fixed_varianceInput_grhLean} ($2\le k$, $0<\delta\le1/5000$, $2\le c_R$). Named inputs: the cap $A_1\le2.5569$, Pintz--Ruzsa~I \S7 Corollary~1 (printed statement, audited as faithful), the shortened factor-$4$ form of Selberg's interval sieve for prime pairs, and the cap on $\Delta_{10}$ (certified, through \nolinkurl{E6.FixedExplicitCertified}, which inherits exactly the $9$ \nolinkurl{native_decide} checks of that certificate, \textdagger). The model and mixed moments keep the original $R_Q$, the odd denominators $Q=X^{1/4-\delta}$, the ordered tuple list with multiplicities and the actual von Mangoldt coefficients; no unproved shifted-prime estimate is assumed (the odd-denominator limit \nolinkurl{tendsto_fixedRQArithmetic}, E3; the cutoff transfer for every $k\ge2$, E0). GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof. The table values (rounded up) and the ``all integers'' sentence are kernel deductions.}
+\begin{proof}
+Let $Q=X^{1/4-\delta}$ with $0<\delta\le0.0002$, let $\Lambda_Q$ be the Ramanujan-sum approximant of $\Lambda$ over $q\le Q$, $t=(\Lambda-\Lambda_Q)1_{I'}$ on the relevant interval $I'$, $T$ its exponential sum, $R_Q(n)=\sum_a\Lambda_Q(n-s(a))$ (notation of Section~\ref{sec:fixed}). By Cauchy--Schwarz and Minkowski,
+\[
+\#\{n\text{ odd}:R(n)>0\}\ \ge\ \frac{(\sum_nR(n))^2}{(\|R_Q\|+\|R-R_Q\|)^2}.
+\]
+\emph{Main terms.} $\sum_nR(n)=NX(1+o(1))$ by the prime number theorem. By Ramanujan-sum orthogonality, $\|R_Q\|^2=X\sum_{a,a'}\mathfrak S_Q(s-s')+O(N^2Q^4)=2C_kXN^2(1+o(1))$; the pairs $s=s'$ contribute $O(NX\log Q)=o(XN^2)$, and representations by prime powers only are $O(\sqrt XL^{k+1})$.
+
+\emph{High frequencies.} $\|R-R_Q\|^2\le\int_0^1|T|^2|U|^{2k}$ with $U=\sum_{a\le L}e(2^a\alpha)$. On $\{|U|\ge0.75L\}$ the integral is at most $N^2\,\mathrm{meas}\{|U|\ge0.75L\}\sup|T|^2$. A transfer-operator Chernoff bound over digit windows gives $\mathrm{meas}\le2^{-IL+O(1)}$ with $I\ge0.5217$, and Proposition~\ref{prop:fixed-grh}(ii) gives $\sup|T|^2\ll X^{3/2+2\delta+o(1)}$; the product is $o(XN^2)$ since $\delta<(I-\frac12)/2$.
+
+\emph{Low frequencies.} On $\{|U|<0.75L\}$ the integral is at most $(0.75L)^{2k-2}\int|T|^2|U|^2$, and $\int|T|^2|U|^2=\sum_{a,b\le L}\sum_mt(m)t(m+2^a-2^b)$. For $a\ne b$, with $h=2^a-2^b$ and $J$ the range of $m$ ($|J|\in[X,1.25X]$): the uniform Selberg upper bound $\sum_{m\in J}\Lambda(m)\Lambda(m+h)\le(4+o(1))|J|\mathfrak S(h)$, valid for intervals of length $\asymp X$ in $[X/2,2X]$ (\cite[Theorem 3.11]{halberstamrichert1974}; the form used in A02's sieve), the cross terms $\sum\Lambda\Lambda_Q(\cdot+h)=|J|\mathfrak S_Q(h)+O(Q^{3/2}\sqrt X\log^2X)$ under GRH, and $\sum\Lambda_Q\Lambda_Q(\cdot+h)=|J|\mathfrak S_Q(h)+O(Q^4)$. Since $\sum_{a\ne b}|\mathfrak S-\mathfrak S_Q|(2^a-2^b)=o(L^2)$, the off-diagonal part is at most $3.75X\sum_{a\ne b}\mathfrak S(2^a-2^b)+o(XL^2)\le3.75\,c_RXL^2$, where $c_R=\limsup\Ex_{a\ne b}\mathfrak S(2^a-2^b)\le2C_2\sum_{q\text{ odd squarefree}}g(q)/\ord_q(2)\le2.8176$ (using $\Pr(\ord_q(2)\mid a-b)\le1/\ord_q(2)$). The diagonal is $\sum t^2=|I'|(\log X-\log Q+O(1))\le1.25X(\frac34+\delta)\log X\le0.65XL^2$, which needs $\delta\le0.0002$. So $\|R-R_Q\|^2\le v_kXN^2$ with $v_k=0.75^{2k-2}(3.75c_R+0.65)\le0.75^{2k-2}\cdot11.22$.
+
+\emph{Conclusion.} The proportion of represented odd $n$ is at least $2/(\sqrt{2C_k}+\sqrt{v_k})^2=(\sqrt{C_k}+\sqrt{v_k/2})^{-2}$. Even $n$ reduce to $n-1$ with budget $k-1$.
+\end{proof}
+
+\begin{corollary}[every residue class, explicitly]\label{cor:fixed-classes}
+Assume GRH for Dirichlet $L$-functions. For every $M\le480$ and every residue class $r\bmod M$, the integers $n\equiv r\pmod M$ of the form $p+(\text{at most }31\text{ powers of }2)$ have positive lower density.
+\end{corollary}
+\status{\REF}{Independent referee verdict SOUND (F1 report v3), with the referee's numeric correction: the step uses $\frac12(B_{30}+B_{31})=0.0020813$ ($B_{30}=0.0022218$ alone exceeds $0.0022$).}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH: \nolinkurl{cor_fixed_classes_grhLean}, for all $M\le480$, with the named inputs of Theorem~\ref{thm:fixed-explicit}; it does not use Theorem~\ref{thm:cong-uniform}.}
+\begin{proof}
+By Theorem~\ref{thm:fixed-explicit} the failure density among all integers at total budget $31$ is at most $\frac12(B_{31}+B_{30})=0.0020813<1/480$ (summing over dyadic blocks), so each class modulo $M\le480$ has lower density at least $1/M-0.0020813>0$ of represented integers.
+\end{proof}
+
+For general $M$ this needs an explicit form of uniform congruence avoidance (Theorem~\ref{thm:cong-uniform}).
+
+For $k\ge2$ let $S_k^\sharp$ be the set of sums of $k$ distinct powers $2^a$, $1\le a\le L$, $M=|S_k^\sharp|$, and $R^\sharp(n)=\sum_{s\in S_k^\sharp}\Lambda(n-s)$. Put $A_k=2C_k=2(1+\Delta_k)$, the limit of the collision (singular-series) term, and
+\[
+\mathcal B_k(X)=\frac1{XM^2}\sum_{\substack{n\in(X,2X]\\ n\ \text{odd}}}R^\sharp(n)^2.
+\]
+
+\begin{theorem}[a sharper second moment under GRH]\label{thm:fixed-X3}
+Assume GRH for Dirichlet $L$-functions. For every fixed $k\ge2$,
+\[
+0\le\liminf_{X\to\infty}\big(\mathcal B_k(X)-A_k\big)\le\limsup_{X\to\infty}\big(\mathcal B_k(X)-A_k\big)\le8.14\,\rho^{2k-2},\qquad\rho=0.716344.
+\]
+Consequently the proportion of odd $n\in(X,2X]$ of the form $p+(\text{$k$ distinct powers of }2)$ has $\liminf\ge1/(1+\Delta_k+4.07\rho^{2k-2})$. With A02's cap $\Delta_{10}\le0.0010979$ the failure density among odd $n$ at budget $10$ is at most $1.1017\%$, against $27.99\%$ from Theorem~\ref{thm:fixed-explicit}.
+\end{theorem}
+\status{\REF}{Independent referee verdict SOUND (phase-5 referee, 14 December 2026; X3), every step checked and both constants recomputed: $\rho$ is Pintz and Ruzsa's constant $0.7163435\ldots$ rounded up (the referee's transfer-operator check gives rate $0.50000$ bits at that threshold), and $8.14>3A_1+\frac23\log2$, which is below $8.1328$ with $A_1\le2.5569$. The inequality is a window analogue of Pintz--Ruzsa \cite[Lemma~13]{pintzruzsa2003}. The printed lemma (under GRH) is a prefix bound, $\sum_{m\le N}r'_k(m)^2\le(2NL^{2k}/\log^2N)\{1+A(k)+C'_2(1-\eta)^{2k-2}+\eps\}$, and applying it at $N=2X$ would double the main term; the window form used here is therefore stronger than the printed one, and is provable by Pintz and Ruzsa's method from window major arcs, their \S7 Corollary~1 and the Selberg window seed (input audit, 15 December); it is proved in Lean from the dyadic GRH bridge. New here are the distinct shifts, the window form, Proposition~\ref{prop:fixed-onek} and the sharper caps on $\Delta_k$. GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}).}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH; the window analogue of Pintz--Ruzsa~I, Lemma~13, is proved in Lean (\nolinkurl{pintzRuzsaInput_k10_grhLean}); named inputs: Pintz--Ruzsa~I \S7 Corollary~1 (printed statement, audited as faithful), the interval form of Selberg's upper sieve for prime pairs \cite[Theorem~3.11]{halberstamrichert1974}, and the cap $A_1\le2.5569$; the cap on $\Delta_{10}$ is certified (\textdagger). \nolinkurl{Erdos10.Explicit.Signed.pintzRuzsaInput_k10_grhLean} proves the exact window input (original cutoff, ordered tuple multiplicities, the actual $\Lambda$, odd $n\in(X,2X]$), with the additive GRH estimate from \nolinkurl{signedAdditiveGRH_grhLean}, the window second moment for every $k\ge2$ (\nolinkurl{prWindow_short_energy}, E3) and the cutoff transfer (E0); \nolinkurl{x3_k10_density_grhLean} gives $1.1017\%$ with no separate prime-number-theorem or Li--Liu premise, and with \nolinkurl{E6.PRWindowCertified} the cap on $\Delta_{10}$ is discharged by its certificate, inheriting exactly its $9$ \nolinkurl{native_decide} checks (\textdagger). $3A_1+\frac23\log2\le8.14$ is kernel-checked. GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof.}
+\begin{proof}[Proof outline]
+This is a window analogue of \cite[Lemma~13]{pintzruzsa2003}, which is printed as a prefix bound, transposed from ordered to distinct shifts. Write $\mathcal B_k-A_k$ as an integral of $|P|^2|U/L|^{2k}$ over the minor arcs, where $P$ is the prime exponential sum and $U(\alpha)=\sum_{a\le L}e(2^a\alpha)$; the diagonal $s=s'$ contributes $\log X/M\to0$ for $k\ge2$, with no multiplicities, and the collision term has the same limit $A_k$ as for ordered tuples. \emph{Major arcs}, $q\le X^{1/3}/\log^4X$: the GRH approximation gives an $L^2$ error $o(X)$ and the Ramanujan-sum main term. \emph{Minor arcs}: $\sup|P|\ll X^{3/4}\log^2X$ under GRH, and the exceptional set where $|U|>\rho L$ has measure $O(X^{-1/2}L^{-100})$ by \cite[\S7, Corollary~1]{pintzruzsa2003}, so it contributes $o(X)$. On the rest $|U/L|^{2k}\le\rho^{2k-2}|U/L|^2$, and the remaining integral of $|P|^2|U/L|^2$ is at most the total minus the major-arc part, $(4A_1+\log2)-(A_1+\frac13\log2)=3A_1+\frac23\log2$, by the uniform Selberg bound with factor $4$. The positive measure $|P|^2|U/L|^2\,d\alpha$ on the minor arcs gives $\liminf\ge0$. The density follows by Cauchy--Schwarz over the $X/2$ odd targets: $\sum R^\sharp=(1+o(1))XM$, so the covered proportion is at least $2/\mathcal B_k$.
+\end{proof}
+
+\begin{corollary}[budget $15$, explicitly]\label{cor:fixed-X3classes}
+Assume GRH for Dirichlet $L$-functions. For every $M\le616$ and every residue class modulo $M$, the integers in that class of the form $p+(\text{at most }15\text{ powers of }2)$ have positive lower density.
+\end{corollary}
+\status{\REF}{Same verdict: with A02's cap, the failure density among all integers at total budget $15$ is at most $\frac12(f_{15}+f_{14})\le0.0016220<1/616=0.0016234$, where $f_k=(\Delta_k+4.07\rho^{2k-2})/(1+\Delta_k+4.07\rho^{2k-2})$; the margin is thin.}
+
+Sharper caps on $\Delta_k$ (an exact head over $q\le32768$ plus a large-sieve dyadic tail, e.g.\ $\Delta_{10}\le7.25225\cdot10^{-6}$) give, through Theorem~\ref{thm:fixed-X3}, failure densities below $1\%$ at budget $10$ ($0.99485\%$), below $0.1\%$ at budget $14$ and below $0.01\%$ at budget $17$ for odd $n$, and below the same thresholds at budgets $11$, $15$ and $18$ for all $n$.
+\status{\CHECKED}{The caps on $\Delta_k$ were recomputed by two independent programs (X3's, and the referee's own FFT head and difference-DP tail, whose caps are at most X3's for every $k=5,\dots,30$; e.g.\ $\Delta_{10}\le5.7893\cdot10^{-6}$ against $7.2522426\cdot10^{-6}$), and the thresholds and $0.99485\%$ were reproduced. The odd crossings need $\Delta_{10}<6.0\cdot10^{-5}$, $\Delta_{14}<3.0\cdot10^{-4}$ and $\Delta_{17}<6.0\cdot10^{-6}$, which A02's cap does not meet.}
+
+\begin{theorem}[signed nine/ten-power counts]\label{thm:fixed-signed}
+Assume GRH for Dirichlet $L$-functions, used through the major-arc estimate and the one-power seed $\int_{\rm minor}|S|^2|z|^2\le(8.14+o(1))X$ of Theorem~\ref{thm:fixed-X3}, and the caps $\Delta_9\le0.0000181427049$, $\Delta_{10}\le0.0000072522426$ (both implied by the caps certified in Lean, Table~\ref{tab:fixed-uncond}). Then
+\[
+\limsup_{X\to\infty}\frac{\#\{n\in(X,2X]\text{ odd}: n\text{ is not a prime plus at most }10\text{ powers of }2\}}{X/2}\le0.2800\%,
+\]
+improving the $0.99485\%$ above, and the same limsup over the odd $n\le X$ (the prefix density) is at most $0.2295\%$.
+\end{theorem}
+\status{\LEAN}{Lean, with GRH from the Lean proof of GRH (second bridge in \texttt{lean/dyadic-grh}), modulo Li--Liu's Proposition~5.2, the cap $A_1\le2.5569$ (from the published $C_0$, $R_0$ bounds; corrected 15 December), and the sieve input (the interval form of Selberg's upper sieve for prime pairs (\cite[Theorem~3.11]{halberstamrichert1974}, $N<n\le N+Y$) for the window; Johnston--Trudgian's Proposition~2 for the prefix) (\textdagger): \nolinkurl{Erdos10.Explicit.SignedGRH.signed_k10_window_cert} ($\le7/2500=0.28\%$) and \nolinkurl{signed_k10_prefix_cert} ($\le459/200000=0.2295\%$), built on the Lean GRH proof at commit \texttt{72fead1}. The additive-twist major-arc estimate, the principal-arc statement about the prime spectrum and all circle-method inputs are derived from \nolinkurl{DyadicGRH.signedAdditiveGRH_grhLean}, the second GRH bridge; both first moments and the $\log^2$ diagonal come from the prime number theorem. The caps on $\Delta_9$, $\Delta_{10}$ are certified in Lean (\nolinkurl{deltaCap9}, \nolinkurl{deltaCap10}). The cap-parametric versions use standard axioms only; the wrappers add exactly the $18$ inherited \nolinkurl{native_decide} checks of the $\Delta_9$, $\Delta_{10}$ certificates (\textdagger). GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof.}
+\status{\REF}{Refereed (two independent referees, SOUND): R1 and R5, 15 December 2026, both of whom reran the certificate ($D/(1+D)=0.27994283\%$; prefix $0.22942587\%$). Li--Liu \cite{liliu2026} and Johnston--Trudgian \cite{johnstontrudgian2026} are preprints. The prefix bound uses the shifted-prime form of \cite[Proposition 2]{johnstontrudgian2026}, a one-paragraph variant there of Lichtman's argument \cite{lichtman2023} (a remark in a preprint), of which only the even-$h$ case is used; it is a prefix upper bound and does not transfer to dyadic windows.}
+
+\begin{proof}[Proof sketch]
+Full details and the exact certificate are in the repository notes (\nolinkurl{notes/signed-budget10-0.28.md}). Take $L=\lfloor\log_2X-\sqrt{\log_2X}\rfloor$, $z=L^{-1}\sum_{a\le L}e(2^a\alpha)$, and let $R_j(n)$ be $L^{-j}$ times the weighted ordered count of $n=p+\sum_{i\le j}2^{a_i}$. With $a=0.595$ put
+\[
+F(n)=\frac{R_{10}(n)-aR_9(n)}{1-a},\qquad P(z)=\frac{z^9(z-a)}{1-a}.
+\]
+Both counts vanish on every failure, so no positivity of $F$ is needed; $\sum_{X<n\le2X}F(n)=(1+o(1))X$, and $\sum_n|F(n)|^2=\int|S|^2|P(z)|^2$. If the latter is at most $2X(1+D+o(1))$, Cauchy--Schwarz on the represented targets bounds the odd failure proportion by $D/(1+D)$.
+
+On the major arcs the GRH estimate gives the main term $W$ with squared error $o(X)$. To extend the $\beta$-integrals to full periods, additive orthogonality gives $\sum_{b\bmod q}|z(b/q+\beta)|^2\ll q(1/\log(2q)+1/L)$, since $\mathrm{ord}_q(2)\ge\log_2(q+1)$; this costs $o(X)$. The monomial integrals tend to $2(1+\Delta_j)X$, and the mixed $9$--$10$ term needs no new prime-pair asymptotic: on each fixed arc $z\to z_q(b)$, the finite-period doubling average, and the high-$q$ tails are dominated by those of $|z|^{18}$ and $|z|^{20}$. Hence $\int_{\rm major}|S|^2|P|^2=2X(1+\Delta(P)+o(1))$ with $\sqrt{\Delta(P)}\le(\sqrt{\Delta_{10}}+a\sqrt{\Delta_9})/(1-a)$.
+
+On the minor arcs, Li--Liu's Proposition~5.2 at $\lambda=25/32$ \cite{liliu2026} puts $z$ in the region $\mathcal D_{25/32}$ outside a set of measure $O(2^{-0.501L})$, since $I(25/32)=0.3479406>0.501\ln2$; with $\sup_{\rm minor}|S|\ll X^{3/4+o(1)}$ the exceptional part is $o(X)$. On $\mathcal D_{25/32}$, $|P(z)|^2\le M|z|^2$ with $M=\sup_{\mathcal D}|P/z|^2<6.48820\cdot10^{-4}$, and the one-power seed gives $\int_{\rm minor}|S|^2|P|^2\le(8.14M+o(1))X$. An exact rational certificate gives $\Delta(P)<1.66593\cdot10^{-4}$, and $D=\Delta(P)+4.07M$ gives $D/(1+D)<0.2800\%$. For the prefix density, the interval becomes $(0,X]$ and the seed uses the shifted-prime form of \cite[Proposition 2]{johnstontrudgian2026} (constant $6.7814$, that is $3.3907$ times the singular series), which gives $D/(1+D)<0.2295\%$.
+\end{proof}
+
+
+\begin{theorem}[unconditional fixed-budget densities]\label{thm:fixed-uncond}
+Without GRH: for every fixed $k\ge2$ the upper density of odd integers that are not $p+(\text{at most }k\text{ powers of }2)$ is at most
+\[
+\frac{\Delta_k+c\rho^{2k-2}}{1+\Delta_k+c\rho^{2k-2}},\qquad\rho=0.789401,
+\]
+with $c=3.25$, or with $c=4.0826$ using only the published inputs of Pintz and Ruzsa \cite{pintzruzsa2020}. At $k=10$ this is at most $4.4029\%$ (respectively $5.4691\%$); Table~\ref{tab:fixed-uncond} gives every $k\le30$.
+\end{theorem}
+\status{\LEAN}{Lean, modulo the cited published inputs and the $\Delta_k$ caps (named numerical inputs; the caps themselves are Checked by two programs). At $k=10$: Lean, modulo the cited published inputs only (the $\Delta_{10}$ cap is certified in Lean, \textdagger): \nolinkurl{DeltaK10_le} proves $\Delta_{10}\le5.4676982\cdot10^{-6}$, with the head over odd squarefree $1<e\le2^{16}$ at $1.0744521\cdot10^{-6}$ and the tail at most $4.31977\cdot10^{-6}+7.35\cdot10^{-8}$ by Gallagher's large sieve, proved from scratch; so the $k=10$ values need no numerical cap input, and with this cap they improve to $4.4029\%$ and $5.4691\%$ (\nolinkurl{headline_k10_sharp}, \nolinkurl{thm_fixed_uncond_k10_sharp}, \nolinkurl{..._325_sharp}, \nolinkurl{..._PR_sharp}), modulo the cited published inputs only; the earlier $4.4031\%$ and $5.4692\%$ are proved as well. The caps for $k=5,\dots,9$ and $11,\dots,19$ are also certified in Lean (\nolinkurl{deltaCap5}, \dots, \nolinkurl{deltaCap19}, with \nolinkurl{table_k_cert} for each row), so those rows of Table~\ref{tab:fixed-uncond} need no numerical cap input either. Each cap uses $9$ \nolinkurl{native_decide} checks ($135$ for $k=5,\dots,19$), all on code compiled from \nolinkurl{D10Core.lean}, whose meaning is pinned by kernel theorems (\nolinkurl{headShard_bound}, \nolinkurl{ecyc_eq}, \nolinkurl{pnTable_spec}, \nolinkurl{DK_eq_DKv}, \nolinkurl{near_tail_gen}, \nolinkurl{far_tail_gen}, \nolinkurl{DeltaK_le_gen}); \nolinkurl{reproduce.sh} lists exactly these. (\textdagger: nine documented \nolinkurl{native_decide} checks on code compiled from a Mathlib-free core, agreeing with an independent GMP reference on all eight shards.) Standard axioms, no \nolinkurl{sorry} (E4). The Cauchy--Schwarz deduction $F_k^{\rm odd}\le D/(1+D)$ and the version for all integers are kernel-checked. The column $c=4.0826$ is modulo the prime number theorem, Pintz--Ruzsa~II Lemma~9 and the cap on $\Delta_{10}$. For the column $c=3.25$ the second moment is formalized from the named published inputs: Pintz's explicit formula \cite{pintz2023} with exceptional zeros through Pintz--Ruzsa~II Corollary~1 and Lemma~1; Lichtman's constant \cite{lichtman2023} through \cite[Proposition 2]{johnstontrudgian2026}; the singular-series average; the prime number theorem; Vaughan's minor-arc bound; and Pintz--Ruzsa~I \S7 Corollary~2 for large values. The whole table for $k=2,\dots,30$ is proved as exact upward roundings, valid for every $\Delta_k$ up to the stated caps (X3's head and tail values for $k\ge5$, Khalfalah--Pintz for $k\le4$: their Theorem~2 values $\Delta_2\le0.05549$, $\Delta_3\le0.013598$, $\Delta_4\le0.003992$, as quoted in \cite[\S3]{johnstontrudgian2026} (primary source not re-checked), imported through the identity that the $q$-series $\Delta_k$ equals their $A(k)$; these stay named inputs, since for $k\le4$ the tail term of the Lean certificate exceeds them). Lean fixes the major-arc level $\theta=\frac49-\frac1{1000}$, which gives $c\le3.249278$ (\nolinkurl{cU_le_exact}, cap $A_1\le2\cdot1.27845$ from the published $C_0$, $R_0$ bounds) in place of the limiting $3.2489146$; this still clears $3.25$.}
+\status{\REF}{Independent referee verdict SOUND (phase 5, 14 December 2026; X3); no GRH or RH is used. Inputs: Pintz--Ruzsa~II, Lemma~9 (unconditional second moment, with the constant $C_2'=4.0825442<4.0826$), the large-value bound for $|G|$ with $\rho=0.789401$ (Pintz--Ruzsa~I, \S7, Corollary~2), Pintz's explicit formula with $P_0\le X^{4/9-\eps}$ \cite{pintz2023}, and the treatment of exceptional zeros through Pintz--Ruzsa~II, Corollary~1 and Lemma~1. The column $c=3.25$ (with $c=(3.3907-1)\cdot1.2784430+\frac5{18}\log2\le3.2489146$, each step rounded up, using $C_0R_0\le1.2784430$ from the Platt--Trudgian bound $R_0<1.93656$) also uses Lichtman's sieve constant $3.3907$, uniform in $0<|a|<x^{1+\eps}$ \cite[Theorem 1.7, Proposition 7.1]{lichtman2023}, through Johnston--Trudgian's Proposition~2 \cite{johnstontrudgian2026}; these are recent arXiv results (Lichtman's uses the Kim--Sarnak bound $\theta=7/32$, a theorem), while the column $c=4.0826$ depends only on published Pintz--Ruzsa~II. The bound $5.4691\%$ is an immediate Cauchy--Schwarz corollary of Pintz--Ruzsa~II, Lemma~9, and a certified cap on $\Delta_{10}$; new here are the one-prime density corollary, a proof of the diagonal lower bound, and the certified caps. All printed values are exact upward roundings.}
+\status{\CHECKED}{The caps on $\Delta_k$ ($k\ge5$): two independent programs (X3's head through $q\le32768$ with a large-sieve dyadic tail, and the referee's FFT head and difference-DP tail; the referee's caps are at most X3's for every $k=5,\dots,30$, e.g.\ $\Delta_{10}\le5.7893\cdot10^{-6}$). The caps for $k=2,3,4$ are the Khalfalah--Pintz values quoted in \cite{johnstontrudgian2026}.}
+\begin{proof}[Proof outline]
+Let $r'_k(n)$ count representations $n=p+2^{a_1}+\dots+2^{a_k}$, $a_i\in[1,L]$ ordered, $p>X^{1-\eps_0}$, weighted by $\log p$. Pintz--Ruzsa~II, Lemma~9, gives $\sum_{n\le X}r'_k(n)^2\le2XL^{2k}(1+\Delta_k+c\rho^{2k-2}+\eps)$ with $c=4.0826$, and $\sum_{n\le X}r'_k(n)\sim XL^k$; since $r'_k$ is supported on odd $n$, Cauchy--Schwarz gives the stated bound. For $c=3.25$ run the same circle method with arcs of level $P\in[X^{4/9-2\eta},X^{4/9-\eta}]$: on the major arcs Pintz's explicit formula, keeping the zeros near $1$ of conductor at most $P$ (their significant corrections fall into divisibility classes $r_i\mid bh$ of negligible weight, by Pintz--Ruzsa~II, Corollary~1 and Lemma~1, and Romanoff's convergence), gives the singular-series term $A_k$, and the diagonal satisfies $R_{\mathfrak M}(0)\ge(1-o(1))X\log P$; on the minor arcs $|S|\ll X^{4/5}\log^4X$, the set $\{|G|>\rho L\}$ has measure $O(X^{-3/5}L^{-97})$, and elsewhere $|G/L|^{2k}\le\rho^{2k-2}|G/L|^2$. The one-power seed, total (by Parseval and the uniform pair sieve with constant $3.3907$) minus the major-arc part, is at most $\frac12(3.3907-1)A_1+\frac5{18}\log2<3.25$ in units of $2X$, with $A_1=2C_0R_0<2\cdot1.2784430$ ($R_0<1.93656$, Platt--Trudgian).
+\end{proof}
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & cap on $\Delta_k$ & odd, $c=3.25$ & all integers, $c=3.25$ & odd, $c=4.0826$\\
+\midrule
+2 & 0.0554900000000 & 67.540270\% & --- & 72.218968\%\\
+3 & 0.0135980000000 & 56.056332\% & 61.798301\% & 61.523021\%\\
+4 & 0.0039920000000 & 44.147773\% & 50.102053\% & 49.797042\%\\
+5 & 0.0019262900000$^\dagger$ & 32.976041\% & 38.561907\% & 38.178265\%\\
+6 & 0.0004443530000$^\dagger$ & 23.420826\% & 28.198434\% & 27.749592\%\\
+7 & 0.0001184860000$^\dagger$ & 15.996443\% & 19.708635\% & 19.301447\%\\
+8 & 0.0000381213000$^\dagger$ & 10.604846\% & 13.300644\% & 12.968555\%\\
+9 & 0.0000133521000$^\dagger$ & 6.882643\% & 8.743744\% & 8.495779\%\\
+10 & 0.0000054676982$^\dagger$ & 4.402890\% & 5.642767\% & 5.469028\%\\
+11 & 0.0000025937600$^\dagger$ & 2.789893\% & 3.596392\% & 3.479688\%\\
+12 & 0.0000013982800$^\dagger$ & 1.756984\% & 2.273439\% & 2.197173\%\\
+13 & 0.0000008379650$^\dagger$ & 1.102166\% & 1.429575\% & 1.380605\%\\
+14 & 0.0000005475300$^\dagger$ & 0.689687\% & 0.895926\% & 0.864832\%\\
+15 & 0.0000003813550$^\dagger$ & 0.430905\% & 0.560296\% & 0.540690\%\\
+16 & 0.0000002813280$^\dagger$ & 0.268961\% & 0.349933\% & 0.337625\%\\
+17 & 0.0000002177230$^\dagger$ & 0.167779\% & 0.218370\% & 0.210665\%\\
+18 & 0.0000001756980$^\dagger$ & 0.104622\% & 0.136201\% & 0.131385\%\\
+19 & 0.0000001469940$^\dagger$ & 0.065225\% & 0.084924\% & 0.081918\%\\
+20 & 0.0000001632297 & 0.040663\% & 0.052944\% & 0.051070\%\\
+21 & 0.0000001461384 & 0.025348\% & 0.033005\% & 0.031835\%\\
+22 & 0.0000001337157 & 0.015802\% & 0.020575\% & 0.019845\%\\
+23 & 0.0000001245970 & 0.009852\% & 0.012827\% & 0.012372\%\\
+24 & 0.0000001178856 & 0.006144\% & 0.007998\% & 0.007714\%\\
+25 & 0.0000001129274 & 0.003833\% & 0.004988\% & 0.004811\%\\
+26 & 0.0000001091930 & 0.002392\% & 0.003113\% & 0.003002\%\\
+27 & 0.0000001063921 & 0.001495\% & 0.001944\% & 0.001875\%\\
+28 & 0.0000001043119 & 0.000936\% & 0.001215\% & 0.001172\%\\
+29 & 0.0000001027927 & 0.000587\% & 0.000761\% & 0.000735\%\\
+30 & 0.0000001017145 & 0.000370\% & 0.000478\% & 0.000462\%\\
+\bottomrule
+\end{tabular}
+\caption{Unconditional upper bounds for the failure density at budget $k$ (Theorem~\ref{thm:fixed-uncond}), rounded up. ``All integers'' uses budget $k-1$ for even $n$. $^\dagger$Caps certified in Lean ($k=5,\dots,19$); the other caps are X3's (for $k\ge20$) and Khalfalah--Pintz's ($k\le4$). The odd bounds drop below $1\%$, $0.1\%$ and $0.01\%$ at budgets $14$, $19$, $23$ (for all integers: $14$, $19$, $24$).}\label{tab:fixed-uncond}
+\end{table}
+
+In plain words: without any unproved hypothesis, at most about $4.4\%$ of odd numbers fail with $10$ powers of $2$, and fewer than $0.91\%$ of odd $n\le X$ by Theorem~\ref{thm:fixed-signeduncond} below. The previous unconditional figure in this program was about $75\%$ (not refereed).
+
+\begin{theorem}[signed bounds without GRH]\label{thm:fixed-signeduncond}
+Use the inputs of the column $c=3.25$ of Theorem~\ref{thm:fixed-uncond}, together with Li--Liu's Proposition~5.2 \cite{liliu2026} and the large-value bound of Pintz--Ruzsa~I \cite{pintzruzsa2003}. Then, with no hypothesis,
+\[
+\limsup_{X\to\infty}\frac{\#\{n\le X\text{ odd}: n\text{ is not a prime plus at most }10\text{ powers of }2\}}{X/2}\le0.9032\%,
+\]
+improving $4.4029\%$; a three-term polynomial already gives $0.9916\%$. Under GRH the same method gives $0.1656\%$ for this prefix density and $0.1954\%$ for odd $n\in(X,2X]$, improving Theorem~\ref{thm:fixed-signed}. The first budgets $k$ at which the method certifies bounds strictly below $1\%$, $0.1\%$ and $0.01\%$ are:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+setting & odd $n$ & all $n$\\
+\midrule
+no hypothesis, prefix & $10,14,19$ & $11,15,19$\\
+GRH, prefix & $8,11,14$ & $9,12,15$\\
+GRH, dyadic window & $9,11,15$ & $9,12,15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These budgets are the first certified among the listed polynomials, not the least possible.
+\end{theorem}
+\status{\LEAN}{Lean modulo the named inputs listed (\textdagger). Named-input audit (referee, 15 December): Vaughan, Pintz--Ruzsa~I Corollaries~1 and~2, Li--Liu and Johnston--Trudgian are verbatim or weaker, and the Khalfalah--Pintz caps are their Theorem~2 values as quoted in Johnston--Trudgian \S3 (primary source not re-checked); the major-arc inputs and seed are paper-internal (Proposition~\ref{prop:fixed-major}); $A_1$ corrected. Without GRH: \nolinkurl{Erdos10.Explicit.Signed.signed_k10_uncond_09032_cert} ($0.9032\%$, odd prefix), with named inputs the major-arc input of Proposition~\ref{prop:fixed-major} at degrees $2,3,4,7,9,10$ and its seed, Vaughan's minor-arc bound, Pintz--Ruzsa~I \S7 Corollary~2 (printed statement, audited as faithful; the weaker large-values input is derived from it in Lean, \nolinkurl{E6.SignedPRTransferCor2}), Li--Liu's Proposition~5.2, Johnston--Trudgian's Proposition~2, the cap $A_1\le2.5569$ (from the published $C_0$, $R_0$ bounds; corrected 15 December), and the Khalfalah--Pintz caps on $\Delta_2,\Delta_3,\Delta_4$. Under GRH: \nolinkurl{signed_k10_grh_prefix_01656_cert} ($0.1656\%$) and \nolinkurl{signed_k10_grh_window_01954_cert} ($0.1954\%$), with GRH derived from its Lean proof (\nolinkurl{signedAdditiveGRH_grhLean}) and no circle-method, prime-number-theorem, major- or minor-arc inputs; named inputs Li--Liu's Proposition~5.2, Pintz--Ruzsa~I Corollary~1 (printed statement, audited as faithful), Johnston--Trudgian's Proposition~2 for the prefix or the interval form of Selberg's upper sieve for prime pairs (\cite[Theorem~3.11]{halberstamrichert1974}, $N<n\le N+Y$) for the window, the cap $A_1\le2.5569$ (from the published $C_0$, $R_0$ bounds; corrected 15 December), and the Khalfalah--Pintz caps on $\Delta_2,\Delta_4$. All three use the caps on $\Delta_7,\Delta_9,\Delta_{10}$ certified in Lean and so inherit exactly $27$ \nolinkurl{native_decide} checks (\textdagger); the Gram, Bernstein, region and repeat-block proofs use standard axioms only. Built on the Lean GRH proof at commit \texttt{72fead1}. GRH is not a hypothesis: it is supplied by the Lean proof of GRH (\texttt{grh-lean}); its statement is checked to be genuine GRH for Dirichlet $L$-functions via Mathlib's \nolinkurl{LFunction}; we have not audited that proof.}
+\status{\REF}{Refereed (two independent referees, SOUND): R5 and R1, 15 December 2026, both of whom reran the certificate ($0.9031422\%$ and $0.9031343\%$). Caveats: the result rests on Li--Liu \cite{liliu2026}, a preprint, and on the shifted-prime form of \cite[Proposition 2]{johnstontrudgian2026}, a one-paragraph variant there of Lichtman's argument \cite{lichtman2023} (a remark in a preprint), of which only the even-$h$ case is used; without it the one-power seed $3.25$ rises to about $4.03$. The unconditional bound is a prefix density and does not transfer to dyadic windows. One length $L$ must be fixed throughout, consistently with the major-arc input of Theorem~\ref{thm:fixed-uncond}.}
+
+\begin{proof}[Proof sketch]
+Full details, the witness coefficients and the exact checker are in the repository notes (\nolinkurl{notes/signed-unconditional-0.9032.md}). Let $P(z)=\sum_{j=2}^ka_jz^j$ be real with $P(1)=1$, and $F(n)=\sum_ja_jR_j(n)$, with $R_j$ as in Theorem~\ref{thm:fixed-signed}. Then $F$ vanishes on every failure, its first moment is $X(1+o(1))$, and $\sum_n|F(n)|^2=\int_0^1|S|^2|P(z)|^2$; if this is at most $2X(1+D+o(1))$, the odd failure density is at most $D/(1+D)$.
+
+\emph{Major arcs, with no new exceptional-zero estimate.} For fixed $Q,T$, on the cores $|\beta|\le T/X$ around $a/q$ with $q\le Q$, the prime number theorem for the fixed modulus $q$ gives $S(a/q+t/X)/X\to(\mu(q)/\varphi(q))\int_Je(tu)\,du$, and $z(a/q+t/X)\to\phi_q(a)$, the periodic doubling average. The pure major moments are at most $2(1+\Delta_j)$ by the inputs of Theorem~\ref{thm:fixed-uncond}, and the pure cores exhaust them; by positivity the remaining major mass of each pure monomial tends to $0$, and by Cauchy--Schwarz so does the signed tail. So the signed major integral tends to $2(1+\Delta(P))X$ with $\Delta(P)=\sum_{q>1\text{ odd squarefree}}\varphi(q)^{-2}\sum_{(a,q)=1}|P(\phi_q(a))|^2$. This is bounded by $T(P)=a^{\top}Ga+\big(\sum_j|a_j|\sqrt{B_j-H_j}\big)^2$, with $G$ the exact Gram matrix over odd squarefree $1<q\le129$, $H_j=G_{jj}$, and $B_j$ the caps on $\Delta_j$.
+
+\emph{Minor arcs.} Outside sets that contribute $o(X)$, $z$ lies in $\Omega=\mathcal D_{0.8413}\cap\{|z|\le0.789401\}$: Li--Liu's region at $\lambda=0.8413$ (exceptional exponent above $0.6001$ bits per digit) and the Pintz--Ruzsa radius, with Vaughan's bound $\sup_{\rm minor}|S|\ll X^{4/5}\log^4X$. A disk alone gives no gain, since $\sup_{|z|\le R}|P(z)/z|\ge R^{k-1}$. With $M=\sup_\Omega|P(z)/z|^2$, the minor contribution is at most $2X(3.25M+o(1))$. An exact certificate (Bernstein coefficient bounds on the two boundary pieces of $\Omega$) gives, at $k=10$, $M\le0.0024758401270$ and $T(P)\le0.0010672513246$, so $D/(1+D)\le0.9031422\%$. Under GRH the region is $\mathcal D_{0.78}\cap\{|z|\le0.716345\}$, with seeds $3.287421$ (prefix) and $4.07$ (window). For larger budgets, repeated blocks $z^8(2z-1)$ give minor factors decaying like $0.585^k$ without GRH and $0.465^k$ under GRH.
+\end{proof}
+
+\begin{proposition}[unconditional major arcs]\label{prop:fixed-major}
+Fix $\eps_0\in(0,1)$ and $\theta=\frac49-\frac1{1000}$, let $\mathfrak M$ be the major arcs of level $X^\theta$ used for the column $c=3.25$ of Theorem~\ref{thm:fixed-uncond}, $S$ the prime sum over $(X^{1-\eps_0},X]$ weighted by $\log p$, and $G(\alpha)=\sum_{a=1}^{L}e(2^a\alpha)$ with $L=\lfloor\log_2X\rfloor$. For every fixed $k\ge2$,
+\[
+\int_{\mathfrak M}|S(\alpha)|^2|G(\alpha)|^{2k}\,d\alpha\le\big(2(1+\Delta_k)+o(1)\big)XL^{2k}.
+\]
+Theorem~\ref{thm:fixed-signeduncond} uses $k\in\{2,3,4,7,9,10\}$.
+\end{proposition}
+\status{\REF}{Named-input audit (referee, 15 December 2026): paper-internal, with the same status at every fixed $k\ge2$ as at $k=10$ in Theorem~\ref{thm:fixed-uncond}. In Lean it is the named input \nolinkurl{MajorArcInput} (with its seed \nolinkurl{MajorArcSeedInput}).}
+\begin{proof}[Proof sketch]
+As in Pintz--Ruzsa~II, Lemma~9 \cite{pintzruzsa2020}, whose proof holds for every fixed $k$ (see also \cite[Lemma~2]{johnstontrudgian2026}): Pintz's explicit formula \cite{pintz2023} on the major arcs, with the zeros near $1$ controlled by Pintz--Ruzsa~II, Corollary~1 and Lemma~1, and Romanoff's convergence; the diagonal by Pintz--Ruzsa~I, Lemma~12 \cite{pintzruzsa2003}; the constant $2(1+\Delta_k)$ is the singular-series average, identified as in the proof of Theorem~\ref{thm:fixed-X3}.
+\end{proof}
+
+\begin{proposition}[one budget gives all]\label{prop:fixed-onek}
+Assume GRH for Dirichlet $L$-functions. If $\mathcal B_{k_0}(X)-A_{k_0}\to0$ for one $k_0\ge2$, then $\mathcal B_k(X)-A_k\to0$ for every $k\ge2$.
+\end{proposition}
+\status{\REF}{Independent referee verdict SOUND (phase-5 referee, 14 December 2026; X3).}
+\begin{proof}
+With $\nu_X=X^{-1}|P|^2|U/L|^2\,1_{\mathfrak m}\,d\alpha$, of total mass bounded by $3A_1+\frac23\log2$, one has $\mathcal B_k-A_k=\int|U/L|^{2k-2}\,d\nu_X+o(1)$. Larger $k$ follow by monotonicity, and $2\le j<k_0$ by H\"older: $\int|U/L|^{2j-2}d\nu_X\le(\int|U/L|^{2k_0-2}d\nu_X)^{(j-1)/(k_0-1)}\nu_X(\mathfrak m)^{1-(j-1)/(k_0-1)}$.
+\end{proof}
+
+\begin{proposition}[level-set rates]\label{prop:fixed-rates}
+Let $I(\lambda)$ be the large-deviation rate, in bits per digit, of the set where $|U|\ge\lambda L$: its measure is $2^{-I(\lambda)L+o(L)}$. Then $I(\lambda)=0.2601,\,0.3615,\,0.4791,\,0.5047,\,0.6155$ at $\lambda=0.5,\,0.6,\,0.7,\,0.72,\,0.8$, and $I$ crosses $\frac12$ at $\lambda_{1/2}=0.71634$. Consequently, under GRH for Dirichlet $L$-functions and with $T=S-S_Q^{\rm loc}$ as in Proposition~\ref{prop:fixed-grh}(i), $\mu_T(\{|U|\ge\lambda L\})\le X^{1-\delta}$ whenever $\lambda\ge\lambda_{1/2}+\delta$ and $\delta>0$ is small. The rate from Lemma~\ref{lem:fixed-level}, $1/(4\pi^2\ln2)\approx0.0365$, never reaches $\frac12$.
+\end{proposition}
+\status{\LEAN}{Certified one-sided bounds within $0.005$ of the stated values in Lean (\nolinkurl{native_decide}); the four-digit values Checked; Consequently-clause for $\lambda\ge0.73$ in Lean with GRH from the Lean proof of GRH. In detail: $\mathrm{meas}\{|U_L|\ge\lambda L\}\le C2^{-JL}$ with $J$ the stated value minus $0.005$ at $\lambda=0.5,0.6,0.7,0.72,0.8$ and at $0.73$, from $196$ phase-box transfer-operator certificates; the consequence for every $\lambda\ge0.73$ is \nolinkurl{E5.prop_8_10_consequently_grhLean}, with no hypotheses: a concrete Dirichlet-selected residual $T=S-(\mu/\varphi)v$ at $X=2^L$, with the GRH sup bound supplied by \nolinkurl{prop_fixed_grh_i_grhLean} (Proposition~\ref{prop:fixed-grh}(i)); axioms standard plus the inherited certificate \nolinkurl{E5.boxes073_ok} (\textdagger).}
+\status{\REF}{Independent referee verdict SOUND (G2 milestone 3, 13 December 2026): rates recomputed with an independent Fourier--Bessel form of the transfer operator (truncation $|k|\le60$, $73$ phases), validated against brute force at $L=15$--$17$; the value at $\lambda=0.5$ corrected from $0.253$ to $0.2601$ (the conservative direction). GRH for Dirichlet $L$-functions (Alp\"oge 2026 \cite{alpoge2026}; verification \cite{sutherland2026}).}
+\begin{proof}
+The rates are the Legendre transforms $I(\lambda)=\sup_t(t\lambda-P_\varphi(t))$ minimized over phases $\varphi$, where $P_\varphi(t)$ is the log spectral radius of the transfer operator of $\exp(t\Re(e^{-i\varphi}U))$ over binary digits (the minimizing phase is $\varphi=0$); a Chernoff bound on a finite phase net with continuity gives the measure bound. Under GRH $\sup|T|\ll X^{3/4}\log^2X$, so $\mu_T\le\mathrm{meas}\cdot X^{3/2}\log^4X$, which is at most $X^{1-\delta'}$ once $I(\lambda)>\frac12+\delta'$; near $\lambda_{1/2}$ the slope of $I$ is about $1.28$ and $I$ is convex.
+\end{proof}
+
+
+So the missing input for a density statement is neither a statement about zeros (Corollary~\ref{cor:barriers-zeros-yes}) nor a pointwise exponential-sum bound of GRH strength, but square-root cancellation, up to $\exp(o((\log X)^{1-1/k}))$, of the prime exponential sum on the binary-structured frequencies $|U(\alpha)|\ge(\log X)^{-1/(2k)}L$; by duality this is a Hardy--Littlewood average of prime pairs weighted by the kernel $\widehat{1_{\mathcal H(\eta)}}$ on binary-structured shifts.
+
+\subsection{Local densities: a variance identity}
+
+Let $\mathcal Q$ be a finite set of odd primes, $P=\prod_{q\in\mathcal Q}q$, $V=\prod_{q\in\mathcal Q}(1-1/q)$, and for $K\ge1$ let $a\in\hat\Z^K$ be Haar-distributed and $D(r)=V^{-1}\Pr_a[(r-s(a),P)=1]$ for $r\in\Z/P\Z$ (for $\mathcal Q=\{3\le q\le z\}$ this is $D_z$ of Theorem~\ref{thm:fixed-local}). For odd squarefree $e$ let $T_e=\ord_e(2)$, $\varphi_e(\xi)=T_e^{-1}\sum_{j<T_e}e(\xi2^j/e)$, $c_e=\prod_{q\mid e}(q-1)^{-2}$ and $w(e)=\prod_{q\mid e}(q-2)^{-1}$.
+
+\begin{theorem}[exact variance identity]\label{thm:fixed-variance}
+For $r$ uniform modulo $P$, $\Ex D=1$ and
+\[
+\Ex D^2-1=\sum_{e\mid P,\ e>1}c_e\sum_{\substack{\xi\bmod e\\\operatorname{supp}\xi=e}}|\varphi_e(\xi)|^{2K},
+\]
+every term being nonnegative. Moreover the $e$-term is at most $w(e)\eta_e^{2K-2}/T_e$ with $\eta_e=\max_{\operatorname{supp}\xi=e}|\varphi_e(\xi)|\le1$, and $\sum_{e\text{ odd squarefree}}w(e)/T_e<\infty$.
+\end{theorem}
+\status{\LEAN}{Complete, kernel-checked (E6; standard axioms, no \nolinkurl{sorry}): the identity, \nolinkurl{Erdos10.Variance.thm_fixed_variance}, for any period $T>0$ of $2$ modulo $P$ with exponents uniform on $(\Z/T\Z)^K$; the ``moreover'' bound on the $e$-term, via Parseval; and the summability $\sum_ew(e)/T_e<\infty$, proved elementarily. No discrepancy with the text was found.}
+\status{\REF}{Independent referee verdict SOUND (G2's density note, 13 December 2026), with brute-force checks of the identity on small prime sets (e.g.\ $\{3,5,7,13\}$, $K=3$: both sides $0.011782722345$).}
+\begin{proof}
+For fixed $a$, $r-s(a)$ is uniform modulo $P$, so $\Ex D=1$. Next $\Ex D^2=V^{-2}\Ex_{a,a'}\prod_q(1-\nu_q/q)$ with $\nu_q=1$ if $q\mid s-s'$ and $2$ otherwise, which is $\Ex_{a,a'}\prod_q(1+h_q(s-s'))$ with $h_q(x)=-(q-1)^{-2}+q(q-1)^{-2}1_{q\mid x}$. Each $h_q$ has mean $0$ and Fourier coefficient $(q-1)^{-2}$ at every $\xi\ne0$, so by the Chinese remainder theorem $\prod_{q\mid e}h_q(x)=c_e\sum_{\operatorname{supp}\xi=e}e(\xi x/e)$, and $\Ex_{a,a'}e(\xi(s-s')/e)=|\varphi_e(\xi)|^{2K}$. For the bound, Parseval gives $\sum_\xi|\varphi_e(\xi)|^2=e/T_e$, and $c_ee=\prod q/(q-1)^2\le w(e)$. Finally every $e$ with $T_e=l$ divides $2^l-1$, so $\sum_{T_e\le x}w(e)\le\prod_{q\mid\prod_{l\le x}(2^l-1)}(1+\frac1{q-2})\ll\log x$ (at most $x^2$ prime factors), and partial summation gives convergence (Romanoff's argument).
+\end{proof}
+
+\begin{corollary}[the covering measure tends to zero]\label{cor:fixed-cantelli}
+Let $\Delta_K=\sum_{e>1}c_e\sum_{\operatorname{supp}\xi=e}|\varphi_e(\xi)|^{2K}$, summed over all odd squarefree $e$. Then $\mathrm{Var}\,D^{(K)}_\infty=\Delta_K<\infty$, $\Delta_K$ decreases to $0$ as $K\to\infty$, and
+\[
+\Pr\big(D^{(K)}_\infty=0\big)\le\frac{\Delta_K}{1+\Delta_K};\qquad\text{in particular}\quad\pi_{\rm cov}(K)\le\frac{\Delta_K}{1+\Delta_K}.
+\]
+Under Hypothesis~\ref{hyp:fixed-uhl} the upper density of odd $n$ that are not $p+(\text{at most }K\text{ powers})$ is at most $\Delta_K/(1+\Delta_K)$, which tends to $0$ as $K\to\infty$.
+\end{corollary}
+\status{\LEAN}{Fully kernel-checked (E6, E7): $\Delta_K<\infty$, $\Delta_K\downarrow0$, the finite-level Cantelli bound and $\pi_{\rm cov}(K)\le\Delta_K/(1+\Delta_K)$; and, with no named inputs, the clauses on $D_\infty$ ($\Ex D_\infty=1$, $\mathrm{Var}\,D_\infty=\Delta_K$, $\Pr(D_\infty=0)\le\Delta_K/(1+\Delta_K)$), \nolinkurl{E7.FL2.cantelli_densityLimit}.}
+\status{\REF}{Independent referee verdict SOUND (G2's density note). Only lower bounds on $\Delta_K$ are known, so this gives no explicit covering bound yet.}
+\status{\COND}{The last sentence: refereed implication from Hypothesis~\ref{hyp:fixed-uhl} via Theorem~\ref{thm:fixed-local}(b).}
+\begin{proof}
+$D_z$ is an $L^2$-bounded martingale (Theorem~\ref{thm:fixed-local}), with $\Ex D_z^2\le1+\Delta_K$ by Theorem~\ref{thm:fixed-variance}, so $\mathrm{Var}\,D_\infty=\lim\mathrm{Var}\,D_z=\Delta_K$. Each term decreases in $K$ and tends to $0$, since $|\varphi_e(\xi)|=1$ would force $\xi\equiv2\xi\pmod e$; the $K=1$ terms are summable by Theorem~\ref{thm:fixed-variance}. Since $D_\infty\ge0$ and $\Ex D_\infty=1$, Cantelli's inequality gives $\Pr(D_\infty=0)\le\Pr(D_\infty-1\le-1)\le\Delta_K/(1+\Delta_K)$.
+\end{proof}
+
+\begin{corollary}[actual integers, unconditionally]\label{cor:fixed-actual}
+Let $n\in[X,2X]$, $H=\lfloor\log_2(X/(4K))\rfloor$, $a$ uniform in $[0,H)^K$, $\mathcal Q$ the odd primes up to $(\log X)^3$, and $D_X(n)=V^{-1}\Pr_a[(n-s(a),P)=1]$. Then
+\[
+\#\{n\in[X,2X]:D_X(n)<\tfrac12\}\le(4\Delta_K+o(1))X.
+\]
+For $K\ge K_4$ (the budget of Lemma~\ref{lem:atom} with $A=4$), the same $n$ keep at least $V/4$ of their family of shifts free of every odd prime of order at most $\lceil\log_2n\rceil$. In plain words: for every $\eps>0$ there is a fixed $K(\eps)$ such that all but $\eps X$ of the $n\le X$ have a family of $K$-power shifts that keeps half its expected share of members with no small prime factor.
+\end{corollary}
+\status{\LEAN}{First sentence: Lean (E6), modulo the fundamental lemma of sieve theory, \nolinkurl{Erdos10.Actual.cor_fixed_actual}; the box-law variance identity (for any exponent box) and the Parseval, $\psi$--$\varphi$ and Chebyshev steps are kernel-checked. Second sentence: Lean modulo the intermediate claim that the primes $q>(\log X)^3$ of order at most $\lceil\log_2n\rceil$ cost $o(V)H^K$; the reduction of that claim to Lemma~\ref{lem:atom} is not yet formalized.}
+\status{\REF}{Independent referee verdict SOUND (G2's density note): unconditional for the primes up to $(\log X)^3$ (only the fundamental lemma of sieve theory); the extension uses the refereed subgroup atom lemma (Lemma~\ref{lem:atom}) and no RH, GRH or Hardy--Littlewood input, with the referee's wording ($L'=\lceil\log_2n\rceil$, odd primes).}
+\begin{proof}
+The fundamental lemma with $z=(\log X)^3$ and level $X^{1/2}$ (dimension $1$ for the first moment, at most $2$ for the second) shows that both moments of $D_X$ over $n$ equal the uniform moments modulo $P$ up to a factor $1+o(1)$, uniformly in $s,s'$. The box law changes $\varphi_e$ by at most $2T_e/H$, so each term is at most $w(e)(1/T_e+1/H)$, and $\sum_{e\mid P}w(e)/H=o(1)$; dominated convergence gives $\limsup\mathrm{Var}_n D_X\le\Delta_K$, and Chebyshev's inequality the count. For the extension, conditioning on survival at the primes up to $(\log X)^3$ multiplies densities by at most $2/V\asymp\log L$, and the atom lemma with $A>4$ makes the primes $q>(\log X)^3$ of order at most $\lceil\log_2n\rceil$ cost $o(V)$ for every $n$, uniformly.
+\end{proof}
+
+Fix $Y\ge8$, let $M=\mathrm{lcm}(1,\dots,Y)$, call an odd prime $q$ a \emph{head} prime if $\ord_q(2)\mid M$ and a \emph{tail} prime otherwise (so tail primes exceed $Y$), and for squarefree tail $e$ let $t_e=\mathrm{lcm}_{q\mid e}\ord_q(2^M)$ and $S(Y)=\sum_{e>1\text{ tail}}w(e)/t_e$.
+
+\begin{theorem}[the Romanoff sum with a head tends to zero]\label{thm:fixed-SY}
+$S(Y)\ll(\log Y)^7/Y$; in particular $S(Y)\to0$.
+\end{theorem}
+\status{\LEAN}{Lean, modulo Mertens' second theorem (the $\log p/p$ form, \nolinkurl{MertensLogPrime}): \nolinkurl{Erdos10.E1.fixed_SY} in \nolinkurl{lean/E1/E1/DivisorMoment.lean}, including the multi-prime part; Mertens' reciprocal estimate is proved in Lean from Mathlib (\nolinkurl{Erdos10.mertensReciprocal_proof}). Standard axioms only.}
+\status{\REF}{Independent referee verdict SOUND (G2 phase 4, 14 December 2026), all constants for $Y\ge8$ checked; unconditional and elementary.}
+\status{\CHECKED}{Numerically $Y\cdot S(Y)\in[0.49,0.86]$ for $10\le Y\le100$ (e.g.\ $S(10)=0.04953$, $S(20)=0.03027$, $S(100)=0.00711$), from three independent programs (G2's; G3's, with primes to $2\cdot10^8$; the referee's, with primes to $10^8$).}
+\begin{proof}
+\emph{Dyadic grouping (Erd\H{o}s's argument for Romanoff's theorem).} With $A_Y(\tau)=\sum_{q\text{ tail},\ t_q<\tau}w(q)$, every $e>1$ has $t_e\ge2$ and $t_q\mid t_e$ for $q\mid e$, so $S(Y)\le\sum_{k\ge1}2^{-k}(e^{A_Y(2^{k+1})}-1)$. Write $\ord_q(2)=sg$ with $s=t_q\ge2$, $g=\gcd(\ord_q(2),M)$ and $\gcd(s,M/g)=1$; use $w(q)\le3/q$ and $\sum_{\ord_q(2)=d}1/q\le(1+\log d)/d$. \emph{(i) $\tau\le Y$.} The least prime $\ell$ of $s$ is at most $Y$, and $\gcd(s,M/g)=1$ forces $\ell^{v_\ell(M)}\mid g$ with $\ell^{v_\ell(M)}>Y/\ell$; this gives $A_Y(\tau)\ll\tau(\log Y)^3/Y$. \emph{(ii) $2\le\tau\le e^Y$.} Split at $X=\tau Y^{4\log Y}$: primes of order at most $X$ divide $\prod_{d\le X}(2^d-1)$ and exceed $Y$, so their reciprocal sum is $\le\log(\log X/\log Y)+O(1)$ (count the prime factors above $Y$ and apply Mertens); primes of larger order have $g>Y^{4\log Y}$, and Rankin's trick with $\sum_{g\mid M}g^{\sigma-1}(a+\log g)\ll(a+\log Y)\log Y$, $\sigma=1/\log Y$, makes them $\ll Y^{-1}$. So $e^{A_Y(\tau)}\ll(\log\tau/\log Y+\log Y)^3$. \emph{(iii) $\tau>e^Y$.} Every such tail prime divides $\prod_{s<\tau}(2^{sM}-1)$, so $e^{A_Y(\tau)}\ll(\log\tau)^3$. Inserting: the $k$ with $2^{k+1}\le Y/(\log Y)^4$ contribute $\ll(\log Y)^4/Y$, the $O(\log\log Y)$ values up to $Y$ contribute $\ll(\log Y)^7/Y$ by (ii) (a geometric sum), those up to $e^Y$ contribute $\ll(\log Y)^3/Y$, and the rest $\ll Y^3e^{-Y}$.
+\end{proof}
+
+\begin{theorem}[infinite local obstructions reduce to finite coverings]\label{thm:fixed-romanoff}
+For every $k\ge1$, $\Pr(D^{(k)}_\infty=0)=\pi_{\rm cov}(k)$. In particular $D^{(k)}_\infty>0$ almost surely for every $k\ge K_{\rm univ}$.
+\end{theorem}
+\status{\LEAN}{Lean (E1), modulo Mertens' second theorem ($\log p/p$ form; Mertens' reciprocal estimate is proved in Lean from Mathlib (\nolinkurl{Erdos10.mertensReciprocal_proof})): the main identity \nolinkurl{fixed_romanoff}, including the almost-sure convergence on the concrete product law. Standard axioms only.}
+\status{\REF}{Independent referee verdict SOUND (G2 phase 4), with brute-force checks of the per-class step (including a tail that contains a genuine covering system); unconditional. The last sentence uses Theorem~\ref{thm:cong-uniform}, for which $\pi_{\rm cov}(k)=0$ when $k\ge K_{\rm univ}$.}
+\begin{proof}
+$\ge$: Theorem~\ref{thm:fixed-local}(c). $\le$: fix $Y$; the head primes are the finitely many prime factors of $2^M-1$. For each residue class $r_0$ modulo the head primes, $D_z$ factors exactly as the head density times a tail density $D_{{\rm tail},z}$ computed under the law $\mu_{r_0}$ of the exponents conditioned on surviving the head (which depends only on the exponents modulo $M$). For every $r_0$, $\Ex D_{{\rm tail},z}=1$ (the tail residues are independent of $r_0$ by the Chinese remainder theorem, whatever $\mu_{r_0}$ is), $D_{{\rm tail},z}$ is a martingale in $z$, and its variance is $\sum_ec_e\sum_{\operatorname{supp}\xi=e}|\psi_e(\xi)|^2$ with $\psi_e(\xi)=\Ex_{\mu}e(\xi s(a)/e)$, nonnegative because $\mu\otimes\mu$ is symmetric. Given the exponents modulo $M$, each $2^{a_i}\bmod e$ is uniform on a coset of $\langle2^M\rangle$ of size $t_e$, so Jensen and Parseval give $\sum_{\operatorname{supp}\xi=e}|\psi_e|^2\le e/t_e$ and the variance is at most $S(Y)$, uniformly in $z$. By Cantelli's inequality in each non-covered head class, $\Pr(D_\infty=0)\le\Pr(\text{head covered})+S(Y)/(1+S(Y))\le\pi_{\rm cov}(k)+S(Y)$. Let $Y\to\infty$ (Theorem~\ref{thm:fixed-SY}).
+\end{proof}
+
+\begin{theorem}[actual integers: local obstructions only on a set of density $\pi_{\rm cov}$]\label{thm:fixed-actualcov}
+Fix $k\ge1$ and $\eps>0$, let $z=(\log X)^3$, $H=\lfloor\log_2(X/(4k))\rfloor$ and $D_X(n)$ as in Corollary~\ref{cor:fixed-actual}. With $Y=Y(\eps)$ such that $4S(Y)\le\eps/2$ and the constant $c(k,\eps)=\frac12(2M_Y)^{-k}$, for all $X$ large enough that $H\ge2M_Y$,
+\[
+\#\{n\in[X,2X]:D_X(n)<c(k,\eps)\}\le(\pi_{\rm cov}(k)+\eps)X.
+\]
+Moreover, for $k\ge K_5$ (the budget of Lemma~\ref{lem:atom} with $A=5$), outside $(\pi_{\rm cov}(k)+\eps)X$ values of $n\in[X,2X]$, at least $\frac c2V_zH^k$ tuples $a$ have $n-s(a)$ coprime to every prime up to $(\log X)^3$ and to every odd prime of order at most $\lceil\log_2n\rceil$.
+\end{theorem}
+\status{\LEAN}{First part: Lean (E1), \nolinkurl{Erdos10.E1.fixed_actualcov_part1}, on the actual exponent box and the closed integer interval, at the fixed threshold $\frac12(2M_Y)^{-k}$, modulo the one- and two-shift fundamental-sieve input and Mertens' second theorem; the empirical moment transfer is proved, not assumed, and the head-box constant is \nolinkurl{box_head_class_fraction}. Standard axioms only.}
+\status{\REF}{Independent referee verdict SOUND (G2 phase 4): the first part unconditionally (Theorem~\ref{thm:fixed-SY}, Parseval and the fundamental lemma of sieve theory only), with the referee's correction of the constant and the formalization's fix making $c$ independent of $X$; the second part given Lemma~\ref{lem:atom}, in the referee's restatement for $k\ge K_5$.}
+\begin{proof}
+Split $D_X$ into a head factor, constant on the finitely many classes of $n$ modulo the head primes (equidistributed in $n$), and a tail factor. On a non-covered head class some tuple survives the head, so the head factor is at least $V_H^{-1}(1/M-1/H)^k\ge V_H^{-1}(2M)^{-k}$ once $H\ge2M$; the covered classes have density at most $\pi_{\rm cov}(k)$. Within a head class the fundamental lemma (dimension at most $2$, level $X^{1/2}$) gives the first two moments of the tail factor over $n$ up to $1+o(1)$, and the box law changes the coset law only through atoms of size at most $1/t_e+1/L_b\le1/t_e+2M/H$, since a fixed residue class $b\bmod M$ has $L_b\ge\lfloor H/M\rfloor$ lifts (Lean-found; fixed: the earlier text had $1/t_e+M/H$). So the variance is at most $S(Y)+O(M\log z/H)=S(Y)+o(1)$ for sufficiently large $X$ (in particular $H\ge2M$). Chebyshev's inequality bounds the number of $n$ with tail factor below $\frac12$ by $4(S(Y)+o(1))X\le\eps X$. For the second part, conditioning on survival has density at most $1/(cV_z)\asymp\log\log X$ relative to the box law, and Lemma~\ref{lem:atom} with $A=5$ makes the primes above $(\log X)^3$ of order at most $\lceil\log_2n\rceil$ cost $o(1)$ of the survivors, as in Corollary~\ref{cor:fixed-actual}.
+\end{proof}
+
+\begin{theorem}[the density at a fixed budget, conditionally]\label{thm:fixed-density}
+Assume Hypothesis~\ref{hyp:fixed-uhl}. For every $k\ge2$ the density of odd $n$ that are not $p+(\text{at most }k\text{ powers of }2)$ exists and equals $\pi_{\rm cov}(k)$. Hence almost every odd integer is a prime plus at most $K_{\rm univ}$ powers of two, and almost every integer a prime plus at most $K_{\rm univ}+1$.
+\end{theorem}
+\status{\LEAN}{Lean (E1 with E7), \nolinkurl{Erdos10.E1.fixed_density_all_primes}, including the dyadic-to-prefix and prime-$2$ steps, modulo only Hypothesis~\ref{hyp:fixed-uhl} and the prime number theorem in progressions to a fixed modulus (Theorem~\ref{thm:fixed-local} and Mertens' second theorem are proved in Lean); the density-one and parity corollaries also take Theorem~\ref{thm:cong-uniform} as a named input. Standard axioms only.}
+\status{\COND}{Refereed implication (G2 phase 4) from Hypothesis~\ref{hyp:fixed-uhl}, via Theorem~\ref{thm:fixed-local}.}
+\begin{proof}
+By Theorem~\ref{thm:fixed-local}(a) the lower density is at least $\pi_{\rm cov}(k)$ unconditionally, and by Theorem~\ref{thm:fixed-local}(b) and Theorem~\ref{thm:fixed-romanoff} the upper density is at most $\Pr(D_\infty=0)=\pi_{\rm cov}(k)$. For $k\ge K_{\rm univ}$, $\pi_{\rm cov}(k)=0$ by Theorem~\ref{thm:cong-uniform}; even $n$ reduce to $n-1$ with one more power.
+\end{proof}
+
+In plain words: congruence-type obstructions kill a fixed share of the family $n-(\text{sum of }k\text{ powers})$ only for a density-zero set of $n$ once $k\ge K_{\rm univ}$, and infinite local obstructions add nothing beyond finite coverings; what remains for ``almost all $n$'' is the prime-detection input, Hypothesis~\ref{hyp:fixed-uhl}.
+
+\paragraph{Erd\H{o}s \#9.} In 1980 Erd\H{o}s conjectured, ``with some trepidation'', that covering systems cannot settle Problem~\#9 \cite{erdos1980,erdosproblems10}. In corrected form\footnote{Both published wordings are false as written. The wording on erdosproblems.com (``$m$ is a multiple of one of the primes in $P$'') fails for $P=\{7\}$: the sums $2^k+2^l$ modulo $7$ take exactly the values $1,\dots,6$, so no $n\equiv0\pmod7$ works. The corrected forum wording (``not a multiple of any prime of $P$'') fails when $2\in P$ and $n$ may be even: for $P=\{2,3,5,7,13,17,241\}$ and $n\equiv7629218\pmod{11184810}$, every $m=n-2^k-2^l$ is even or divisible by one of $3,5,7,13,17,241$ (Erd\H{o}s's covering class $r=7629217$ for $n-1$); this was computer-checked by the referee over all $16{,}154$ pairs for the first forty such $n$, and by us for the first five. We could not reach the scan of \cite[p.~96]{erdos1980}; Erd\H{o}s's phrasing ``the first $n$ odd primes'', as quoted, supports the corrected form.}: for every finite set $P$ of odd primes, every sufficiently large integer $N$ can be written $N=m+2^k+2^l$ with $k,l\ge0$, $2^k+2^l<N$ and $m$ divisible by no prime of $P$. This conjecture is false if and only if a finite two-power covering exists (a finite set $Q$ of odd primes and a class $r\bmod\prod Q$ with $\gcd(r-2^k-2^l,\prod Q)>1$ for all $k,l\ge0$), that is, if and only if $\pi_{\rm cov}(2)>0$.
+
+\begin{corollary}[Erd\H{o}s \#9 and the 1980 covering conjecture]\label{cor:fixed-erdos9}
+Let $A$ be the set of odd $n\ge1$ that are not of the form $p+2^k+2^l$ ($p$ prime, $k,l\ge0$).
+\begin{enumerate}[label=(\roman*),itemsep=0pt]
+\item The lower density of $A$ is at least $\frac12\pi_{\rm cov}(2)$. So if the 1980 conjecture is false, $A$ has positive lower density and Problem~\#9 has a positive answer.
+\item Assume Hypothesis~\ref{hyp:fixed-uhl} for the two-power family. Then $A$ has density exactly $\frac12\pi_{\rm cov}(2)$. Hence Problem~\#9 has a positive answer if and only if the 1980 conjecture is false, that is, if and only if a finite two-power covering exists.
+\end{enumerate}
+\end{corollary}
+\status{\REF}{Independent referee verdict SOUND with corrections (phase-5 referee, 14 December 2026); the factor $\frac12$ is because $A$ consists of odd numbers. (i) is classical. Only the ``only if'' direction of (ii) is new; it rests on Theorem~\ref{thm:fixed-romanoff}, which rules out an infinite local obstruction of positive measure without a finite covering.}
+\status{\COND}{(ii): refereed implication from Hypothesis~\ref{hyp:fixed-uhl} at $k=2$ (shifts $2^a+2^b-2^c-2^d$), which is open.}
+\begin{proof}
+$A$ differs from the set of odd $n$ that are not $p+(\text{at most two powers})$ only by $3$ and odd primes ($p+2^a=p+2^{a-1}+2^{a-1}$ for $a\ge1$), a set of density zero; and the odd integers are equidistributed modulo odd moduli, which gives the factor $\frac12$. (i) is Theorem~\ref{thm:fixed-local}(a) at $k=2$. (ii) is Theorem~\ref{thm:fixed-density} at $k=2$: every $k$-dependent step of Theorem~\ref{thm:fixed-local} holds at $k=2$ (the diagonal is $o(XN^2)$ since $N=L^2$; the singular-series tail is $\ll1/\log z$; the collision bound gives a convergent sum), and Theorem~\ref{thm:fixed-romanoff} holds for every $k\ge1$. For the equivalence: a covering $(Q,r)$ makes every $m$ divisible by a prime of $Q$ for $N\equiv r$, so the conjecture fails with $P=Q$; conversely, if it fails for $P$ at some $N>2^{2T+2}$, $T=\mathrm{lcm}_{q\in P}\ord_q(2)$, then every pair of classes modulo $T$ has representatives $k,l\in[1,2T]$ with $2^k+2^l<N$, so $N\bmod\prod P$ is a covered class; and a covered class has measure at least $1/\prod Q>0$.
+\end{proof}
+
+No two-power covering with at most four odd primes exists \cite{epad9}; exceptions of density zero were constructed by Crocker, Pan and Ding--Sun--Zhao \cite{crocker1971,pan2011,dingsunzhao2026}. Unconditionally, by Theorem~\ref{thm:fixed-actualcov} at $k=2$, all but $(\pi_{\rm cov}(2)+\eps)X$ odd $n\in[X,2X]$ have a fixed share of their pairs $(a,b)$ with $n-2^a-2^b$ free of primes up to $(\log X)^3$ (the second part of that theorem needs $k\ge K_5$ and does not apply here).
+
+\begin{lemma}[doubling orbits]\label{lem:fixed-orbit}
+For odd $N$, $T=\ord_N(2)$ and every $\xi\not\equiv0\pmod N$, some point of the orbit $\{2^j\xi/N\}$ is at distance at least $\frac14$ from $0$, and $|\frac1T\sum_{j<T}e(2^j\xi/N)|\le1-0.2928/T$.
+\end{lemma}
+\status{\LEAN}{Kernel-checked: \nolinkurl{Erdos10.E1.fixed_orbit} in \nolinkurl{lean/E1/E1/Orbit.lean}; axioms \nolinkurl{propext}, \nolinkurl{Classical.choice}, \nolinkurl{Quot.sound}.}
+\status{\REF}{Independent referee verdict SOUND (G2 phase 4); checked over all odd $N\le4000$.}
+\begin{proof}
+If every $x_j=2^j\xi/N$ had $\|x_j\|<\frac14$ then $\|x_{j+1}\|=2\|x_j\|$ and $\|x_0\|=2^T\|x_0\|$, so $x_0=0$. For any $\theta$, $x_j$ and $2x_j$ cannot both lie within $\frac18$ of $\theta$ unless $\|x_j\|<\frac14$, so one of the $T$ terms has real part at most $\cos\frac\pi4$ after rotation by $\theta$.
+\end{proof}
+
+The Lean development also proves the stronger bound $1-1/(2T)$; Theorem~\ref{thm:fixed-E} below keeps the constant $0.2928$.
+
+\begin{theorem}[an explicit bound on the obstruction measure]\label{thm:fixed-E}
+For every $k\ge10$, $\pi_{\rm cov}(k)\le\Pr(D^{(k)}_\infty=0)\le\Delta_k\le57\log k/k$.
+\end{theorem}
+\status{\REF}{Independent referee verdict SOUND (G2 phase 4), with the series re-evaluated: its value at $k=10$ is $8.00$ (so the bound is trivial there), and $\sup_{k\ge10}k\Delta_k^{\rm bound}/\log k$ is $47.1$; one elementary inequality has margin only $0.0126$ at $j=20$, with slack elsewhere. Explicit and elementary, but far from sharp: the true $\Delta_3$ is about $10^{-2}$.}
+\status{\LEAN}{The full chain, including the middle term, for every $k\ge10$: Lean (E1), modulo only the two explicit Rosser--Schoenfeld prime estimates (the upper bound for the reciprocal sum of primes and the upper bound for the $n$th prime); the endpoints are \nolinkurl{Erdos10.E1.fixed_E_endpoints}. Standard axioms only.}
+\begin{proof}
+Corollary~\ref{cor:fixed-cantelli} gives the first two inequalities. By Theorem~\ref{thm:fixed-variance} the $e$-term is at most $w(e)\eta_e^{2k-2}/T_e$, and Lemma~\ref{lem:fixed-orbit} gives $\eta_e\le1-0.2928/T_e$. Group $T_e\in[2^j,2^{j+1})$ as in Theorem~\ref{thm:fixed-SY}: $\Delta_k\le\sum_{j\ge1}2^{-j}(e^{A_1(2^{j+1})}-1)(1-0.2928/2^{j+1})^{2k-2}$ with $A_1(\tau)=\sum_{\ord_q(2)<\tau}1/(q-2)$. Every such $q$ divides $\prod_{d<\tau}(2^d-1)$, so Rosser--Schoenfeld's Mertens bounds give $A_1(\tau)\le\log\log P_\tau+1.2$ with $\log P_\tau\le2\log\tau+\log\log\tau+2$, hence $e^{A_1(2^{j+1})}\le3.4(1.4j+5)$ for $j\ge3$ ($A_1(4)=1.2$, $A_1(8)=1.576$ directly). The sum is dominated by $2^j\asymp k$.
+\end{proof}
+
+\begin{proposition}[numerical values]\label{prop:fixed-delta}
+$\Delta_3\ge0.012543$ (single primes and pairs) and $\Delta_2\ge0.0545$ (single primes, pairs and triples; single primes and pairs alone give $0.053803$).
+\end{proposition}
+\status{\CHECKED}{Two independent programs (G2's FFTs; the referee's Gaussian periods and Chinese-remainder matrix products), agreeing to all digits. These are lower bounds.}
+\status{\LEAN}{Lean (exact rational certificates, \nolinkurl{native_decide}): \nolinkurl{prop_fixed_delta} and \nolinkurl{prop_fixed_delta_E1}, against both formal definitions of $\Delta_k$. The rational sums are exact, with $244$ terms for $\Delta_3$ (margin $6\cdot10^{-8}$) and $607$ terms including triples for $\Delta_2$ (margin $2\cdot10^{-6}$); each term is evaluated by a kernel identity, and the totals match the two programs' tables. Without triples, $\Delta_2$ is only $\ge0.053803$.}
+
+\paragraph{Trace.} Theorems~\ref{thm:fixed-SY}--\ref{thm:fixed-density} and \ref{thm:fixed-E} never use the Bourgain--Chang bounds. $K_{\rm univ}$ enters only through $\pi_{\rm cov}(k)=0$ (Theorem~\ref{thm:cong-uniform}), and it is ineffective; an explicit $K$ for density zero would need effective sum-product inputs, which is a separate project. The density-zero statement at a fixed budget therefore rests only on Hypothesis~\ref{hyp:fixed-uhl} and on $K_{\rm univ}$.

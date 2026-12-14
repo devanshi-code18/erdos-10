@@ -1,0 +1,2 @@
+k=3 Lambda=60 primes=11 nodes=29748  min survival=56428/216000=0.261241  normalized sigma_min=0.740995
+argmin residues: 2 mod 3 3 mod 5 0 mod 7 1 mod 11 2 mod 13 13 mod 31 32 mod 41 60 mod 61 37 mod 151 64 mod 331 1313 mod 1321

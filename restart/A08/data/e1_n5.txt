@@ -1,0 +1,4 @@
+p=31 n=5 E1 with f(0)=0: 0 ; E1 with f(0)!=0: 0
+p=41 n=5 E1 with f(0)=0: 0 ; E1 with f(0)!=0: 0
+p=19 n=5 E1 with f(0)=0: 1330 ; E1 with f(0)!=0: 0
+p=23 n=5 E1 with f(0)=0: 2047 ; E1 with f(0)!=0: 0

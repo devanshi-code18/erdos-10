@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$ · Research report</title>
+$for(header-includes)$
+$header-includes$
+$endfor$
+</head>
+<body>
+<a class="skip" href="#research">Skip to report</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>$title$</h1>
+    <a class="download" href="lean-proofs.zip">Download Lean proofs</a>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="TOC" aria-label="Report contents">
+      <h2>Contents</h2>
+      $table-of-contents$
+    </nav>
+  </aside>
+  <main id="research">
+    $body$
+  </main>
+</div>
+</body>
+</html>

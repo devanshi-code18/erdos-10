@@ -1,0 +1,2 @@
+Cutoff 10000, 281 removals, 168 primes in the core
+Worst conditional sum 0.954482691355 < 191/200

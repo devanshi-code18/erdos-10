@@ -1,0 +1,20 @@
+'Erdos10.E9.R2.r2data_25_400' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.R2.r2_le_of_classOK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Pock.prime_of_checkCerts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Atom.atom_le_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Atom.atom_sq_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Three.lift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Three.energy_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Peel.stage_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.PeelMain.stages_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.PeelMain.three_powers_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Core.core_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.Core.core_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E9.CoreMain.core_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E9.CoreMain.core_ok._native.native_decide.ax_1_1]
+'Erdos10.E9.CoreMain.three_powers_10000' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E9.CoreMain.core_ok._native.native_decide.ax_1_1]

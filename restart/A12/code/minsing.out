@@ -1,0 +1,40 @@
+k=2 y=20 iter 0 sigma=0.1754
+k=2 y=20 iter 1 sigma=0.1754
+k=2 y=20 iter 2 sigma=0.1754
+k=2 y=20 iter 3 sigma=0.1754
+residues (first 12): {3: 0, 5: 0, 7: 3, 11: 8, 13: 3, 17: 0, 19: 8}
+k=3 y=20 iter 0 sigma=0.6896
+k=3 y=20 iter 1 sigma=0.6890
+k=3 y=20 iter 2 sigma=0.6890
+k=3 y=20 iter 3 sigma=0.6890
+residues (first 12): {3: 2, 5: 2, 7: 0, 11: 5, 13: 8, 17: 2, 19: 9}
+k=2 y=50 iter 0 sigma=0.1271
+k=2 y=50 iter 1 sigma=0.1271
+k=2 y=50 iter 2 sigma=0.1271
+k=2 y=50 iter 3 sigma=0.1271
+residues (first 12): {3: 0, 5: 0, 7: 3, 11: 8, 13: 3, 17: 0, 19: 8, 23: 5, 29: 23, 31: 20, 37: 13, 41: 35}
+k=3 y=50 iter 0 sigma=0.6391
+k=3 y=50 iter 1 sigma=0.6369
+k=3 y=50 iter 2 sigma=0.6369
+k=3 y=50 iter 3 sigma=0.6369
+residues (first 12): {3: 2, 5: 2, 7: 0, 11: 3, 13: 8, 17: 2, 19: 9, 23: 0, 29: 0, 31: 28, 37: 25, 41: 8}
+k=2 y=100 iter 0 sigma=0.0463
+k=2 y=100 iter 1 sigma=0.0463
+k=2 y=100 iter 2 sigma=0.0463
+k=2 y=100 iter 3 sigma=0.0463
+residues (first 12): {3: 0, 5: 0, 7: 3, 11: 8, 13: 8, 17: 0, 19: 1, 23: 1, 29: 12, 31: 10, 37: 29, 41: 38}
+k=3 y=100 iter 0 sigma=0.6043
+k=3 y=100 iter 1 sigma=0.6024
+k=3 y=100 iter 2 sigma=0.6014
+k=3 y=100 iter 3 sigma=0.6007
+residues (first 12): {3: 2, 5: 2, 7: 0, 11: 0, 13: 8, 17: 2, 19: 5, 23: 0, 29: 8, 31: 14, 37: 35, 41: 21}
+k=2 y=300 iter 0 sigma=0.0000
+k=2 y=300 iter 1 sigma=0.0000
+k=2 y=300 iter 2 sigma=0.0000
+k=2 y=300 iter 3 sigma=0.0000
+residues (first 12): {3: 0, 5: 0, 7: 6, 11: 7, 13: 6, 17: 0, 19: 14, 23: 7, 29: 24, 31: 17, 37: 31, 41: 34}
+k=3 y=300 iter 0 sigma=0.5017
+k=3 y=300 iter 1 sigma=0.4987
+k=3 y=300 iter 2 sigma=0.4973
+k=3 y=300 iter 3 sigma=0.4973
+residues (first 12): {3: 2, 5: 2, 7: 0, 11: 3, 13: 8, 17: 2, 19: 5, 23: 0, 29: 24, 31: 11, 37: 35, 41: 8}

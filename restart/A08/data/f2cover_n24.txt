@@ -1,0 +1,27 @@
+n=24 irreducibles=698870
+d=0 count=698870
+d=1 count=4830908
+d=2 count=7627472
+d=3 count=3557700
+d=4 count=62266
+maxd=4
+far f=0x1000000
+far f=0x1000060
+far f=0x10000e8
+far f=0x1000110
+far f=0x1000384
+far f=0x100042a
+far f=0x10004a2
+far f=0x10004ba
+far f=0x1000514
+far f=0x1000522
+far f=0x10005c0
+far f=0x10005d8
+far f=0x1000696
+far f=0x1000716
+far f=0x1000880
+far f=0x10008d0
+far f=0x1000918
+far f=0x1000990
+far f=0x10009e2
+far f=0x1000a3c

@@ -1,0 +1,23 @@
+n=13 irreducibles=630
+d=0 count=630
+d=1 count=2662
+d=2 count=3450
+d=3 count=1434
+d=4 count=16
+maxd=4
+far f=0x2000
+far f=0x22d0
+far f=0x231e
+far f=0x23d2
+far f=0x25b2
+far f=0x2734
+far f=0x2b38
+far f=0x2fd2
+far f=0x32f0
+far f=0x32fc
+far f=0x3332
+far f=0x3368
+far f=0x352a
+far f=0x37be
+far f=0x3e30
+far f=0x3f7a

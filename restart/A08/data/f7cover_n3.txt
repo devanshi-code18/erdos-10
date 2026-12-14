@@ -1,0 +1,25 @@
+p=7 n=3 irreducibles=112
+d=0 count=112
+d=1 count=231
+maxd=1
+far f: t^3
+far f: t^3 + 1 t^0
+far f: t^3 + 6 t^0
+far f: t^3 + 1 t^1
+far f: t^3 + 2 t^0 + 1 t^1
+far f: t^3 + 3 t^0 + 1 t^1
+far f: t^3 + 4 t^0 + 1 t^1
+far f: t^3 + 5 t^0 + 1 t^1
+far f: t^3 + 2 t^1
+far f: t^3 + 2 t^0 + 2 t^1
+far f: t^3 + 3 t^0 + 2 t^1
+far f: t^3 + 4 t^0 + 2 t^1
+far f: t^3 + 5 t^0 + 2 t^1
+far f: t^3 + 3 t^1
+far f: t^3 + 1 t^0 + 3 t^1
+far f: t^3 + 3 t^0 + 3 t^1
+far f: t^3 + 4 t^0 + 3 t^1
+far f: t^3 + 6 t^0 + 3 t^1
+far f: t^3 + 4 t^1
+far f: t^3 + 2 t^0 + 4 t^1
+d(t^n)=1

@@ -1,0 +1,5 @@
+sieve done 57.5s
+
+real	1m2.427s
+user	12m53.225s
+sys	0m2.157s

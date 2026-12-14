@@ -1,0 +1,9 @@
+# Referee verdict: A01 Theorem 4 (referee [agent], 2026-12-12)
+
+Claim: #{odd n <= x not p + 2^a + 2^b} >> x·exp(-(32/9 + eta)(log log log x / log log x)·log x), improving Ding–Sun–Zhao (arXiv 2607.05357) constant 4 + eta; parity lift gives the same count of even n needing 4 powers.
+Overall: SOUND, one fixable citation gap. Conditional on case (3.9) of Hong (arXiv 2204.01858), checked line by line.
+- DSZ Section 3 (read in source): adding q'_d (second primitive prime of order d = 4m) keeps every step: distinctness, covering/independence, cost q_d·q'_d <= Phi_d(2) < 2^d so log W1 <= M^2, W < x^(1/3), Brun–Titchmarsh, Fermat levels; W/phi(W) << 1 needs Hong's size bound (plain q' > d would not suffice).
+- Hong Thm 1.2: as stated gives some prime dividing gamma^n - 1, not a primitive one. FIX: cite the proof's (3.1) (largest prime under a divisor of Phi_n(gamma) exceeds n·exp(0.0001 log n / log log n)); non-primitive divisors have p | n (Schinzel), so that prime is primitive; A01's Lemma 4.1 gives order 4m. Exclusion of (3.10) correct (2 = -i·g^2, p ≡ 1 mod 4m splits). (3.9) needs only Bilu–Gun–Hong Thm 1.4.
+- Mass: sum 1/d over d <= M, d ≡ 4 mod 8 = (1/8) log M + O(1), total (9/8) log M; K ~ (9/32) log log x / log log log x; constant 32/9. SOUND.
+- exp/aurif_gauss.py rerun: 0 problems (odd m < 80); referee's own check: halves identity and coprimality for odd m < 2001; both halves contain a primitive prime for every odd m in [7, 61] (exceptions m = 3, 5).
+Novelty vs DSZ: real but modest (4 -> 32/9 ~ 3.556). New idea: second large primitive prime per order d ≡ 4 mod 8 from the Aurifeuillian split of 2^(2m)+1, quantified by Hong (Stewart cannot: g/g-bar = i is a root of unity). 32/9 is the limit of this trick under the M^2 cost accounting. Purely asymptotic (n0 = exp exp(10^10)).

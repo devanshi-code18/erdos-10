@@ -1,0 +1,15 @@
+Lambda=60 T=216000 classes(E)=19084065
+X q=61 ord=60 maxkill=0.01639
+X q=151 ord=15 maxkill=0.00889
+X q=331 ord=30 maxkill=0.00556
+X q=1321 ord=60 maxkill=0.00306
+E-only min survival 59164/216000 = 0.273907
+first class surv 0.261241
+candidates with E-surv < best+G: 566172
+Lambda=60 E={3,5,7,11,13,31,41} X={61,151,331,1321}
+exact min raw survival = 56428/216000 = 0.261241  (E-only min 0.273907, candidates 3, sumXmaxkill 0.03389)
+argmin E residues: 1 mod 3 4 mod 5 0 mod 7 10 mod 11 1 mod 13 13 mod 31 1 mod 41
+
+real	0m16.005s
+user	0m33.719s
+sys	0m0.095s

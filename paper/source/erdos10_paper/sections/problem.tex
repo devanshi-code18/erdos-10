@@ -1,0 +1,39 @@
+\section{The problem}\label{sec:problem}
+
+Erd\H{o}s Problem \#10 \cite{erdosproblems10} asks:
+\begin{quote}\itshape
+Is there some $k$ such that every sufficiently large integer is the sum of a prime and at most $k$ powers of $2$?
+\end{quote}
+Powers of two may repeat and $2^0=1$ is allowed. For $m\ge0$ let $\wt(m)$ be the number of ones in the binary expansion of $m$.
+
+\begin{lemma}[budget equals binary weight]\label{lem:weight}
+A nonnegative integer $m$ is a sum of at most $k$ powers of two (repetitions allowed) if and only if $\wt(m)\le k$.
+\end{lemma}
+\status{\KNOWN}{Folklore; the proof is two lines. The Lean statements in this paper are phrased directly with lists of exponents and do not use this lemma.}
+\begin{proof}
+The binary expansion writes $m$ with $\wt(m)$ distinct powers. Conversely, in any representation with repeated powers, replace two copies of $2^a$ by one copy of $2^{a+1}$; this lowers the number of terms by one, and after finitely many steps the powers are distinct and form the binary expansion. So no representation uses fewer than $\wt(m)$ terms.
+\end{proof}
+
+\begin{definition}
+For $n\ge2$ let
+\[
+f(n)=\min_{\substack{p\le n\\ p\ \text{prime}}}\wt(n-p),
+\]
+the least \emph{budget} of $n$. We say $n$ is \emph{represented at budget $k$} if $f(n)\le k$, that is, $n=p+2^{a_1}+\dots+2^{a_j}$ with $p$ prime and $j\le k$. For $X\ge2$ put
+\[
+\Ek(X)=\#\{\,2\le n\le X:\ f(n)>k\,\}.
+\]
+For an odd prime $p$ let $d(p)=\ord_p(2)$.
+\end{definition}
+
+Erd\H{o}s \#10 asks whether $f(n)$ is eventually bounded, that is, whether $\Ek(X)$ is bounded for some fixed $k$. Erd\H{o}s repeatedly asked whether the odd integers that are not a prime plus two powers of two have positive density (Problem \#9 asks for positive upper density); Ding, Sun and Zhao give the strongest known lower bound for their count \cite{dingsunzhao2026}, improved here in Theorem~\ref{thm:lower-main}.
+
+\paragraph{Parity.} Write $b^\circ(n)=\min\{\wt(n-p): p\le n \text{ an odd prime}\}$. For odd $n$ the remainder $n-p$ with $p$ odd is even, so only even powers $2^a$ ($a\ge1$) matter, while the prime $p=2$ gives $\wt(n-2)$. For even $n$ an odd prime leaves an odd remainder, which uses the unit $2^0$. Precisely (Lemma~\ref{lem:comp-reduction}):
+\[
+f(n)=\min\{b^\circ(n),\wt(n-2)\}\ (n\text{ odd}),\qquad f(n)=\min\{1+b^\circ(n-1),\wt(n-2)\}\ (n\ge4\text{ even}).
+\]
+So the problem is equivalent to bounding $b^\circ$ on odd integers, up to the sparse contribution of the prime $2$.
+
+\paragraph{Results found with AI systems.} The Riemann hypothesis and GRH for Dirichlet $L$-functions, which several results below use, were proved by Alp\"oge with Anthropic's Claude and released as a Lean development in November 2026 \cite{alpoge2026,whataifound2026,leanfro2026,sutherland2026}. The nearest technique to the sieve wall of Proposition~\ref{prop:barriers-sqlevel} is OpenAI's family 021, a quadratic bound for Jacobsthal's function, which pushes the linear sieve to its limiting parameter $s=2$ by retaining a boundary contribution \cite{openai021}; it removes logarithmic losses, not the power gap left by Korobov's bound. The registry of AI contributions to Erd\H{o}s problems \cite{qedbot2026} records none for Problems \#9, \#11 and \#16, and for \#10 only a partial claim: the Lean formalization of the statement that three powers do not suffice. The results of this paper were obtained in a research program run with AI agents and AI referees; they have not been submitted anywhere. A Lean formalization of parts of the paper, carried out in the same program, found a missing hypothesis in our citation of a Bourgain--Chang corollary (the range $t\le\ord_q\vartheta$); it is repaired by a period reduction (Lemma~\ref{lem:barriers-BC}), and the affected statements are unchanged.
+
+\paragraph{Where the problem stands.} The problem is open. The answer in brief, below, lists what is now established, and Section~\ref{sec:open} what is missing.

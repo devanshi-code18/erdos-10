@@ -1,0 +1,3 @@
+'Erdos10.F4.Exc_1125958014957675.needs_four_1125958014957676' depends on axioms: [propext, Quot.sound]
+'Erdos10.F4.Exc_2251772613973305.needs_four_2251772613973306' depends on axioms: [propext, Quot.sound]
+'Erdos10.F4.checkPrimeOdd2_of_chunks' depends on axioms: [propext, Quot.sound]

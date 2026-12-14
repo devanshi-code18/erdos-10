@@ -1,0 +1,14 @@
+Lambda=48 T=110592 classes(E)=5592405
+X q=97 ord=48 maxkill=0.01043
+X q=257 ord=16 maxkill=0.01392
+X q=673 ord=48 maxkill=0.00236
+E-only min survival 32384/110592 = 0.292824
+first class surv 0.279821
+candidates with E-surv < best+G: 29648
+Lambda=48 E={3,5,7,13,17,241} X={97,257,673}
+exact min raw survival = 30946/110592 = 0.279821  (E-only min 0.292824, candidates 1, sumXmaxkill 0.02670)
+argmin E residues: 1 mod 3 1 mod 5 0 mod 7 4 mod 13 16 mod 17 1 mod 241
+
+real	0m0.762s
+user	0m15.229s
+sys	0m0.197s

@@ -1,0 +1,14 @@
+name = "E4RH"
+defaultTargets = ["E4RH"]
+
+[[require]]
+name = "E4"
+path = ".."
+
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd"
+rev = "471f10c8164d59ed782680c5cd5d884e632e43c9"
+
+[[lean_lib]]
+name = "E4RH"

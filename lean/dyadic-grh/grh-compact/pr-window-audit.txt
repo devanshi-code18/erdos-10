@@ -1,0 +1,45 @@
+Build completed successfully (10019 jobs).
+Erdos10.Explicit.Signed.pintzRuzsaInput_k10_of_additive {Δ : ℝ} (hΔ : DeltaK 10 ≤ Δ)
+  (hAdd : DyadicGRH.SignedAdditiveGRH) (hA : Aone ≤ a1cap) (hPR : PRCor1Printed) (hS : SelbergWindowInput) :
+  PintzRuzsaInput 10 Δ (tupleShifts 10)
+Erdos10.Explicit.Signed.pintzRuzsaInput_k10_grhLean {Δ : ℝ} (hΔ : DeltaK 10 ≤ Δ) (hA : Aone ≤ a1cap)
+  (hPR : PRCor1Printed) (hS : SelbergWindowInput) : PintzRuzsaInput 10 Δ (tupleShifts 10)
+Erdos10.Explicit.Signed.x3_k10_density_grhLean (hA : Aone ≤ a1cap) (hPR : PRCor1Printed) (hS : SelbergWindowInput)
+  (h10 : DeltaK 10 ≤ 10979 / 10000000) (ε : ℝ) :
+  ε > 0 → ∀ᶠ (X : ℝ) in atTop, ↑(#({n ∈ targets X | ¬IsRep 10 n})) ≤ (11017 / 1000000 + ε) * (X / 2)
+Erdos10.Explicit.Signed.x3_k10_density_grhLean_cert (hA : Aone ≤ a1cap) (hPR : PRCor1Printed) (hS : SelbergWindowInput)
+  (ε : ℝ) : ε > 0 → ∀ᶠ (X : ℝ) in atTop, ↑(#({n ∈ targets X | ¬IsRep 10 n})) ≤ (11017 / 1000000 + ε) * (X / 2)
+'Erdos10.Explicit.Signed.prWindow_pntInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prWindow_power_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prWindow_short_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.prWindow_length_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.pintzRuzsaInput_k10_of_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.pintzRuzsaInput_k10_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.x3_k10_density_grhLean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.Explicit.Signed.x3_k10_density_grhLean_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+'Erdos10.Delta10.DeltaK10_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.Delta10.headShard_0._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_1._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_2._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_3._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_4._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_5._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_6._native.native_decide.ax_1_1,
+ Erdos10.Delta10.headShard_7._native.native_decide.ax_1_1,
+ Erdos10.Delta10.nearQ_le._native.native_decide.ax_1_1]
+Seven cap-parametric declarations use exactly the standard axioms
+Certified corollary inherits exactly the nine existing DeltaK10 certificate axioms
+Both headline modules passed leanchecker

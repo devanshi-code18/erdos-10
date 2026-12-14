@@ -1,0 +1,40 @@
+N=5592405 Lambda=24
+k=2 S={3,5,7,13,17,241} Lambda=24 classes=5592405
+mean sigma=1.000000  min sigma=0.206310  at residues: 0 mod 3 0 mod 5 3 mod 7 2 mod 13 0 mod 17 1 mod 241
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0.00388 0.0434 0.0827 0.429
+N=5592405 Lambda=24
+k=3 S={3,5,7,13,17,241} Lambda=24 classes=5592405
+mean sigma=1.000000  min sigma=0.740375  at residues: 1 mod 3 1 mod 5 0 mod 7 4 mod 13 16 mod 17 1 mod 241
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0 0 0 0.55
+N=324429105 Lambda=120
+k=2 S={3,5,7,11,13,17,31,41} Lambda=120 classes=324429105
+mean sigma=1.000000  min sigma=0.197201  at residues: 0 mod 3 0 mod 5 5 mod 7 3 mod 11 4 mod 13 0 mod 17 3 mod 31 3 mod 41
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 6.21e-05 0.00381 0.0445 0.0939 0.445
+N=324429105 Lambda=120
+k=3 S={3,5,7,11,13,17,31,41} Lambda=120 classes=324429105
+mean sigma=1.000000  min sigma=0.725185  at residues: 1 mod 3 4 mod 5 0 mod 7 10 mod 11 1 mod 13 4 mod 17 13 mod 31 1 mod 41
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0 0 0 0.542
+N=513010785 Lambda=2520
+k=2 S={3,5,7,17,31,73,127} Lambda=2520 classes=513010785
+mean sigma=1.000000  min sigma=0.203885  at residues: 0 mod 3 0 mod 5 5 mod 7 0 mod 17 3 mod 31 3 mod 73 3 mod 127
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0.0038 0.0442 0.0868 0.446
+N=513010785 Lambda=2520
+k=3 S={3,5,7,17,31,73,127} Lambda=2520 classes=513010785
+mean sigma=1.000000  min sigma=0.729361  at residues: 1 mod 3 1 mod 5 0 mod 7 1 mod 17 5 mod 31 0 mod 73 5 mod 127
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0 0 0 0.546
+N=5963685 Lambda=48
+k=2 S={3,5,17,257,7,13} Lambda=48 classes=5963685
+mean sigma=1.000000  min sigma=0.109711  at residues: 0 mod 3 0 mod 5 0 mod 17 0 mod 257 3 mod 7 1 mod 13
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 1.53e-05 0.00388 0.0434 0.0835 0.43
+N=5963685 Lambda=48
+k=3 S={3,5,17,257,7,13} Lambda=48 classes=5963685
+mean sigma=1.000000  min sigma=0.733875  at residues: 1 mod 3 4 mod 5 4 mod 17 4 mod 257 0 mod 7 1 mod 13
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0 0 0 0.551
+N=150345195 Lambda=360
+k=2 S={3,5,7,11,13,17,19,31} Lambda=360 classes=150345195
+mean sigma=1.000000  min sigma=0.201308  at residues: 0 mod 3 0 mod 5 6 mod 7 2 mod 11 2 mod 13 0 mod 17 1 mod 19 3 mod 31
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0.00382 0.0452 0.0941 0.446
+N=150345195 Lambda=360
+k=3 S={3,5,7,11,13,17,19,31} Lambda=360 classes=150345195
+mean sigma=1.000000  min sigma=0.726080  at residues: 2 mod 3 2 mod 5 0 mod 7 5 mod 11 11 mod 13 2 mod 17 1 mod 19 5 mod 31
+fraction of classes with sigma < 0.1,0.2,0.3,0.5,0.7,1.0: 0 0 0 0 0 0.543

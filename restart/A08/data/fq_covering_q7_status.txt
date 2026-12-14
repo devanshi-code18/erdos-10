@@ -1,0 +1,1 @@
+q=7: greedy search over primes | t^{lcm(342,2400)} - 1 failed (5233 of 4,924,800 cells uncovered); m=6 not attempted

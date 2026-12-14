@@ -1,0 +1,8 @@
+n=10 irreducibles=99
+d=0 count=99
+d=1 count=354
+d=2 count=412
+d=3 count=158
+d=4 count=1
+maxd=4
+far f=0x5dc

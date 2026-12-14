@@ -1,0 +1,234 @@
+'Erdos10.E2.FKG.harris_fkg_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.FKG.order_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.FKG.order_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Barrier.joint_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Barrier.bounded_order_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Barrier.law_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.sum_norm_pow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.energy_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.fourier_moment_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.prop_O1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.route_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.O1.prob_zero_or_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Blocks.blocks_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Blocks.sum_ee_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Blocks.forces_far_from_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Blocks.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Legacy.dirichlet_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Legacy.progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Weight.lem_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Weight.four_powers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Weight.five_powers_needs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Weight.even_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Elementary.l1_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Elementary.mersenne_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Transfer.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Transfer.transfer_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Borrow.bit_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Borrow.wt_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Borrow.cyl_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Borrow.cyl_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Borrow.cyl_count_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Equiv.local_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Equiv.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Equiv.comparable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.CRT.crt_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.CRT.size_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.CRT.free_of_small_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.necessity_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.necessity_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.threshold_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.threshold_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.threshold_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adjoin.adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adjoin.barrier_adjoined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adjoin.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adversarial.adversarial_30_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adversarial.adversarial_30_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adversarial.adversarial_60_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adversarial.adversarial_60_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Adversarial.shares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Heads.heads_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.Heads.heads_16_min._native.native_decide.ax_1_1]
+'Erdos10.E2.Heads.heads_16_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Heads.head_primes_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_48' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_48._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_48._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_48._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_60._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_60._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_60._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_64' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_64._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_64._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_64._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_72' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_72._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_72._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_72._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_80' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_80._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_80._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_80._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.heads_96' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E6.Heads.attained_96._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.cert_96._native.native_decide.ax_1_1,
+ Erdos10.E6.Heads.verify_96._native.native_decide.ax_1_1]
+'Erdos10.E6.Heads.head_primes_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E6.Heads.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.RealThreshold.threshold_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Local.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Local.separated_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Local.m_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Sparse.mersenne_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Sparse.two_ones_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.R2.r2data_le_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Atom.atom_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Atom.two_cosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Decouple.decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Decouple.two_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.DeltaBounds.deltaTerm_eq_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.DeltaBounds.total_le_DeltaK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.DeltaBounds.deltaFactorTerm_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.DeltaBounds.prop_fixed_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.DeltaBounds.cert2._native.native_decide.ax_1_1,
+ Erdos10.E2.DeltaBounds.cert3._native.native_decide.ax_1_1]
+'Erdos10.E2.DeltaBounds.prop_fixed_delta_E1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.DeltaBounds.cert2._native.native_decide.ax_1_1,
+ Erdos10.E2.DeltaBounds.cert3._native.native_decide.ax_1_1]
+'Erdos10.E2.Quadrature.real_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Quadrature.threshold_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Quadrature.threshold_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Quadrature.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Quadrature.Lp_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Quadrature.L1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.AtomEnergy.N3_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Cong.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Cong.beta_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.PPower.cong_ppower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.PPower.max3_17._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_257._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_3._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_5._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_641._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_65537._native.native_decide.ax_1_1]
+'Erdos10.E2.BlocksCount.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.BlocksCount.bhc_proof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.BlocksCount.count_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.BlocksCount.count_asymp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Bernoulli.bernoulli_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Bernoulli.good_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.PPower.cong_ppower_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.PPower.max3_17._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_257._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_3._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_5._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_641._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_65537._native.native_decide.ax_1_1]
+'Erdos10.E2.Stepanov.twoDraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.PPower.jacobi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Stepanov.Psi_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.Stepanov.card_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.PPower.base_odd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.PPower.base_two_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Erdos10.E2.PPower.max3_17._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_257._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_3._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_5._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_641._native.native_decide.ax_1_1,
+ Erdos10.E2.PPower.max3_65537._native.native_decide.ax_1_1]
+'Erdos10.exceptional_after_subtraction' depends on axioms: [propext]
+'Erdos10.block_exception_lower_bound' depends on axioms: [propext, Quot.sound]
+'Erdos10.eventual_iff_polylog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.bounded_period_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.odd_prime_rep_from_successor' depends on axioms: [propext, Quot.sound]
+'Erdos10.three_powers_miss_30_mod_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.successor_of_failed_two_at_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.progressions_of_local_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.mersenne_cofactor_of_local_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FiniteCertificate.bundles_valid' does not depend on any axioms
+'Erdos10.FiniteCertificate.every_small_residue_covered' does not depend on any axioms
+'Erdos10.FiniteCertificate.three_powers_avoid_primes_through_37' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos10.ExplicitExceptions.certificate_valid' does not depend on any axioms
+'Erdos10.ExplicitExceptions.odd_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.ExplicitExceptions.even_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.ExplicitExceptions.witness_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.ExplicitExceptions.odd_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.ExplicitExceptions.even_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.odd_certificate_valid' does not depend on any axioms
+'Erdos10.FirstFour.odd_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.three_powers_miss_360_mod_512' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.even_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.witness_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.odd_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.FirstFour.even_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.gcd_sub_two_pows_eq_mersenne' depends on axioms: [propext, Quot.sound]
+'Erdos10.pairwise_coprime_sub_two_pows' depends on axioms: [propext, Quot.sound]
+'Erdos10.E2.WG.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.few_trans_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.freq_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.bad_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.Pz_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.ball_sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.high_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.fhat_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.P_ball_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.floor_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.gamma_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.box_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.linf_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.class_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.wsum_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.nonprime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.heavy_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.heavy_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.good_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.parseval_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.amass_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.choose_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_cost_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_cost_ustar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_min_eq_cRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cs_budget_cRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos10.E2.WG.cRH_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
